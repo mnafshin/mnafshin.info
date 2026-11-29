@@ -35,6 +35,7 @@ const PHRASES: Record<string, string[]> = {
   'what-is-temperature': ['model temperature'],
   'what-is-an-api-key': ['API key', 'API keys'],
   'what-is-openrouter': ['OpenRouter'],
+  'openrouter-vs-litellm-vs-vercel-ai-gateway': ['Vercel AI Gateway', 'AI gateways', 'AI gateway', 'LiteLLM'],
   'hosted-ai-agents': ['hosted AI agents', 'hosted AI agent'],
   'self-hosted-ai-agents': ['self-hosted AI agents', 'self-hosted AI agent'],
   'coding-agents-app-builders-and-workflow-agents': ['coding agents', 'workflow agents'],

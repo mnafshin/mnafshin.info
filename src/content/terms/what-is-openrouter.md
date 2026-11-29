@@ -59,6 +59,8 @@ The provider's own policy still applies to whatever reaches it. For private clie
 - **Vercel AI Gateway**: a hosted gateway for developers, with fallbacks, budgets and bring-your-own-key.
 - **A local model** through Ollama: no key, no bill per token, and nothing leaves your computer.
 
+For a side-by-side look at OpenRouter, LiteLLM and Vercel AI Gateway, see [OpenRouter vs LiteLLM vs Vercel AI Gateway](/terms/openrouter-vs-litellm-vs-vercel-ai-gateway/).
+
 ## Sara tries three models with one key
 
 Sara, a freelance designer, runs a self-hosted inbox agent. She wants to know whether a cheap model is good enough for sorting emails and which model writes the best client replies.
