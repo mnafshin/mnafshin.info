@@ -951,6 +951,26 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'A router sits in the middle. Use its privacy settings and check what each provider does with your data.',
     },
   ],
+  'terms/openrouter-vs-litellm-vs-vercel-ai-gateway': [
+    {
+      prompt: 'What is the main difference between LiteLLM and OpenRouter?',
+      choices: ['LiteLLM only works with one model', 'LiteLLM is software you run yourself with your own provider keys; OpenRouter is a hosted service with one key and one balance', 'LiteLLM is a chat app for phones'],
+      answer: 1,
+      explain: 'Both give one address for many models. OpenRouter runs the gateway and sells model access; with LiteLLM you run the gateway and bring a key from each provider.',
+    },
+    {
+      prompt: 'Which Vercel product is the gateway in this comparison?',
+      choices: ['The AI SDK', 'Vercel AI Gateway', 'Vercel website hosting'],
+      answer: 1,
+      explain: 'Vercel AI Gateway is the hosted gateway. The AI SDK is a TypeScript library for writing AI code; it can call the gateway but is not a router itself.',
+    },
+    {
+      prompt: 'Sara wants to keep her keys on her laptop and put a local Ollama model and one paid model behind one address. Which option fits?',
+      choices: ['LiteLLM', 'OpenRouter', 'A direct key from one company'],
+      answer: 0,
+      explain: 'LiteLLM runs on your own machine, uses your own keys and can include local models. The trade-off is that she has to install and maintain it.',
+    },
+  ],
   'terms/coding-agents-app-builders-and-workflow-agents': [
     {
       prompt: 'How does a coding agent usually hand back its work?',
