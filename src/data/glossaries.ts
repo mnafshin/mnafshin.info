@@ -297,4 +297,78 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
         'An append-only record of messages that many readers can replay, each tracking its own offset. Kafka is the usual example; use a log for shared facts that several teams read.',
     },
   ],
+  devtools: [
+    {
+      term: 'LazyVim',
+      articleId: '01-installing-neovim-lazyvim-and-a-jdk',
+      definition:
+        'A ready-made Neovim configuration built on the lazy.nvim plugin manager. It brings defaults, key bindings and optional extras such as lang.java.',
+    },
+    {
+      term: 'Mason',
+      articleId: '01-installing-neovim-lazyvim-and-a-jdk',
+      definition:
+        'A Neovim plugin that downloads external tools, such as the Java language server and the Java debugger, into Neovim\'s own data folder.',
+    },
+    {
+      term: 'jdtls',
+      articleId: '02-java-language-support-with-jdtls',
+      definition:
+        'The Eclipse JDT Language Server. It gives Neovim Java completion, hover, navigation and symbol search, and nvim-jdtls starts it for each project.',
+    },
+    {
+      term: 'Code action',
+      articleId: '03-diagnostics-and-quick-fixes',
+      definition:
+        'An LSP fix or refactoring offered at the cursor. jdtls calls the fixes quick fixes; LazyVim opens the menu with <leader>ca.',
+    },
+    {
+      term: 'spring-boot.nvim',
+      articleId: '04-spring-boot-language-support',
+      definition:
+        'The plugin that runs the Spring Boot language server beside jdtls, so beans, request mappings and application property keys are available in Neovim.',
+    },
+    {
+      term: 'nvim-dap',
+      articleId: '07-debugging-spring-boot',
+      definition:
+        'Neovim\'s debugger client. With the Java debug adapter from jdtls it can launch a Spring Boot app or attach to a JVM that is already running.',
+    },
+    {
+      term: 'Java Flight Recorder',
+      articleId: '10-java-flight-recorder',
+      definition:
+        'A profiler built into the JDK. It records events from a running JVM, such as methods that use the CPU and garbage collections. jcmd controls a recording and jfr reads it.',
+    },
+    {
+      term: 'vim-dadbod',
+      articleId: '11-database-tool-dadbod',
+      definition:
+        'A Neovim plugin that runs SQL against a database URL and shows the result in a buffer. It has adapters for PostgreSQL and others, and no adapter for H2.',
+    },
+    {
+      term: 'hadolint',
+      articleId: '12-docker-and-kubernetes-files',
+      definition:
+        'A Dockerfile linter installed by LazyVim\'s lang.docker extra. It reports problems such as a COPY without WORKDIR or the deprecated MAINTAINER instruction.',
+    },
+    {
+      term: 'tmux',
+      articleId: '14-neovim-inside-tmux',
+      definition:
+        'A terminal multiplexer. It splits one terminal into panes and keeps the session, the editor and a running app alive when you disconnect.',
+    },
+    {
+      term: 'nvim-spring-ide',
+      articleId: '15-ready-made-config',
+      definition:
+        'A Neovim configuration built on LazyVim that contains only the extras and plugins this series tested, including Java, the debugger, SQL, Docker, YAML and the Spring Boot language server.',
+    },
+    {
+      term: 'IdeTrainer',
+      articleId: '16-ide-trainer',
+      definition:
+        'A practice game in the nvim-spring-ide configuration. :IdeTrainer times rounds for core Vim keys and for the Java and Spring Boot IDE keys of this series, and it never writes files.',
+    },
+  ],
 };

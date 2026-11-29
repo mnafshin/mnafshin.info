@@ -21,7 +21,7 @@ function filesForPath(pathname: string): string[] {
   if (path === '/about') return existing(['src/pages/about.astro']);
   if (path === '/glossary') return existing(['src/pages/glossary.astro', 'src/lib/glossary.ts', 'src/data/glossaries.ts']);
 
-  const sectionIndex = path.match(/^\/(spring|terms|k8s|system-design|security|db|ai)$/);
+  const sectionIndex = path.match(/^\/(spring|terms|k8s|system-design|security|db|devtools|ai)$/);
   if (sectionIndex) {
     return existing([
       `src/pages/${sectionIndex[1]}/index.astro`,
@@ -29,7 +29,7 @@ function filesForPath(pathname: string): string[] {
     ]);
   }
 
-  const sectionGlossary = path.match(/^\/(spring|terms|k8s|system-design|security|db|ai)\/glossary$/);
+  const sectionGlossary = path.match(/^\/(spring|terms|k8s|system-design|security|db|devtools|ai)\/glossary$/);
   if (sectionGlossary) {
     return existing([
       `src/pages/${sectionGlossary[1]}/glossary.astro`,
@@ -39,7 +39,7 @@ function filesForPath(pathname: string): string[] {
     ]);
   }
 
-  const article = path.match(/^\/(spring|terms|k8s|system-design|security|db|ai)\/([^/]+)$/);
+  const article = path.match(/^\/(spring|terms|k8s|system-design|security|db|devtools|ai)\/([^/]+)$/);
   if (article) {
     const [, section, slug] = article;
     const files = [`src/content/${section}/${slug}.md`];

@@ -40,6 +40,7 @@ html.dark {
 [data-section="k8s"] { --section: #0e7490; --section-soft: #cffafe; }
 [data-section="system-design"] { --section: #9f1239; --section-soft: #ffe4e6; }
 [data-section="ai"] { --section: #a21caf; --section-soft: #fae8ff; }
+[data-section="devtools"] { --section: #166534; --section-soft: #dcfce7; }
 
 html.dark [data-section="spring"] { --section: #5eead4; --section-soft: #134e4a; }
 html.dark [data-section="terms"] { --section: #d8b4fe; --section-soft: #2e1065; }
@@ -48,6 +49,7 @@ html.dark [data-section="db"] { --section: #93c5fd; --section-soft: #1e3a8a; }
 html.dark [data-section="k8s"] { --section: #67e8f9; --section-soft: #164e63; }
 html.dark [data-section="system-design"] { --section: #fda4af; --section-soft: #881337; }
 html.dark [data-section="ai"] { --section: #f0abfc; --section-soft: #701a75; }
+html.dark [data-section="devtools"] { --section: #86efac; --section-soft: #14532d; }
 
 .section-icon {
   display: inline-block;

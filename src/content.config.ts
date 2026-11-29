@@ -81,6 +81,7 @@ export const collections = {
   'system-design': defineCollection({ loader: loader('system-design'), schema: articleSchema }),
   security: defineCollection({ loader: loader('security'), schema: articleSchema }),
   db: defineCollection({ loader: loader('db'), schema: articleSchema }),
+  devtools: defineCollection({ loader: loader('devtools'), schema: articleSchema }),
   ai: posts('ai'),
   videos: defineCollection({
     loader: glob({

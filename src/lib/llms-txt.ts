@@ -16,6 +16,7 @@ const CURRICULUM_SECTIONS: ArticleSectionId[] = [
   'system-design',
   'security',
   'db',
+  'devtools',
 ];
 
 export type MarkdownPage = {
