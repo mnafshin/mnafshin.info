@@ -15,7 +15,7 @@ const HOST = 'mnafshin.info';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const SITEMAP_INDEX = `https://${HOST}/sitemap-index.xml`;
 const MAX_URLS = 10_000;
-const SECTIONS = ['spring', 'terms', 'k8s', 'system-design', 'security', 'db', 'ai'];
+const SECTIONS = ['spring', 'terms', 'k8s', 'system-design', 'security', 'db', 'devtools', 'ai'];
 const SITE = `https://${HOST}`;
 
 const submitAll = process.argv.includes('--all') || process.env.INDEXNOW_ALL === 'true';
@@ -138,13 +138,13 @@ function urlsForFile(file) {
     for (const section of SECTIONS) add(`/${section}/glossary/`);
   }
 
-  const sectionIndex = file.match(/^src\/pages\/(spring|terms|k8s|system-design|security|db|ai)\/index\.astro$/);
+  const sectionIndex = file.match(/^src\/pages\/(spring|terms|k8s|system-design|security|db|devtools|ai)\/index\.astro$/);
   if (sectionIndex) add(`/${sectionIndex[1]}/`);
 
-  const sectionGlossary = file.match(/^src\/pages\/(spring|terms|k8s|system-design|security|db|ai)\/glossary\.astro$/);
+  const sectionGlossary = file.match(/^src\/pages\/(spring|terms|k8s|system-design|security|db|devtools|ai)\/glossary\.astro$/);
   if (sectionGlossary) add(`/${sectionGlossary[1]}/glossary/`);
 
-  const article = file.match(/^src\/content\/(spring|terms|k8s|system-design|security|db|ai)\/([^/]+)\.md$/);
+  const article = file.match(/^src\/content\/(spring|terms|k8s|system-design|security|db|devtools|ai)\/([^/]+)\.md$/);
   if (article) {
     add(`/${article[1]}/${article[2]}/`);
     add(`/${article[1]}/`);

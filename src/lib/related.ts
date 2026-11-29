@@ -17,6 +17,7 @@ const SECTIONS: SectionId[] = [
   'db',
   'security',
   'ai',
+  'devtools',
 ];
 
 const STOP = new Set([

@@ -16,6 +16,7 @@ const COLLECTIONS = [
   ['k8s', 'k8s'],
   ['system-design', 'system-design'],
   ['db', 'db'],
+  ['devtools', 'devtools'],
   ['security', 'security'],
   ['ai', 'ai'],
   ['videos', 'spring'],

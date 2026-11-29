@@ -15,6 +15,7 @@ const ARTICLE_SECTIONS: ArticleSectionId[] = [
   'system-design',
   'security',
   'db',
+  'devtools',
 ];
 
 // One social preview image per public page: /og/<page path>.png

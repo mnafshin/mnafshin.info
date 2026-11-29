@@ -12,6 +12,7 @@ export const LEARNING_PATH_IDS: ArticleSectionId[] = [
   'db',
   'k8s',
   'system-design',
+  'devtools',
 ];
 
 export type LearningPathSummary = {

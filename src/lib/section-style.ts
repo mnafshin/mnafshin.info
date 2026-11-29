@@ -12,6 +12,7 @@ export const SECTION_ACCENT: Record<SectionId, string> = {
   k8s: '#0e7490',
   'system-design': '#9f1239',
   ai: '#a21caf',
+  devtools: '#166534',
 };
 
 export const SECTION_ACCENT_SOFT: Record<SectionId, string> = {
@@ -22,6 +23,7 @@ export const SECTION_ACCENT_SOFT: Record<SectionId, string> = {
   k8s: '#cffafe',
   'system-design': '#ffe4e6',
   ai: '#fae8ff',
+  devtools: '#dcfce7',
 };
 
 /** Inner SVG markup for the 24×24 stroke icons in `SectionIcon.astro`. */
@@ -33,6 +35,7 @@ export const SECTION_ICON_INNER: Record<SectionId, string> = {
   k8s: `<rect x="4" y="4" width="7" height="7" rx="1.4" /><rect x="13" y="4" width="7" height="7" rx="1.4" /><rect x="4" y="13" width="7" height="7" rx="1.4" /><rect x="13" y="13" width="7" height="7" rx="1.4" />`,
   'system-design': `<rect x="3.5" y="4" width="7" height="6" rx="1.2" /><rect x="13.5" y="4" width="7" height="6" rx="1.2" /><rect x="8.5" y="14" width="7" height="6" rx="1.2" /><path d="M7 10v2.5c0 .8.7 1.5 1.5 1.5h7c.8 0 1.5-.7 1.5-1.5V10" />`,
   ai: `<path d="M9 3h6l1.2 3.6L20 9l-3.8 2.4L17 15H7l.8-3.6L4 9l3.8-2.4L9 3Z" /><circle cx="12" cy="9.5" r="1.8" />`,
+  devtools: `<rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="M7 9.5 10 12.5 7 15.5" /><path d="M12 15.5h5" />`,
 };
 
 export function sectionAccent(sectionId?: SectionId | null): string {

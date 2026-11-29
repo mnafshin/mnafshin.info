@@ -1,6 +1,7 @@
 import { type Article, type ArticleSectionId } from './articles';
 import { withBase, getSection } from './site';
 import { getDbConceptArticles } from './db';
+import { getDevtoolsConceptArticles } from './devtools';
 import { getK8sConceptArticles } from './k8s';
 import { getSecurityConceptArticles } from './security';
 import { getConceptArticles } from './spring';
@@ -22,6 +23,8 @@ export async function getCurriculum(section: ArticleSectionId): Promise<Article[
       return getSecurityConceptArticles();
     case 'db':
       return getDbConceptArticles();
+    case 'devtools':
+      return getDevtoolsConceptArticles();
   }
 }
 
@@ -62,7 +65,7 @@ export type CurriculumGraphEntry = {
 
 /** Published concept articles and the next item in each section's learning path. */
 export async function getCurriculumGraph(): Promise<Record<string, CurriculumGraphEntry>> {
-  const sections: ArticleSectionId[] = ['spring', 'terms', 'k8s', 'system-design', 'security', 'db'];
+  const sections: ArticleSectionId[] = ['spring', 'terms', 'k8s', 'system-design', 'security', 'db', 'devtools'];
   const graph: Record<string, CurriculumGraphEntry> = {};
   for (const id of sections) {
     const articles = await getCurriculum(id);

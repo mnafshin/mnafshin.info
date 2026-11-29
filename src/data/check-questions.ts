@@ -1111,6 +1111,390 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'RestTemplate and related types are deprecated for removal in Framework 8. The write-up points you to RestClient, or the HTTP Interface Client.',
     },
   ],
+  'devtools/01-installing-neovim-lazyvim-and-a-jdk': [
+    {
+      prompt: 'What is LazyVim in this setup?',
+      choices: [
+        'A Java compiler that replaces the JDK',
+        'A ready-made Neovim configuration on lazy.nvim, with defaults, key bindings and optional extras',
+        'A Maven plugin that downloads Spring Boot',
+      ],
+      answer: 1,
+      explain:
+        'Neovim is the editor and does not know Java by itself. LazyVim configures it and lets you switch on language support one extra at a time.',
+    },
+    {
+      prompt: 'Which extras does the first part enable, and which Neovim version does the later Spring Boot plugin need?',
+      choices: [
+        'lang.python and dap.core, on Neovim 0.9',
+        'lang.java and dap.core, on Neovim 0.12 or newer',
+        'lang.sql and lang.yaml, on any Neovim',
+      ],
+      answer: 1,
+      explain:
+        'Enable lang.java and dap.core in :LazyExtras. The Spring Boot plugin in part 4 needs Neovim 0.12, so the article installs 0.12 or newer. The Java language server itself runs on Java 21 or newer.',
+    },
+  ],
+  'devtools/02-java-language-support-with-jdtls': [
+    {
+      prompt: 'What is jdtls?',
+      choices: [
+        'A Neovim color scheme',
+        'The Eclipse JDT Language Server, which answers the editor about Java code',
+        'The Maven Wrapper script',
+      ],
+      answer: 1,
+      explain:
+        'jdtls is the Java language server, built on the same compiler and project model as Eclipse. nvim-jdtls starts it, and LazyVim’s lang.java extra wires both up, including Lombok.',
+    },
+    {
+      prompt: 'Which key shows hover, and which command re-reads the build after you change a dependency?',
+      choices: [
+        'K shows hover, and :JdtUpdateConfig re-reads the build',
+        'gd shows hover, and :Mason re-reads pom.xml',
+        'gr shows hover, and :LazyHealth re-imports Maven',
+      ],
+      answer: 0,
+      explain:
+        'K shows the signature. gd goes to the definition and gr lists references. :JdtUpdateConfig makes jdtls read the build again. :JdtWipeDataAndRestart throws away the cached workspace, not your code.',
+    },
+  ],
+  'devtools/03-diagnostics-and-quick-fixes': [
+    {
+      prompt: 'When does LazyVim refresh diagnostics?',
+      choices: [
+        'On every keystroke while you are in insert mode',
+        'When you leave insert mode, or when you save',
+        'Only after a full Maven build',
+      ],
+      answer: 1,
+      explain:
+        'LazyVim waits until you leave insert mode so half-typed code does not flash red. Saving with :w runs the same check.',
+    },
+    {
+      prompt: 'What does <leader>ca offer on an error such as a call to findCatalogs?',
+      choices: [
+        'Only a project-wide list in Trouble',
+        'Quick fixes and other code actions, such as changing the call back to findCatalog',
+        'A new JDK download',
+      ],
+      answer: 1,
+      explain:
+        'LSP calls these code actions; jdtls calls the fixes quick fixes. <leader>co organizes imports. <leader>xx lists problems for the whole project in Trouble.',
+    },
+  ],
+  'devtools/04-spring-boot-language-support': [
+    {
+      prompt: 'What does the Spring Boot language server understand that jdtls does not?',
+      choices: [
+        'Ordinary Java syntax',
+        'Beans, request mappings, and whether an application property key is real',
+        'Dockerfile instructions',
+      ],
+      answer: 1,
+      explain:
+        'jdtls understands Java. The Spring Boot language server, from Spring Tools, finds Spring symbols and checks application.properties and application.yml.',
+    },
+    {
+      prompt: 'Why does the plugin load for application*.yml rather than every YAML file?',
+      choices: [
+        'Neovim cannot open other YAML files',
+        'Loading it for every YAML file would also start jdtls for Compose and Kubernetes files',
+        'spring-boot.nvim supports properties files only',
+      ],
+      answer: 1,
+      explain:
+        'The event line limits YAML to application*.yml so Compose and Kubernetes files stay light. :SpringBoot Beans and :SpringBoot RequestMappings send the @+ and @/ symbol queries.',
+    },
+  ],
+  'devtools/05-refactoring-java': [
+    {
+      prompt: 'What does a refactoring change?',
+      choices: [
+        'The structure of the code, without changing what it does',
+        'Only the comments',
+        'The behaviour of the program, on purpose',
+      ],
+      answer: 0,
+      explain:
+        'jdtls can extract, inline, rename, move and change a signature, and it updates every file that uses the changed Java code. Most of these are code actions on <leader>ca.',
+    },
+    {
+      prompt: 'What does rename leave untouched?',
+      choices: [
+        'Java callers in other files',
+        'The file name when you rename a class',
+        'Text inside strings, such as a JPQL query',
+      ],
+      answer: 2,
+      explain:
+        'Renaming findCatalog updated the repository, the controller and the tests. Renaming a class renames its file. A JPQL query is text inside a string, so jdtls does not rewrite it.',
+    },
+  ],
+  'devtools/06-intellij-features-in-neovim': [
+    {
+      prompt: 'How does IntelliJ’s Search Everywhere map in LazyVim?',
+      choices: [
+        'One picker that mixes files, symbols and text',
+        'Separate pickers: <leader><space> for files, <leader>sS for symbols and <leader>/ for text',
+        'Only the command :JdtUpdateConfig',
+      ],
+      answer: 1,
+      explain:
+        'Recent files are <leader>fr. File structure is <leader>ss or <leader>cs. Go to declaration is gd, go to implementation is gI, and find usages is gr.',
+    },
+    {
+      prompt: 'Which gaps does this part state plainly?',
+      choices: [
+        'Go to declaration and find usages have no equivalent',
+        'Dialogs and previews, Spring diagrams, and a built-in profiler UI',
+        'The JDK cannot be installed',
+      ],
+      answer: 1,
+      explain:
+        'Navigation, refactoring, debugging and tests have equivalents. Refactorings apply at once with generated names. There is no bean graph, and flame graphs stay outside Neovim.',
+    },
+  ],
+  'devtools/07-debugging-spring-boot': [
+    {
+      prompt: 'What does <leader>dB do?',
+      choices: [
+        'Ends the debug session and stops the app',
+        'Sets a conditional breakpoint: a Java expression checked each time the line runs',
+        'Opens a Maven tool window',
+      ],
+      answer: 1,
+      explain:
+        'The article uses pageable.getPageNumber() == 1 so only the second page stops. <leader>db is a plain breakpoint that stops on every request. <leader>dc launches or continues.',
+    },
+    {
+      prompt: 'Why does the attach configuration in this repository need projectName?',
+      choices: [
+        'JDWP requires a password in the JSON file',
+        'The same class name exists in several modules, so the built-in remote attach entry is not unique',
+        'nvim-dap cannot attach to a JVM',
+      ],
+      answer: 1,
+      explain:
+        'The built-in “Debug (Attach) - Remote” entry failed because the main class is not unique in the workspace. A launch.json entry with projectName module-09-catalog connected.',
+    },
+  ],
+  'devtools/08-running-java-tests': [
+    {
+      prompt: 'Which keys run JUnit tests from the Java extra?',
+      choices: [
+        '<leader>tt runs the class, <leader>tr the nearest method, and <leader>tT picks a test',
+        '<leader>dc is the only test key',
+        '<leader>oo runs a single test method',
+      ],
+      answer: 0,
+      explain:
+        'The extra uses jdtls, the java-test extension and nvim-dap, and it adds these keys only when dap.core and java-test are installed. A notification gives the count, and <leader>dr shows each test in the debug console.',
+    },
+    {
+      prompt: 'Where does a failing test show its cause?',
+      choices: [
+        'In a green-and-red test tree, as in IntelliJ IDEA',
+        'In the debug console, with a cross, the exception and its causes',
+        'Only in the browser',
+      ],
+      answer: 1,
+      explain:
+        'A failed run uses a cross instead of a check. The console lists the exception and the Caused by chain. LazyVim’s Java extra does not use neotest, and this series did not test that plugin.',
+    },
+  ],
+  'devtools/09-run-configurations-and-maven-tasks': [
+    {
+      prompt: 'Where does nvim-dap read a saved run configuration?',
+      choices: [
+        '.vscode/launch.json',
+        'pom.xml only',
+        'lazyvim.json',
+      ],
+      answer: 0,
+      explain:
+        'The Java debug adapter fields include mainClass, projectName, args and vmArgs. <leader>dc lists the saved entry next to the main classes jdtls found on its own. <leader>da asks for one-off program arguments.',
+    },
+    {
+      prompt: 'What runs a saved Maven goal inside Neovim?',
+      choices: [
+        'jdtls, in a Maven tool window of lifecycle phases',
+        'overseer.nvim, from a task in .vscode/tasks.json',
+        'The Spring Boot language server',
+      ],
+      answer: 1,
+      explain:
+        'Enable the editor.overseer extra. <leader>oo runs a task and <leader>ow shows its status and output. After you edit pom.xml, run :JdtUpdateConfig. There is no Maven tool window.',
+    },
+  ],
+  'devtools/10-java-flight-recorder': [
+    {
+      prompt: 'Which JDK tools does this part use for a recording?',
+      choices: [
+        'jcmd controls a running recording, and jfr reads a .jfr file',
+        'hadolint records CPU samples, and yamlls draws the flame graph',
+        'Only JDK Mission Control, from inside Neovim',
+      ],
+      answer: 0,
+      explain:
+        'jcmd sends JFR.start, JFR.check, JFR.dump and JFR.stop. jfr summary and jfr view print text. The text views need JDK 21 or newer. Flame graphs need JDK Mission Control or another viewer.',
+    },
+    {
+      prompt: 'How does the article read a garbage-collection view inside Neovim?',
+      choices: [
+        ':read !jfr view gc on the recording file, into a buffer',
+        'A built-in flame-graph panel',
+        'The Spring Boot language server’s hover',
+      ],
+      answer: 0,
+      explain:
+        'Neovim has no JFR plugin. A text view such as gc or hot-methods can be read straight into a buffer. jfr view with no view name lists the views.',
+    },
+  ],
+  'devtools/11-database-tool-dadbod': [
+    {
+      prompt: 'How can vim-dadbod reach the H2 database this series uses?',
+      choices: [
+        'With a built-in H2 adapter',
+        'Only through H2’s PostgreSQL server mode, because dadbod has no H2 adapter',
+        'By reading the in-memory database inside the application JVM',
+      ],
+      answer: 1,
+      explain:
+        ':DB jdbc:h2:... fails with “no adapter for h2”. The tested path is an H2 server that speaks PostgreSQL, with MODE=PostgreSQL and DATABASE_TO_LOWER=TRUE. An in-memory database inside the app stays unreachable.',
+    },
+    {
+      prompt: 'What does the lang.sql extra install?',
+      choices: [
+        'vim-dadbod, vim-dadbod-ui and vim-dadbod-completion',
+        'Only the psql binary',
+        'The Spring Boot language server',
+      ],
+      answer: 0,
+      explain:
+        'dadbod runs the query through the database’s own client, such as psql. The UI adds the sidebar, opened with <leader>D, and completion offers table names from the live database.',
+    },
+  ],
+  'devtools/12-docker-and-kubernetes-files': [
+    {
+      prompt: 'What checks a Dockerfile in this setup?',
+      choices: [
+        'kubectl',
+        'dockerls and hadolint, from the lang.docker extra',
+        'jdtls',
+      ],
+      answer: 1,
+      explain:
+        'hadolint reported a COPY without WORKDIR and the deprecated MAINTAINER instruction. lang.yaml adds yamlls, which checks compose.yaml by file name and Kubernetes YAML once you map a glob to the kubernetes schema.',
+    },
+    {
+      prompt: 'What does this setup not do?',
+      choices: [
+        'Show a type error when a Deployment replica count is a string',
+        'Build images, start containers, read logs or talk to a cluster',
+        'Validate compose.yaml against the Compose schema',
+      ],
+      answer: 1,
+      explain:
+        'The article tested editing and schema checks only. The test machine had neither the Docker CLI nor kubectl. A terminal split can run those commands, but that was not part of the tested setup.',
+    },
+  ],
+  'devtools/13-clipboard': [
+    {
+      prompt: 'What does LazyVim set so yank and paste use the system clipboard on your own machine?',
+      choices: [
+        'clipboard=unnamedplus, which uses the + register',
+        'It disables yank',
+        'It always sends OSC 52, even when a local clipboard tool exists',
+      ],
+      answer: 0,
+      explain:
+        'The + register is the system clipboard and * is the X11 primary selection. On Linux, Neovim still needs a tool such as wl-clipboard or xclip. :checkhealth provider shows which one it found.',
+    },
+    {
+      prompt: 'What does LazyVim do when it detects an SSH session?',
+      choices: [
+        'It keeps unnamedplus and writes to the server’s clipboard',
+        'It leaves the clipboard option empty',
+        'It refuses to start Neovim',
+      ],
+      answer: 1,
+      explain:
+        'Detection uses the SSH_CONNECTION variable. y and p then stay inside Neovim, and "+y can reach your local clipboard through OSC 52 when the terminal supports it. The article could not test that path on this machine.',
+    },
+  ],
+  'devtools/14-neovim-inside-tmux': [
+    {
+      prompt: 'Which tmux settings does the article set so Neovim’s health check passes?',
+      choices: [
+        'A mouse-only config, a status bar, a long history and a custom prefix',
+        'escape-time 10, focus-events on, default-terminal tmux-256color, and an RGB terminal feature',
+        'A plugin that moves between Neovim splits and tmux panes with the same keys',
+      ],
+      answer: 1,
+      explain:
+        'Those four lines are what :checkhealth vim.health looks at. mouse on and set-clipboard on are extra, for resizing and for clipboard forwarding. The article did not test shared-key plugins or session managers.',
+    },
+    {
+      prompt: 'When does the article say tmux is worth using?',
+      choices: [
+        'It is required before jdtls will start',
+        'When you edit over SSH, or when you want the editor, the app and a shell to survive a disconnect',
+        'Only to copy text on a laptop that is not using SSH',
+      ],
+      answer: 1,
+      explain:
+        'Neovim does not need tmux, and the rest of the series works with or without it. Skip it if one local terminal window is enough. Ctrl-b d detaches, and tmux attach brings the session back.',
+    },
+  ],
+  'devtools/15-ready-made-config': [
+    {
+      prompt: 'How is nvim-spring-ide related to LazyVim?',
+      choices: [
+        'It is a fork that copies LazyVim’s source into the repository',
+        'It loads LazyVim as a plugin and contains only the extras and plugins this series tested',
+        'It replaces the Neovim binary',
+      ],
+      answer: 1,
+      explain:
+        'lua/config/lazy.lua imports lazyvim.plugins and then the files in lua/plugins. :Lazy update updates LazyVim. lazy-lock.json pins the versions that were tested, and :Lazy restore returns to that lock file.',
+    },
+    {
+      prompt: 'How can you try the configuration without replacing your own?',
+      choices: [
+        'Clone it to ~/.config/nvim-spring-ide and start Neovim with NVIM_APPNAME=nvim-spring-ide',
+        'Delete ~/.config/nvim with no backup',
+        'Set the article draft flag',
+      ],
+      answer: 0,
+      explain:
+        'Plugins, Mason tools and caches then live in separate folders, such as ~/.local/share/nvim-spring-ide. Copy extras/vscode into a project’s .vscode directory for the launch and task files.',
+    },
+  ],
+  'devtools/16-ide-trainer': [
+    {
+      prompt: 'What does :IdeTrainer do with your files?',
+      choices: [
+        'It commits every practice edit',
+        'It times rounds until you reach the goal, and the IDE rounds never write a file',
+        'It installs LazyVim',
+      ],
+      answer: 1,
+      explain:
+        'Vim rounds use a scratch buffer that holds the controller’s text. IDE rounds change real buffers, but the game refuses to start while you have unsaved work, never writes, and reloads each buffer from disk afterwards.',
+    },
+    {
+      prompt: 'What did the headless test run cover?',
+      choices: [
+        'A reading of the source, with no rounds played',
+        'All 14 Vim rounds, 13 short IDE rounds and 4 long rounds',
+        'Only the menu, with the rounds left untested',
+      ],
+      answer: 1,
+      explain:
+        'The Vim rounds were played with real keys and the IDE rounds through the same calls their keys make. The menu, corner window, hint and results screen were also checked inside tmux. Four bugs found by those tests were fixed before the article was written.',
+    },
+  ],
 };
 
 export function questionsFor(section: string, id: string): CheckQuestion[] | undefined {

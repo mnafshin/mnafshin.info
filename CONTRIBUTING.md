@@ -33,7 +33,7 @@ Every section has an A–Z glossary at `/<section>/glossary/`, built at site bui
 
 **Termsplained.** A published concept article is added to `/terms/glossary/` automatically from its title and description. Skip weekly reviews and drafts. When you add a terms article, write a one-line `description` that can stand as the glossary definition.
 
-**Other sections** (Spring, Database, Kubernetes, System Design, and later Security and AI). Add a row to the section's list in `src/data/glossaries.ts` in the same pull request as the article:
+**Other sections** (Spring, Database, Kubernetes, System Design, DevTools, and later Security and AI). Add a row to the section's list in `src/data/glossaries.ts` in the same pull request as the article:
 
 ```ts
 {

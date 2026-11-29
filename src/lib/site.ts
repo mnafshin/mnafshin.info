@@ -66,6 +66,14 @@ export const SECTIONS = [
     youtube: null,
     inNav: false,
   },
+  {
+    id: 'devtools',
+    name: 'DevTools',
+    tagline: 'A series on using Neovim and LazyVim as a Java / Spring Boot IDE.',
+    path: 'devtools',
+    youtube: null,
+    inNav: true,
+  },
 ] as const;
 
 export type SectionId = (typeof SECTIONS)[number]['id'];

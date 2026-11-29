@@ -23,6 +23,7 @@ For now, posts live in this repo:
 - Database (hidden until a post is published): `src/content/db/`
 - KubePlained (hidden until a post is published): `src/content/k8s/`
 - System Design (hidden until a post is published): `src/content/system-design/`
+- DevTools (Neovim as a Java IDE, in the nav): `src/content/devtools/`
 - AI (hidden from the nav until a post is published): `src/content/ai/`
 
 Create a Markdown file, for example `src/content/spring/my-post.md`:
