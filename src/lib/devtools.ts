@@ -5,7 +5,7 @@ export type DevtoolsArticle = CollectionEntry<'devtools'>;
 
 /**
  * Series order of the DevTools articles on /devtools/.
- * Parts 01–16 of "Neovim as a Java IDE". There is no unpublished
+ * Parts 01–19 of "Neovim as a Java IDE". There is no unpublished
  * curriculum beyond these articles, and this section has no weeklies.
  */
 export const DEVTOOLS_CONCEPT_ORDER = [
@@ -25,6 +25,9 @@ export const DEVTOOLS_CONCEPT_ORDER = [
   '14-neovim-inside-tmux',
   '15-ready-made-config',
   '16-ide-trainer',
+  '17-flame-graphs-from-jfr',
+  '18-observing-a-running-app',
+  '19-a-complete-development-loop',
 ] as const;
 
 /** Published DevTools concept articles, in series order. */

@@ -88,7 +88,7 @@ The tests found four bugs, which were fixed before this part was written. One ex
 - IDE rounds never write files and discard their edits after each round.
 - The plugin is plain Lua in `local-plugins/ide-trainer` and loads only on its command.
 
-**Series: Neovim as a Java IDE.** Previous: [A ready-made Neovim config for Spring Boot](/devtools/15-ready-made-config/)
+**Series: Neovim as a Java IDE.** Previous: [A ready-made Neovim config for Spring Boot](/devtools/15-ready-made-config/) · Next: [Flame graphs from Java Flight Recorder recordings](/devtools/17-flame-graphs-from-jfr/)
 
 ## Sources
 
