@@ -1495,6 +1495,111 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'The Vim rounds were played with real keys and the IDE rounds through the same calls their keys make. The menu, corner window, hint and results screen were also checked inside tmux. Four bugs found by those tests were fixed before the article was written.',
     },
   ],
+  'devtools/17-flame-graphs-from-jfr': [
+    {
+      prompt: 'What does the width of a box in a flame graph show?',
+      choices: [
+        'How long the method took in a single call',
+        'The share of the samples whose stacks included that method',
+        'How many lines the method has',
+      ],
+      answer: 1,
+      explain:
+        'A flame graph is built from sampled stacks. Each box is a method, the boxes above it are the methods it called, and a wider box was in more of the samples.',
+    },
+    {
+      prompt: 'Which converter flags did the article leave out for a recording made by the JDK itself, and why?',
+      choices: [
+        '-I and -o, because they are slow',
+        '--cpu and --cpu-time, because they produced an empty graph',
+        '--alloc, because it needs a desktop session',
+      ],
+      answer: 1,
+      explain:
+        'With jfr-converter 4.6, --cpu and --cpu-time gave an empty graph on a recording made by the JDK; the run without a mode flag gave real stacks. We did not find out why.',
+    },
+    {
+      prompt: 'Why is the filter written as -I \'.*springuniverse.*\'?',
+      choices: [
+        'The dots are needed to open the HTML page',
+        'The converter only accepts package names',
+        'The expression has to match the whole frame name, so a bare word matches nothing',
+      ],
+      answer: 2,
+      explain:
+        '-I keeps stacks that contain a frame matching the expression. -I springuniverse matched nothing and gave an empty graph; with .* on both sides it kept 192 samples through the companion code.',
+    },
+  ],
+  'devtools/18-observing-a-running-app': [
+    {
+      prompt: 'Which Actuator endpoint answered over HTTP when no management properties were set?',
+      choices: [
+        'health',
+        'loggers',
+        'env',
+      ],
+      answer: 0,
+      explain:
+        'Only health is exposed on the web by default. info, metrics, env, loggers, beans and mappings answered 404 until management.endpoints.web.exposure.include listed them.',
+    },
+    {
+      prompt: 'How does the article change a log level while the app runs?',
+      choices: [
+        'It edits application.properties and runs :checktime',
+        'It POSTs {"configuredLevel":"DEBUG"} to /actuator/loggers/<logger name>',
+        'It restarts the app with --debug',
+      ],
+      answer: 1,
+      explain:
+        'The loggers endpoint answers 204 and the new level applies at once. Posting {"configuredLevel":null} resets the logger.',
+    },
+    {
+      prompt: 'Does spring-boot.nvim show live data from the running app?',
+      choices: [
+        'Yes, as hovers over beans',
+        'Only together with kulala.nvim',
+        'No; the plugin has no equivalent of the server\u2019s live information, so use the endpoints',
+      ],
+      answer: 2,
+      explain:
+        'The plugin\u2019s own source says it has no equivalent for live-information. The VS Code extension has it over JMX. In Neovim, read the Actuator endpoints with curl and jq.',
+    },
+  ],
+  'devtools/19-a-complete-development-loop': [
+    {
+      prompt: 'Where do the dev and pg profile files live, and how does Spring Boot find them?',
+      choices: [
+        'Inside module-09-catalog, found automatically',
+        'In ~/shop-config/, outside the repository, through spring.config.additional-location',
+        'In Mason\u2019s data folder',
+      ],
+      answer: 1,
+      explain:
+        'Module 9 has no profile files and was not changed. The start script passes --spring.config.additional-location and --spring.profiles.active.',
+    },
+    {
+      prompt: 'Which settings do the Maven tests use in the article\u2019s loop?',
+      choices: [
+        'dev,pg',
+        'A test profile kept in ~/shop-config',
+        'The module\u2019s own H2 defaults, because the profile folder is not passed to them',
+      ],
+      answer: 2,
+      explain:
+        './mvnw -B -pl module-09-catalog test ran six tests with no failures. There is no test profile.',
+    },
+    {
+      prompt: 'How was the whole loop tested?',
+      choices: [
+        'As one continuous recorded Neovim session',
+        'Each step was run separately against the same app; it was not recorded as one session',
+        'Only the debug step was run',
+      ],
+      answer: 1,
+      explain:
+        'The article says so: every step ran on a Linux box, the debug step used the attach test from Part 7, and macOS and Windows were not tested.',
+    },
+  ],
 };
 
 export function questionsFor(section: string, id: string): CheckQuestion[] | undefined {

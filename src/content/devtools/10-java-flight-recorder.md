@@ -73,7 +73,7 @@ If you profile often, the same commands fit in `.vscode/tasks.json` as overseer 
 
 Text tables answer many questions, but not all. Flame graphs, timelines of threads and the automated analysis pages need a graphical viewer. The standard one is JDK Mission Control, a separate download from the JDK, which opens `.jfr` files directly. We did not use it on the test machine, which had no desktop session for it.
 
-This is the clearest gap compared with IntelliJ IDEA. Its built-in profiler starts JFR for a run configuration with one click and shows flame graphs and call trees inside the IDE, linked to the source. In Neovim the recording is the same JFR file, but reading it graphically happens outside the editor.
+This is the clearest gap compared with IntelliJ IDEA. Its built-in profiler starts JFR for a run configuration with one click and shows flame graphs and call trees inside the IDE, linked to the source. In Neovim the recording is the same JFR file, but reading it graphically happens outside the editor. Part 17 shows how to turn a recording into a flame graph page with a converter you run from Neovim.
 
 ## Recap
 
@@ -81,7 +81,7 @@ This is the clearest gap compared with IntelliJ IDEA. Its built-in profiler star
 - Start a recording with `-XX:StartFlightRecording=filename=...,dumponexit=true` in the `vmArgs` of a launch configuration.
 - `jcmd <pid> JFR.check`, `JFR.dump` and `JFR.start` work on a running app; `JFR.view hot-methods` shows live data.
 - `:read !jfr view gc file.jfr` puts a text view into a Neovim buffer; `jfr view` lists the views.
-- Flame graphs need JDK Mission Control or another external viewer.
+- Flame graphs need JDK Mission Control or another external viewer; Part 17 builds an HTML one.
 
 **Series: Neovim as a Java IDE.** Previous: [Run configurations and Maven tasks in Neovim](/devtools/09-run-configurations-and-maven-tasks/) · Next: [A database tool in Neovim with vim-dadbod](/devtools/11-database-tool-dadbod/)
 

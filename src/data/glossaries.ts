@@ -370,5 +370,29 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A practice game in the nvim-spring-ide configuration. :IdeTrainer times rounds for core Vim keys and for the Java and Spring Boot IDE keys of this series, and it never writes files.',
     },
+    {
+      term: 'Flame graph',
+      articleId: '17-flame-graphs-from-jfr',
+      definition:
+        'A picture of sampled call stacks. Each box is a method, its width is the share of samples that included it, and the boxes above it are what it called. The async-profiler converter builds one from a .jfr file.',
+    },
+    {
+      term: 'Actuator',
+      articleId: '18-observing-a-running-app',
+      definition:
+        'Spring Boot\'s production-ready endpoints under /actuator, such as health, metrics, loggers and mappings. Only health is exposed on the web by default.',
+    },
+    {
+      term: 'Structured logging',
+      articleId: '18-observing-a-running-app',
+      definition:
+        'Logging as one JSON object per line. Spring Boot writes it with logging.structured.format.console or .file set to ecs, logstash or gelf, and jq can filter it.',
+    },
+    {
+      term: 'spring.config.additional-location',
+      articleId: '19-a-complete-development-loop',
+      definition:
+        'A Spring Boot property that reads extra configuration files, such as application-dev.properties, from another folder, so profile settings can stay outside the repository.',
+    },
   ],
 };
