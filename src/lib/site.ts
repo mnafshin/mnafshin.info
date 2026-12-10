@@ -4,6 +4,7 @@ export const SITE_DESCRIPTION =
 
 export const LINKS = {
   github: 'https://github.com/mnafshin',
+  springuniverseCode: 'https://github.com/mnafshin/springuniverse-code',
   linkedin: 'https://www.linkedin.com/in/mnafshin',
   springuniverse: 'https://www.youtube.com/@springuniverse',
   termsplained: 'https://www.youtube.com/@Termsplained',
