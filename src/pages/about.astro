@@ -1,17 +1,24 @@
 ---
 /**
- * TODO(Afshin): expand this bio with any credentials, timeline or
- * experience you want public. Keep only facts you are happy to stand
- * behind; do not invent.
+ * About me.
+ *
+ * Afshin: this page is built only from the facts you gave on 10 Dec 2026
+ * (backend developer, Java/Spring, Spring Certified Professional 2022,
+ * official Spring training, and the earlier roles listed below). Your current
+ * employer and any personal details are deliberately left out.
+ * Tweak the wording in the sections below, and add anything else you want
+ * public — keep only facts you are happy to stand behind.
  */
 import SectionIcon from '../components/SectionIcon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getVisibleSections } from '../lib/posts';
-import { LINKS, SITE_DESCRIPTION, SITE_TITLE, withBase } from '../lib/site';
+import { LINKS, SITE_TITLE, withBase } from '../lib/site';
 import { breadcrumbList, personPage } from '../lib/structured-data';
 
 const sections = await getVisibleSections();
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const description =
+  'About Afshin Amini, a backend developer whose core strength is Java and Spring: what this blog and its channels are for, his background, certification and links.';
 const jsonLd = [
   personPage(Astro.site),
   breadcrumbList(
@@ -20,25 +27,78 @@ const jsonLd = [
     Astro.site,
   ),
 ];
+
+const experience = [
+  {
+    role: 'Software Engineer',
+    org: 'Kuehne+Nagel',
+    when: '2020–2025',
+    detail: 'Including the Angular LCL Dashboard.',
+  },
+  {
+    role: 'Software Engineer',
+    org: 'Paderborn University',
+    detail: 'A React metadata search frontend on Spring Boot and Elasticsearch.',
+  },
+  { org: 'Iran Argham' },
+  { org: 'Freelance work' },
+];
+
+const skills = ['Java', 'Spring', 'Spring Boot', 'TypeScript', 'Angular'];
 ---
-<BaseLayout
-  title="About"
-  description={`About ${SITE_TITLE}: ${SITE_DESCRIPTION}`}
-  jsonLd={jsonLd}
->
+<BaseLayout title="About" description={description} jsonLd={jsonLd}>
   <div class="wrap-narrow section-page about-page">
-    <p class="eyebrow">About</p>
-    <h1>{SITE_TITLE}</h1>
+    <header class="about-hero">
+      <span class="about-avatar" aria-hidden="true">AA</span>
+      <div>
+        <p class="eyebrow">About me</p>
+        <h1>{SITE_TITLE}</h1>
+        <p class="about-role">Backend developer · Java and Spring</p>
+      </div>
+    </header>
+
     <p class="lede">
-      I’m a Java and Spring developer. I teach on YouTube and write here about
-      the same topics: practical Spring work, and clear explanations of the
-      terms that keep coming up.
+      I’m a backend developer, and my core strength is Java and Spring. I teach
+      on YouTube and write here about the same topics.
     </p>
+
+    <h2>What this site is for</h2>
     <p>
-      This site, <a href={withBase()}>mnafshin.info</a>, is a set of short
-      articles in learning order for backend developers, on Spring, AI terms,
-      security, databases, Kubernetes and system design.
+      <a href={withBase()}>mnafshin.info</a> is a set of short articles, in
+      learning order, for backend developers. It collects the written side of my
+      YouTube channels, <a href={LINKS.springuniverse}>SpringUniverse</a> for
+      practical Spring and Spring Boot work and
+      <a href={LINKS.termsplained}>Termsplained</a> for clear explanations of the
+      AI terms that keep coming up, alongside learning paths on security,
+      databases, Kubernetes, system design and developer tools.
     </p>
+
+    <h2>Background</h2>
+    <ol class="about-timeline">
+      {experience.map((item) => (
+        <li>
+          <p class="about-timeline-title">
+            {item.role ? <>{item.role}{item.org && <> · {item.org}</>}</> : item.org}
+          </p>
+          {(item.when || item.detail) && (
+            <p class="about-timeline-detail muted">
+              {item.when}{item.when && item.detail && ' · '}{item.detail}
+            </p>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <h2>Certification</h2>
+    <ul class="about-list">
+      <li><strong>Spring Certified Professional</strong> (2022)</li>
+      <li>Official Spring training courses</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <ul class="about-skills">
+      {skills.map((skill) => <li>{skill}</li>)}
+    </ul>
 
     <h2>Learning paths</h2>
     <ul class="about-paths">
@@ -53,11 +113,12 @@ const jsonLd = [
       ))}
     </ul>
 
-    <h2>Elsewhere</h2>
+    <h2>Find me elsewhere</h2>
     <ul class="link-row">
       <li><a href={LINKS.springuniverse}>SpringUniverse on YouTube</a></li>
       <li><a href={LINKS.termsplained}>Termsplained on YouTube</a></li>
       <li><a href={LINKS.github} rel="me">GitHub</a></li>
+      <li><a href={LINKS.springuniverseCode}>SpringUniverse companion code</a></li>
       <li><a href={LINKS.linkedin} rel="me">LinkedIn</a></li>
     </ul>
   </div>

@@ -9,6 +9,14 @@ export function author(site: URL | undefined) {
     name: SITE_TITLE,
     url: new URL('about/', site).toString(),
     sameAs: [LINKS.github, LINKS.linkedin, LINKS.springuniverse, LINKS.termsplained],
+    jobTitle: 'Backend developer',
+    knowsAbout: ['Java', 'Spring', 'Spring Boot', 'TypeScript', 'Angular'],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Spring Certified Professional',
+      dateCreated: '2022',
+      credentialCategory: 'certification',
+    },
   };
 }
 
@@ -156,7 +164,7 @@ export function personPage(site: URL | undefined) {
   return {
     '@context': 'https://schema.org',
     ...author(site),
-    description: SITE_DESCRIPTION,
+    description: 'Backend developer. Core strength: Java and Spring.',
   };
 }
 
