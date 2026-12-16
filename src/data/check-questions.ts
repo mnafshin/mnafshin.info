@@ -71,6 +71,26 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Information disclosure means data reaching the wrong people. It breaks confidentiality.',
     },
   ],
+  'security/trust-boundaries': [
+    {
+      prompt: 'What does the rule "validate on the way in, encode on the way out" mean?',
+      choices: ['Check incoming data against your rules, and write outgoing data so the destination reads it as data', 'Encode data before storing it, then check it when it is read back', 'Remove every special character from input so nothing needs encoding later'],
+      answer: 0,
+      explain: 'Validation checks that incoming data is what you expect. Encoding happens later, for the exact place the data goes, so that place treats it as plain data.',
+    },
+    {
+      prompt: 'A note title is valid and contains punctuation such as & and quotes. How should TeamNotes store it?',
+      choices: ['Already HTML-encoded, so every page is safe', 'With the punctuation removed', 'Exactly as the user typed it'],
+      answer: 2,
+      explain: 'Stored data should stay in its original form. Encoding belongs on the way out, matched to each destination; storing it encoded leads to double encoding.',
+    },
+    {
+      prompt: 'Why can input validation not replace output encoding?',
+      choices: ['Because validation only runs in the browser', 'Because a valid value can still contain characters that are special at a destination, and each destination has its own rules', 'Because validation is slower than encoding'],
+      answer: 1,
+      explain: 'Validation protects your app\'s rules. Whether a value is read as data or as instructions depends on where it goes, so each destination needs its own encoding or safe API.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',
