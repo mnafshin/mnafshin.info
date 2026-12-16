@@ -170,6 +170,10 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'Data-flow diagram', articleId: 'threat-modeling-in-30-minutes', definition: 'A simple sketch of a system: boxes for its parts and arrows for the data that moves between them.' },
     { term: 'Trust boundary', articleId: 'threat-modeling-in-30-minutes', definition: 'The point where data crosses from places you do not control, such as the browser, into your own trusted code.' },
     { term: 'STRIDE', articleId: 'threat-modeling-in-30-minutes', definition: 'Six threat prompts: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.' },
+    { term: 'Input validation', articleId: 'trust-boundaries', definition: 'Checking that incoming data meets the application\'s rules for form (type, format, length) and meaning before the application uses it.' },
+    { term: 'Allowlist', articleId: 'trust-boundaries', definition: 'A validation rule that describes what is accepted and rejects everything else. The opposite, a denylist, tries to name everything bad and is easier to get around.' },
+    { term: 'Output encoding', articleId: 'trust-boundaries', definition: 'Rewriting special characters so that the destination, such as a web page, treats data as ordinary text rather than as instructions. The right encoding depends on the destination.' },
+    { term: 'Parameterized query', articleId: 'trust-boundaries', definition: 'A database query in which the query and the values are sent separately, so the database always treats the values as data.' },
   ],
   db: [
     {

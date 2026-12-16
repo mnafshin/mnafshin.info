@@ -45,6 +45,7 @@ export const SECURITY_CONCEPT_ORDER = [
   'what-secure-software-means',
   'secure-by-design-lifecycle',
   'threat-modeling-in-30-minutes',
+  'trust-boundaries',
 ] as const;
 
 /** Published SecurityPlained concept articles, in learning order. */
