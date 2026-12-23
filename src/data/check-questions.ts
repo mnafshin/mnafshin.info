@@ -315,6 +315,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Safe download headers stop browsers from sniffing or executing untrusted attachments in your site\'s origin, complementing server-side object-level authorization.',
     },
   ],
+  'security/oauth2-and-openid-connect': [
+    {
+      prompt: 'How do OAuth 2 and OpenID Connect (OIDC) differ?',
+      choices: [
+        'OAuth 2 is for delegated authorization (what an app may access), while OpenID Connect is an identity layer on top of OAuth 2 for user authentication (who the user is)',
+        'OAuth 2 replaces HTTPS encryption, while OpenID Connect replaces database passwords',
+        'OAuth 2 is only for mobile apps, while OpenID Connect is only for browser cookies',
+      ],
+      answer: 0,
+      explain: 'OAuth 2 grants scoped API access without sharing passwords; OpenID Connect builds on OAuth 2 to verify user identity with an ID token.',
+    },
+    {
+      prompt: 'Which token is meant for calling a protected API on a Resource Server, and which token tells the Client who signed in?',
+      choices: [
+        'The ID token calls the API, and the refresh token identifies the user to the Client',
+        'The access token calls the Resource Server API, and the ID token proves user identity to the Client',
+        'Both the ID token and the access token are interchangeable and can be sent anywhere',
+      ],
+      answer: 1,
+      explain: 'Each token has one job: access tokens are for Resource Servers (APIs), ID tokens are for the Client to verify who authenticated, and refresh tokens obtain new access tokens from the Authorization Server.',
+    },
+    {
+      prompt: 'Why does the authorization code flow return a short-lived code to the browser instead of returning the access token directly in the redirect URL?',
+      choices: [
+        'Because browsers cannot parse JSON responses from HTTPS servers',
+        'So the Client can exchange the short-lived code for tokens over a direct server-to-server back channel, keeping tokens out of browser history and referrer headers',
+        'So the Resource Server never has to verify token signatures or scopes',
+      ],
+      answer: 1,
+      explain: 'Splitting the flow into a front-channel code redirect and a back-channel token exchange keeps actual access and refresh tokens out of the browser URL.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',
