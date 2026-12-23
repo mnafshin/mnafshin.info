@@ -463,6 +463,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A wait cycle where two or more transactions each hold a lock the other needs. PostgreSQL aborts one with SQLSTATE 40P01; prevent deadlocks by locking rows in a consistent sorted order.',
     },
+    {
+      term: 'Advisory lock',
+      articleId: '08-choosing-a-concurrency-strategy',
+      definition:
+        'An application-defined PostgreSQL lock (such as pg_try_advisory_xact_lock) not tied to a table row, useful for coordinating singleton jobs across nodes sharing Postgres.',
+    },
+    {
+      term: 'Distributed lock',
+      articleId: '08-choosing-a-concurrency-strategy',
+      definition:
+        'A coordination lease (often in Redis or via PostgreSQL advisory locks) used when mutual exclusion must span multiple app nodes or external calls outside a single DB transaction.',
+    },
+    {
+      term: 'Fencing token',
+      articleId: '08-choosing-a-concurrency-strategy',
+      definition:
+        'A monotonically increasing number issued with each distributed lock grant and verified by the storage layer (WHERE fence_token < $token) so a paused stale holder cannot overwrite newer work.',
+    },
   ],
   k8s: [
     {
