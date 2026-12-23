@@ -834,6 +834,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'A crash between broker acknowledgement and offset/row update causes the relay to republish the same event on restart, making delivery at-least-once rather than exactly-once.',
     },
   ],
+  'system-design/sd06-delivery-guarantees-ordering-partitions': [
+    {
+      prompt: 'Why is "effectively once" across Kafka and a downstream service like Portfolio Ledger built on at-least-once delivery plus an idempotent consumer?',
+      choices: [
+        'Because Kafka cannot replicate messages to more than one broker',
+        'Because Kafka transactions only span Kafka-to-Kafka reads and writes and cannot roll back an external database write or API call',
+        'Because at-least-once delivery automatically removes all duplicate messages on the broker',
+      ],
+      answer: 1,
+      explain:
+        'Broker-level exactly-once semantics only coordinate internal broker state; once a consumer mutates an external database or calls an API, idempotent consumer handling is required to absorb redeliveries.',
+    },
+    {
+      prompt: 'What is the main trade-off between keying orders.events by orderId versus accountId?',
+      choices: [
+        'orderId spreads load evenly and keeps each order lifecycle in order, whereas accountId also orders across an account\'s multiple orders but risks hot keys on high-volume accounts',
+        'accountId guarantees global ordering across all accounts, whereas orderId disables ordering',
+        'orderId only works in Amazon SQS FIFO, whereas accountId only works in Kafka',
+      ],
+      answer: 0,
+      explain:
+        'High-cardinality orderId keys avoid partition skew while preserving per-order order; coarser accountId keys can saturate one partition when a single institutional account drives a large share of traffic.',
+    },
+    {
+      prompt: 'Which implementation mistake breaks per-key ordering even when every event carries the right partition key?',
+      choices: [
+        'Setting acks=all and enable.idempotence=true on the Kafka producer',
+        'Assigning one consumer per partition in a consumer group',
+        'Dispatching records polled from one partition to an unordered multi-threaded worker pool, or forwarding a failed event to a retry topic while advancing past later events for the same key',
+      ],
+      answer: 2,
+      explain:
+        'Unordered worker pools and non-blocking retry topics let later events for the same key finish ahead of earlier ones, violating per-key sequence.',
+    },
+  ],
   'terms/agent-vs-agentic-vs-chatbot': [
     {
       prompt: 'How does a chatbot behave?',
