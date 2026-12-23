@@ -343,6 +343,10 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'Canonical path', articleId: 'file-uploads-and-path-traversal', definition: 'A single, fully resolved absolute filesystem path with relative segments and symbolic links expanded, used to verify that a target stays inside an allowed base directory.' },
     { term: 'Magic bytes', articleId: 'file-uploads-and-path-traversal', definition: 'The fixed sequence of leading bytes at the start of a file that identifies its actual binary format (such as PNG or PDF), independently of its filename extension or HTTP Content-Type header.' },
     { term: 'Web root', articleId: 'file-uploads-and-path-traversal', definition: 'The directory from which a web server directly serves or executes files in response to HTTP requests; user-uploaded files should be stored outside it.' },
+    { term: 'OAuth 2', articleId: 'oauth2-and-openid-connect', definition: 'A delegated authorization framework that lets a user grant one application limited access to their data on another service without sharing their password.' },
+    { term: 'OpenID Connect (OIDC)', articleId: 'oauth2-and-openid-connect', definition: 'An identity layer built on top of OAuth 2 that lets an application verify who a user is and receive basic profile claims in a signed ID token.' },
+    { term: 'ID token', articleId: 'oauth2-and-openid-connect', definition: 'A signed JSON Web Token (JWT) issued by an OpenID Connect provider to the client application as proof that the user authenticated and who they are; it is meant for the client, not for calling APIs.' },
+    { term: 'OAuth scope', articleId: 'oauth2-and-openid-connect', definition: 'A named permission string (such as openid or calendar:read) that a client requests during an OAuth 2 flow to limit what an issued access token is allowed to do.' },
   ],
   db: [
     {
