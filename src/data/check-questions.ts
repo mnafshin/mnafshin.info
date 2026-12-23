@@ -569,6 +569,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Pages count from zero, so page=1 is the second page. Hibernate runs one query for the slice of rows and one COUNT query for totalElements and totalPages.',
     },
   ],
+  'spring/transactional-and-rollback-rules': [
+    {
+      prompt: 'Without @Transactional on OrderService.placeOrder, what happens if payment fails after products.save() and orders.save()?',
+      choices: [
+        'Spring Data JPA automatically rolls back both saves',
+        'Each save() already committed in its own transaction, so the reduced stock and unpaid order remain in the database',
+        'Neither save runs until the HTTP response is sent',
+      ],
+      answer: 1,
+      explain:
+        'Spring Data JPA repository save() methods are transactional on their own, so without an outer @Transactional boundary each save commits immediately.',
+    },
+    {
+      prompt: 'By default, which exceptions cause a Spring @Transactional method to roll back?',
+      choices: [
+        'Unchecked exceptions (RuntimeException and Error) only; checked exceptions commit by default',
+        'Checked exceptions only',
+        'Every Throwable, including checked exceptions',
+      ],
+      answer: 0,
+      explain:
+        'Spring rolls back by default only for RuntimeException (and subclasses) and Error; checked exceptions commit unless you configure rollbackFor.',
+    },
+    {
+      prompt: 'How do you make placeOrder roll back when the checked PaymentDeclinedException is thrown?',
+      choices: [
+        'Annotate the method with @Transactional(rollbackFor = PaymentDeclinedException.class)',
+        'Call placeOrder from another method in the same class using this',
+        'Remove the throws clause from the method signature',
+      ],
+      answer: 0,
+      explain:
+        'Adding rollbackFor = PaymentDeclinedException.class tells Spring to roll back the transaction whenever that checked exception or a subclass escapes the method.',
+    },
+  ],
   'spring/rest-apis-crud-errors-and-versioning': [
     {
       prompt: 'Which status codes fit a successful GET, a successful POST that created something, and a successful DELETE with no body?',

@@ -191,6 +191,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A query result that selects only the fields you ask for, such as into a Java record, instead of loading full managed entities.',
     },
+    {
+      term: '@Transactional',
+      articleId: 'transactional-and-rollback-rules',
+      definition:
+        'A Spring annotation that wraps a method in one database transaction through a proxy so all writes commit together or roll back together.',
+    },
+    {
+      term: 'Rollback rule',
+      articleId: 'transactional-and-rollback-rules',
+      definition:
+        'A setting on @Transactional—such as rollbackFor—that decides which thrown exceptions undo a transaction instead of committing it.',
+    },
+    {
+      term: 'Checked exception',
+      articleId: 'transactional-and-rollback-rules',
+      definition:
+        'A Java exception extending Exception (not RuntimeException) that the compiler requires you to catch or declare with throws; Spring commits transactions on checked exceptions by default.',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },
