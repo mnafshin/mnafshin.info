@@ -941,6 +941,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A translation boundary placed between a legacy or acquired system and newer services so cryptic source schemas are mapped into clean canonical domain events.',
     },
+    {
+      term: 'Optimistic concurrency control',
+      articleId: 'sd12-concurrency-control-across-services',
+      definition:
+        'A lock-free way to prevent lost updates by carrying a version or HTTP ETag on reads and rejecting writes with 412 Precondition Failed or 409 Conflict when the version has changed.',
+    },
+    {
+      term: 'Distributed lease',
+      articleId: 'sd12-concurrency-control-across-services',
+      definition:
+        'A time-bounded lock held in a shared coordinator (such as Redis, etcd, or ZooKeeper) with a TTL so a crashed worker does not hold the lock forever.',
+    },
+    {
+      term: 'Fencing token',
+      articleId: 'sd12-concurrency-control-across-services',
+      definition:
+        'A monotonically increasing number issued by a lock service on each lease grant and checked by the target store or service to reject late writes from paused earlier lock holders.',
+    },
   ],
   devtools: [
     {

@@ -1830,6 +1830,42 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'CDC always carries replication lag (milliseconds normally, seconds or minutes during spikes or backfills). That stale-read window is fine for search, reporting, and analytics, but unsafe for pre-trade risk checks, cash holds, and live order-book state.',
     },
   ],
+  'system-design/sd12-concurrency-control-across-services': [
+    {
+      prompt: 'Two services read order ord-4821 with ETag "7". The first updates it successfully. What happens when the second sends PATCH with If-Match: "7"?',
+      choices: [
+        'The server queues the second request until the first finishes, then overwrites the order',
+        'The server rejects the stale write with 412 Precondition Failed so the caller can reload and decide whether to retry',
+        'HTTP automatically merges both JSON payloads without telling either caller',
+      ],
+      answer: 1,
+      explain:
+        'If-Match enforces optimistic concurrency: when the stored version no longer matches "7", the owning service returns 412 Precondition Failed to prevent a lost update.',
+    },
+    {
+      prompt: 'Why is a TTL-based distributed lock alone unsafe when correctness requires only one writer at a time?',
+      choices: [
+        'A worker can hit a GC pause or network stall longer than the TTL, wake up after another worker takes the lock, and overwrite the newer work',
+        'TTL leases cannot be stored in Redis or etcd',
+        'Locks with a TTL never expire if a worker crashes',
+      ],
+      answer: 0,
+      explain:
+        'Expiring a lease frees the lock for another worker, but it cannot freeze a paused process that still believes it holds the lock when it wakes up.',
+    },
+    {
+      prompt: 'What makes a fencing token stop a stale lock holder from corrupting shared state?',
+      choices: [
+        'The lock server kills the old worker process over SSH before granting the next lease',
+        'The client refreshes its own local clock before every write',
+        'Each lease receives a strictly increasing token, and the target service or store rejects any write carrying a token lower than the highest one it has seen',
+      ],
+      answer: 2,
+      explain:
+        'Because the target resource itself checks the monotonic fencing token, any delayed write from an earlier lock holder is rejected even after a long pause.',
+    },
+  ],
+
   'terms/agent-vs-agentic-vs-chatbot': [
     {
       prompt: 'How does a chatbot behave?',
