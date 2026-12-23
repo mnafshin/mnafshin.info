@@ -59,6 +59,7 @@ export const SYSTEM_DESIGN_CONCEPT_ORDER = [
   'sd05-transactional-outbox-and-relay',
   'sd06-delivery-guarantees-ordering-partitions',
   'sd07-idempotency-end-to-end',
+  'sd08-retries-dlq-and-replay',
 ] as const;
 
 /** Published System Design concept articles, in learning order. */

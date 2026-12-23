@@ -1166,6 +1166,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Setting a field to a fixed target state (status = CANCELLED) produces the same result whether run once or ten times, unlike subtracting from a balance or appending unkeyed rows.',
     },
   ],
+  'system-design/sd08-retries-dlq-and-replay': [
+    {
+      prompt: 'Booking receives an OrderAccepted event with an invalid ISIN (XX0000000000) that fails validation. What should the consumer do?',
+      choices: [
+        'Retry it with exponential backoff for up to 24 hours in case validation starts passing',
+        'Route it straight to the dead-letter queue with diagnostic metadata, because it is a non-retryable poison pill',
+        'Drop the event silently and commit the offset so the partition keeps moving',
+      ],
+      answer: 1,
+      explain:
+        'A payload that violates schema or domain rules will fail on every retry. Routing poison pills directly to an alerted DLQ with error and trace metadata avoids wasting retries while preserving the event for triage.',
+    },
+    {
+      prompt: 'What is the main trade-off of moving failed Kafka events to non-blocking retry topics instead of retrying in place?',
+      choices: [
+        'Other partitions stop receiving messages until the retry topic drains',
+        'Events for the same partition key can be processed out of order while an earlier event waits in a retry topic',
+        'Kafka disables consumer group commits whenever a retry topic is used',
+      ],
+      answer: 1,
+      explain:
+        'Non-blocking retry topics avoid head-of-line blocking on the main partition, but a newer event (such as OrderCancelled) can arrive and run before an older OrderAccepted returns from the retry topic.',
+    },
+    {
+      prompt: 'Which combination makes replaying messages from a dead-letter queue safe for live traffic and data integrity?',
+      choices: [
+        'Replaying all parked events at maximum speed and disabling idempotency checks during recovery',
+        'Idempotent consumers, a throttled redrive rate, and filtering out stale or superseded events before replay',
+        'Deleting the original trace metadata and replaying straight into a new database without the broker',
+      ],
+      answer: 1,
+      explain:
+        'Safe replay relies on idempotent consumers (so partial prior work is never doubled), rate limiting (so redrive does not overwhelm live traffic), and skipping events whose state has already been superseded.',
+    },
+  ],
   'terms/agent-vs-agentic-vs-chatbot': [
     {
       prompt: 'How does a chatbot behave?',
