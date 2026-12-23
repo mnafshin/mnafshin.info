@@ -823,6 +823,36 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A temporary troubleshooting container attached to a running Pod with kubectl debug; it shares the Pod network namespace (and optionally a target container process namespace) so you can debug minimal or distroless images without restarting the Pod.',
     },
+    {
+      term: 'Resource request',
+      articleId: 'resource-requests-and-limits-and-qos',
+      definition:
+        'The minimum amount of CPU or memory a container is guaranteed. The scheduler uses requests to choose a node, and a Pod that fits on no node stays Pending.',
+    },
+    {
+      term: 'Resource limit',
+      articleId: 'resource-requests-and-limits-and-qos',
+      definition:
+        'The maximum amount of CPU or memory a container may use at runtime, enforced by the Linux kernel with cgroups. Exceeding a CPU limit throttles the container; exceeding a memory limit gets it killed.',
+    },
+    {
+      term: 'CPU throttling',
+      articleId: 'resource-requests-and-limits-and-qos',
+      definition:
+        'What happens when a container uses up the CPU time its CPU limit allows in a short period: the kernel pauses it until the next period, so it keeps running but responds more slowly.',
+    },
+    {
+      term: 'OOMKilled',
+      articleId: 'resource-requests-and-limits-and-qos',
+      definition:
+        'The termination reason Kubernetes reports when the kernel kills a container that went beyond its memory limit (exit code 137); the kubelet then restarts it according to its restart policy.',
+    },
+    {
+      term: 'QoS class',
+      articleId: 'resource-requests-and-limits-and-qos',
+      definition:
+        'The Quality of Service class Kubernetes infers for each Pod from its CPU and memory requests and limits—Guaranteed, Burstable, or BestEffort—used as a guide for eviction order when a node runs low on memory.',
+    },
   ],
   'system-design': [
     {
