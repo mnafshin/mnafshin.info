@@ -195,6 +195,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Wrapping an indexed column in a function prevents a direct seek into a plain column index. A unique expression index on (lower(email)) speeds up the query and enforces case-insensitive uniqueness.',
     },
   ],
+  'db/04-reading-query-plans-explain': [
+    {
+      prompt: 'What is the crucial difference between EXPLAIN and EXPLAIN (ANALYZE, BUFFERS) on an UPDATE or DELETE?',
+      choices: [
+        'Neither command executes the statement',
+        'EXPLAIN only estimates a plan; EXPLAIN (ANALYZE, BUFFERS) actually executes the statement and modifies data unless you wrap it in BEGIN; ... ROLLBACK;',
+        'EXPLAIN (ANALYZE, BUFFERS) only works on SELECT statements and always errors on UPDATE',
+      ],
+      answer: 1,
+      explain: 'ANALYZE really runs the query to measure actual timings, row counts, and buffer hits/reads, so always wrap write statements in a rolled-back transaction.',
+    },
+    {
+      prompt: 'A plan node shows (actual time=0.200..0.500 rows=10.00 loops=100). How much total time did that node spend?',
+      choices: [
+        '0.5 ms total, because actual time is already summed across all loops',
+        'About 50 ms total, because actual time and actual rows are per-loop averages and must be multiplied by loops',
+        '0.2 ms total, because only startup time counts inside a loop',
+      ],
+      answer: 1,
+      explain: 'PostgreSQL reports actual time and actual rows per loop. Multiply 0.500 ms by 100 loops to get the node\'s real total of about 50 ms.',
+    },
+    {
+      prompt: 'You see a Seq Scan with estimated rows=50, actual rows=50000, and Rows Removed by Filter: 49500. What are the two most useful things this tells you?',
+      choices: [
+        'The table is small and no changes are needed',
+        'Table statistics are likely stale (run ANALYZE) and a missing or mismatched index is forcing PostgreSQL to scan and discard most rows',
+        'PostgreSQL is using an Index Only Scan with a cold visibility map',
+      ],
+      answer: 1,
+      explain: 'A huge gap between estimated and actual rows points to stale statistics, and heavy Rows Removed by Filter on a Seq Scan points to a missing or poorly ordered index.',
+    },
+  ],
   'k8s/containers-images-and-orchestration': [
     {
       prompt: 'What is a container, in this article\'s terms?',

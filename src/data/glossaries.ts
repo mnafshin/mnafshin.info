@@ -281,6 +281,30 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'An index built on the result of a function or expression, such as lower(email), so queries filtering on that expression can seek the index and enforce computed uniqueness.',
     },
+    {
+      term: 'Query plan',
+      articleId: '04-reading-query-plans-explain',
+      definition:
+        'The tree of scan, join, and sort steps PostgreSQL\'s planner chooses before running a SQL statement, ordered from innermost child nodes up to the root.',
+    },
+    {
+      term: 'EXPLAIN (ANALYZE, BUFFERS)',
+      articleId: '04-reading-query-plans-explain',
+      definition:
+        'A PostgreSQL command that runs a query and prints its plan with real timings, actual row counts, loop counts, and 8 KB buffer cache hits and reads. Wrap writes in BEGIN; ... ROLLBACK;.',
+    },
+    {
+      term: 'Bitmap scan',
+      articleId: '04-reading-query-plans-explain',
+      definition:
+        'A two-step scan (Bitmap Index Scan + Bitmap Heap Scan) that gathers matching row locations from one or more indexes into a bitmap, then reads each heap page once in physical order.',
+    },
+    {
+      term: 'Hash join',
+      articleId: '04-reading-query-plans-explain',
+      definition:
+        'A join strategy that builds an in-memory hash table from the smaller input and probes it with rows from the larger input — PostgreSQL\'s common choice for medium-to-large equality joins.',
+    },
   ],
   k8s: [
     {
