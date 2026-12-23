@@ -372,6 +372,30 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'PostgreSQL\'s sequential crash-recovery log. Change records are flushed to the WAL before COMMIT returns, allowing PostgreSQL to replay committed transactions after a crash.',
     },
+    {
+      term: 'MVCC',
+      articleId: '06-isolation-levels-and-anomalies',
+      definition:
+        'Multi-Version Concurrency Control: PostgreSQL keeps multiple row versions so each query reads a consistent snapshot without readers blocking writers or writers blocking readers.',
+    },
+    {
+      term: 'Isolation level',
+      articleId: '06-isolation-levels-and-anomalies',
+      definition:
+        'The setting that controls when a transaction takes its MVCC snapshot and which concurrency anomalies are prevented. PostgreSQL implements Read Committed, Repeatable Read, and Serializable.',
+    },
+    {
+      term: 'Write skew',
+      articleId: '06-isolation-levels-and-anomalies',
+      definition:
+        'A concurrency anomaly where two transactions read overlapping data and each updates a different row, leaving a multi-row business invariant broken even though neither wrote the same row.',
+    },
+    {
+      term: 'SQLSTATE 40001',
+      articleId: '06-isolation-levels-and-anomalies',
+      definition:
+        'PostgreSQL\'s serialization-failure error code under Repeatable Read or Serializable. Applications must catch 40001, roll back, and retry the transaction from the start.',
+    },
   ],
   k8s: [
     {
