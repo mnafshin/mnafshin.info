@@ -387,6 +387,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'SQLSTATE 40001 signals a serialization conflict; the aborted transaction must be rolled back and retried cleanly from the start.',
     },
   ],
+  'db/07-locking-optimistic-pessimistic-deadlocks': [
+    {
+      prompt: 'In optimistic locking with a version column, what does 0 affected rows on UPDATE ... WHERE product_id = 5 AND version = 1 mean, and what HTTP status fits a REST API using If-Match?',
+      choices: [
+        'The update succeeded silently; return 200 OK',
+        'Another writer changed the row first (or deleted it); return 412 Precondition Failed so the client reloads',
+        'PostgreSQL deadlocked; return 503 Service Unavailable',
+      ],
+      answer: 1,
+      explain: 'Zero affected rows signals a version mismatch: another transaction updated the row first, so an API using ETag/If-Match returns HTTP 412 Precondition Failed.',
+    },
+    {
+      prompt: 'How does UPDATE inventory SET quantity_on_hand = quantity_on_hand - 3 WHERE product_id = 5 AND quantity_on_hand >= 3 prevent oversell?',
+      choices: [
+        'It locks the entire database until checkout finishes',
+        'PostgreSQL locks the matching row for the statement and re-checks quantity_on_hand >= 3 against the latest committed value, returning 0 rows if stock is gone',
+        'It disables ACID isolation so only one user can connect at a time',
+      ],
+      answer: 1,
+      explain: 'A single conditional UPDATE locks the row automatically, evaluates the stock predicate on the latest committed row, and updates 0 rows if stock is insufficient.',
+    },
+    {
+      prompt: 'What is the simplest way to prevent deadlocks (SQLSTATE 40P01) when two transactions need to lock multiple inventory rows?',
+      choices: [
+        'Always lock rows in the same deterministic order, such as ORDER BY product_id',
+        'Use READ UNCOMMITTED so PostgreSQL never takes row locks',
+        'Avoid BEGIN/COMMIT blocks altogether',
+      ],
+      answer: 0,
+      explain: 'Deadlocks happen when transactions acquire locks in opposite orders; locking rows in a consistent sorted order (like ORDER BY product_id) eliminates the wait cycle.',
+    },
+  ],
   'k8s/containers-images-and-orchestration': [
     {
       prompt: 'What is a container, in this article\'s terms?',
