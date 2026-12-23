@@ -326,6 +326,30 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A join strategy that builds an in-memory hash table from the smaller input and probes it with rows from the larger input — PostgreSQL\'s common choice for medium-to-large equality joins.',
     },
+    {
+      term: 'Transaction',
+      articleId: '05-transactions-and-acid',
+      definition:
+        'A unit of work that bundles one or more SQL statements with BEGIN, COMMIT, and ROLLBACK so they succeed together or leave no partial changes behind.',
+    },
+    {
+      term: 'ACID',
+      articleId: '05-transactions-and-acid',
+      definition:
+        'The four core transaction guarantees: Atomicity (all or nothing), Consistency (valid state to valid state), Isolation (hiding uncommitted work from concurrent sessions), and Durability (surviving crashes after COMMIT).',
+    },
+    {
+      term: 'Savepoint',
+      articleId: '05-transactions-and-acid',
+      definition:
+        'A named marker inside a transaction that lets you undo only the work after it with ROLLBACK TO SAVEPOINT without aborting the entire outer transaction.',
+    },
+    {
+      term: 'Write-Ahead Logging (WAL)',
+      articleId: '05-transactions-and-acid',
+      definition:
+        'PostgreSQL\'s sequential crash-recovery log. Change records are flushed to the WAL before COMMIT returns, allowing PostgreSQL to replay committed transactions after a crash.',
+    },
   ],
   k8s: [
     {
