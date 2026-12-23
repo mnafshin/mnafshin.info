@@ -819,6 +819,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Kubernetes refreshes directory-mounted ConfigMap and Secret volumes automatically after a short sync delay, but a volumeMount that uses subPath does not receive updates until the Pod restarts.',
     },
   ],
+  'k8s/probes-and-graceful-shutdown': [
+    {
+      prompt: 'Why should you avoid checking an external database like Postgres inside a Kubernetes liveness probe?',
+      choices: [
+        'Kubernetes blocks outbound network connections from liveness probes',
+        'A brief database blip would cause kubelet to restart every application Pod at once, triggering a restart storm instead of fixing the database',
+        'Liveness probes only support TCP sockets and cannot query a database',
+      ],
+      answer: 1,
+      explain: 'A failed liveness probe tells kubelet to restart the container. If Postgres hiccups, restarting every order-service replica will not fix Postgres and makes recovery worse with cold JVM starts.',
+    },
+    {
+      prompt: 'Your order-service writes orders to Postgres synchronously and publishes events to Kafka asynchronously via a transactional outbox. Kafka becomes degraded, while HTTP order requests still succeed. What should the readiness probe report?',
+      choices: [
+        'Ready (UP), because order-service can still serve incoming HTTP requests while Kafka events wait to be relayed',
+        'Not ready (DOWN), so every Pod is pulled from Service traffic until Kafka fully recovers',
+        'Failed liveness, so kubelet restarts the Pods to reset their Kafka connections',
+      ],
+      answer: 0,
+      explain: 'Readiness should reflect whether a Pod can usefully handle incoming requests. Failing readiness for a degraded asynchronous dependency like Kafka takes a working synchronous API offline unnecessarily.',
+    },
+    {
+      prompt: 'Why do backend Services in Kubernetes often pair a short preStop sleep with application graceful shutdown (such as Spring Boot server.shutdown=graceful)?',
+      choices: [
+        'Because kubelet will not send SIGTERM unless a preStop hook is defined',
+        'Because EndpointSlice/proxy updates and SIGTERM happen in parallel, so a brief preStop sleep gives traffic routing rules time to stop sending new requests before the app closes its listening socket',
+        'Because preStop automatically extends terminationGracePeriodSeconds by 30 seconds',
+      ],
+      answer: 1,
+      explain: 'When a Pod enters Terminating, kube-proxy and Ingress controllers update asynchronously while kubelet sends SIGTERM. A short preStop sleep keeps the app serving straggler requests while routing rules catch up, and terminationGracePeriodSeconds must cover both preStop and in-flight draining.',
+    },
+  ],
   'spring/auto-configuration': [
     {
       prompt: 'How does auto-configuration decide which beans to build?',
