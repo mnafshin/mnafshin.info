@@ -707,6 +707,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A retry schedule that doubles the wait after each failed attempt and adds a random delay so recovering services are not hit by a synchronized retry storm.',
     },
+    {
+      term: 'Schema Registry',
+      articleId: 'sd09-event-schemas-and-schema-registry',
+      definition:
+        'A central service that stores versioned event schemas, assigns compact schema IDs for binary wire payloads, and enforces compatibility rules before producers can publish new versions.',
+    },
+    {
+      term: 'Backward compatibility',
+      articleId: 'sd09-event-schemas-and-schema-registry',
+      definition:
+        'A schema compatibility mode guaranteeing that consumers using a newer schema can still read and replay events written with an older schema; consumers upgrade before producers.',
+    },
+    {
+      term: 'Expand-and-contract',
+      articleId: 'sd09-event-schemas-and-schema-registry',
+      definition:
+        'A multi-step pattern for breaking schema changes: add new optional fields alongside old ones, migrate all consumers to the new fields, then remove the old fields once unused.',
+    },
   ],
   devtools: [
     {

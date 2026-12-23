@@ -1332,6 +1332,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Safe replay relies on idempotent consumers (so partial prior work is never doubled), rate limiting (so redrive does not overwhelm live traffic), and skipping events whose state has already been superseded.',
     },
   ],
+  'system-design/sd09-event-schemas-and-schema-registry': [
+    {
+      prompt: 'Why is BACKWARD the default compatibility mode in a Schema Registry for log-based event streams?',
+      choices: [
+        'It allows producers to deploy before consumers without ever adding default values',
+        'It guarantees that newly deployed consumers can still read and replay older events already stored in the log',
+        'It automatically rewrites historical records on disk whenever a producer registers a new schema',
+      ],
+      answer: 1,
+      explain:
+        'Event logs retain historical records. With BACKWARD compatibility, you upgrade consumers first and producers second, so new consumers can always rewind and read older events safely.',
+    },
+    {
+      prompt: 'Order Intake adds an optional executionVenue field to the OrderAccepted Avro schema under BACKWARD compatibility. Which change is safe?',
+      choices: [
+        'Add { "name": "executionVenue", "type": ["null", "string"], "default": null }',
+        'Add { "name": "executionVenue", "type": "string" } with no default value',
+        'Rename the existing orderId field to executionVenue in place',
+      ],
+      answer: 0,
+      explain:
+        'Under BACKWARD compatibility, any newly added field must include a default value so Avro can fill it in when reading older events. For a union, pairing ["null", "string"] with "default": null is the standard safe pattern.',
+    },
+    {
+      prompt: 'What gap do async contract tests in CI close that Schema Registry compatibility checks alone miss?',
+      choices: [
+        'They replace binary Avro serialization with raw JSON on the wire',
+        'They catch semantic breaks—such as changing units or string casing—before merge without needing a shared staging environment',
+        'They let producers bypass compatibility rules and force breaking edits into production',
+      ],
+      answer: 1,
+      explain:
+        'A Schema Registry enforces structural compatibility, not business semantics. Consumer-driven contract tests verify field usage and example values in pull requests across independent teams.',
+    },
+  ],
   'terms/agent-vs-agentic-vs-chatbot': [
     {
       prompt: 'How does a chatbot behave?',
