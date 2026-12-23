@@ -219,6 +219,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Regenerating the session ID on login stops a pre-login ID from becoming authenticated (session fixation). Server-side idle and absolute timeouts close abandoned sessions and limit total session lifetime regardless of client-side cookie settings.',
     },
   ],
+  'security/authorization-deny-by-default': [
+    {
+      prompt: 'TeamNotes hides the "Delete workspace" button from non-admin users in the browser. Is that enough to protect the delete action?',
+      choices: [
+        'Yes, because users cannot click a button that is not rendered in HTML',
+        'No; the browser is outside the trust boundary, so the server must enforce authorization on every request',
+        'Yes, as long as the user has a valid session cookie',
+      ],
+      answer: 1,
+      explain: 'Client-side UI hiding improves usability, not security. Any client can call the server endpoint directly, so every authorization check must run on the server.',
+    },
+    {
+      prompt: 'What does "deny by default" mean for a centralized authorization gate?',
+      choices: [
+        'Allow requests unless a blocklist rule explicitly rejects them',
+        'Block every request unless an explicit allow rule matches, and fail closed if the check errors',
+        'Deny all requests from browsers and only allow internal API clients',
+      ],
+      answer: 1,
+      explain: 'Deny by default means no access is granted unless an explicit rule permits it. If a new endpoint is missing a rule or a policy check throws an error, the server denies the request.',
+    },
+    {
+      prompt: 'Why is checking concrete permissions and attributes better than scattering role-name checks like user.role === "admin" across handlers?',
+      choices: [
+        'Role names cannot be stored in a relational database',
+        'Checking capabilities and resource attributes lets you add new roles or context rules without rewriting handlers across the codebase',
+        'Permissions remove the need to authenticate users first',
+      ],
+      answer: 1,
+      explain: 'Decoupling handlers from raw role names and evaluating resource attributes (such as workspace membership or archived status) keeps access control maintainable as roles and rules evolve.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',

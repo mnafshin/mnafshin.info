@@ -277,6 +277,10 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'Session', articleId: 'sessions-cookies-and-tokens', definition: 'A server-tracked or token-backed state that remembers an authenticated user across stateless HTTP requests.' },
     { term: 'HttpOnly cookie', articleId: 'sessions-cookies-and-tokens', definition: 'An HTTP cookie with the HttpOnly attribute set, preventing client-side JavaScript from reading its value via document.cookie.' },
     { term: 'Session fixation', articleId: 'sessions-cookies-and-tokens', definition: 'A flaw where an application reuses an existing session identifier across login instead of issuing a fresh one, letting a previously known ID become authenticated.' },
+    { term: 'Authorization', articleId: 'authorization-deny-by-default', definition: 'The server-side decision about whether an authenticated caller is permitted to perform a requested action on a specific resource.' },
+    { term: 'Deny by default', articleId: 'authorization-deny-by-default', definition: 'An access-control principle where every request is rejected unless an explicit allow rule matches, including when an authorization check fails or encounters an unknown state.' },
+    { term: 'RBAC (Role-Based Access Control)', articleId: 'authorization-deny-by-default', definition: 'An authorization model that groups permissions into named roles (such as viewer, editor, or admin) and assigns those roles to users.' },
+    { term: 'ABAC (Attribute-Based Access Control)', articleId: 'authorization-deny-by-default', definition: 'An authorization model that evaluates attributes of the user, action, resource, and context together to decide whether to allow a request.' },
   ],
   db: [
     {

@@ -19,7 +19,7 @@ export const SECURITY_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'S2.2', group: 'Chapter 2 · Server-side classes of bugs', title: 'Command and other injection', articleId: 'command-and-other-injection' },
   { id: 'S2.3', group: 'Chapter 2 · Server-side classes of bugs', title: 'Authentication: passwords, hashing, MFA and passkeys', articleId: 'authentication-passwords-hashing-mfa-passkeys' },
   { id: 'S2.4', group: 'Chapter 2 · Server-side classes of bugs', title: 'Sessions, cookies and tokens', articleId: 'sessions-cookies-and-tokens' },
-  { id: 'S2.5', group: 'Chapter 2 · Server-side classes of bugs', title: 'Authorization: deny by default' },
+  { id: 'S2.5', group: 'Chapter 2 · Server-side classes of bugs', title: 'Authorization: deny by default', articleId: 'authorization-deny-by-default' },
   { id: 'S2.6', group: 'Chapter 2 · Server-side classes of bugs', title: 'Object-level access (IDOR / BOLA) and mass assignment' },
   { id: 'S2.7', group: 'Chapter 2 · Server-side classes of bugs', title: 'File uploads and path traversal' },
   { id: 'S3.1', group: 'Chapter 3 · OAuth and OpenID Connect', title: 'What OAuth 2 and OpenID Connect are' },
@@ -50,6 +50,7 @@ export const SECURITY_CONCEPT_ORDER = [
   'command-and-other-injection',
   'authentication-passwords-hashing-mfa-passkeys',
   'sessions-cookies-and-tokens',
+  'authorization-deny-by-default',
 ] as const;
 
 /** Published SecurityPlained concept articles, in learning order. */
