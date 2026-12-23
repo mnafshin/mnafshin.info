@@ -579,6 +579,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Loading 10,000 entities wastes memory and dirty-checking CPU; a single bulk SQL UPDATE handles the job cleanly in one round trip.',
     },
   ],
+  'db/10-connection-pools': [
+    {
+      prompt: 'Your PostgreSQL server has max_connections = 100 and your shop runs 6 API pods plus 2 background workers. What happens if each API pod uses a pool of 20 connections?',
+      choices: [
+        'Throughput doubles because PostgreSQL scales linearly to any number of connections',
+        'During a traffic spike the 6 pods alone can request 120 connections, exhausting max_connections and leaving no room for workers or migrations',
+        'PostgreSQL automatically increases max_connections to 200 at runtime',
+      ],
+      answer: 1,
+      explain: 'Always check the fleet math: pool_size × app_instances + workers + migrations must stay safely below max_connections.',
+    },
+    {
+      prompt: 'Why is holding a database transaction open across an external payment-gateway HTTP call dangerous for a connection pool?',
+      choices: [
+        'It pins a pooled connection idle in transaction for the entire network call, so a few slow requests can drain the pool and block other shoppers',
+        'PostgreSQL closes every connection automatically after 50 milliseconds',
+        'Connection pools only allow SELECT statements inside transactions',
+      ],
+      answer: 0,
+      explain: 'Idle-in-transaction connections tie up pool slots, hold row locks, and block VACUUM; guard against them with short transactions and idle_in_transaction_session_timeout.',
+    },
+    {
+      prompt: 'Which pattern is safe when running behind PgBouncer in transaction pooling mode?',
+      choices: [
+        'Setting session-level parameters with plain SET and relying on session advisory locks (pg_advisory_lock)',
+        'Using transaction-scoped SET LOCAL and pg_try_advisory_xact_lock so no state leaks across transactions',
+        'Creating permanent session temporary tables and reading them in later transactions',
+      ],
+      answer: 1,
+      explain: 'In transaction pooling mode, a backend connection returns to the pool on COMMIT/ROLLBACK, so only transaction-scoped state like SET LOCAL and pg_try_advisory_xact_lock is safe.',
+    },
+  ],
   'k8s/containers-images-and-orchestration': [
     {
       prompt: 'What is a container, in this article\'s terms?',

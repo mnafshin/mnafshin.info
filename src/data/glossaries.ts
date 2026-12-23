@@ -549,6 +549,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A performance pitfall where 1 query fetches N parent rows and a lazy-loaded collection triggers N extra queries inside a loop; fixed with a JOIN or 2-query batch fetch.',
     },
+    {
+      term: 'Connection pool',
+      articleId: '10-connection-pools',
+      definition:
+        'A bounded set of warm, reusable database connections borrowed for queries or transactions so applications avoid paying TCP, TLS, auth, and process-fork overhead on every request.',
+    },
+    {
+      term: 'PgBouncer',
+      articleId: '10-connection-pools',
+      definition:
+        'A lightweight external connection pooler for PostgreSQL that multiplexes many client connections onto a small pool of real PostgreSQL backend processes, commonly in session or transaction mode.',
+    },
+    {
+      term: 'idle in transaction',
+      articleId: '10-connection-pools',
+      definition:
+        'A PostgreSQL session state where BEGIN ran but neither COMMIT nor ROLLBACK has finished. Left open, it pins a pool slot, holds locks, and blocks VACUUM.',
+    },
   ],
   k8s: [
     {
