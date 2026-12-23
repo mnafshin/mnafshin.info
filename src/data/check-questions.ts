@@ -962,6 +962,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'RestTestClient exposes one fluent testing API backed by RestClient that works both against a live random-port server and over MockMvc in web slice tests.',
     },
   ],
+  'spring/testcontainers-and-service-connection': [
+    {
+      prompt: 'What does @ServiceConnection do on a Testcontainers PostgreSQLContainer bean in Spring Boot 4?',
+      choices: [
+        'It replaces PostgreSQL with an embedded H2 database',
+        'It reads the container’s dynamic port, URL, and credentials and feeds them straight into Spring Boot auto-configuration',
+        'It deploys the container to production automatically',
+      ],
+      answer: 1,
+      explain:
+        '@ServiceConnection automatically supplies the running container’s connection details to Spring Boot auto-configuration, overriding static connection properties without @DynamicPropertySource boilerplate.',
+    },
+    {
+      prompt: 'Why does Spring Boot recommend declaring a Testcontainers container as a Spring @Bean instead of using @Testcontainers and @Container?',
+      choices: [
+        'Spring starts container beans before all other beans and stops them after all other beans are destroyed, preventing shutdown-order errors on cached contexts',
+        '@Testcontainers cannot start Docker containers on Linux',
+        'Spring @Bean containers do not require Docker',
+      ],
+      answer: 0,
+      explain:
+        'Spring-managed container beans start before other application beans and shut down after them, avoiding connection errors when an ApplicationContext is cached across tests.',
+    },
+    {
+      prompt: 'Which Maven artifact and package name does Testcontainers 2 use for PostgreSQL?',
+      choices: [
+        'org.testcontainers:postgresql and org.testcontainers.containers.PostgreSQLContainer<?>',
+        'org.springframework.boot:spring-boot-starter-postgres and javax.sql.PostgresContainer',
+        'org.testcontainers:testcontainers-postgresql and org.testcontainers.postgresql.PostgreSQLContainer',
+      ],
+      answer: 2,
+      explain:
+        'Testcontainers 2 renamed the artifact to org.testcontainers:testcontainers-postgresql and moved the class to org.testcontainers.postgresql.PostgreSQLContainer without the generic wildcard.',
+    },
+  ],
   'spring/rest-apis-crud-errors-and-versioning': [
     {
       prompt: 'Which status codes fit a successful GET, a successful POST that created something, and a successful DELETE with no body?',
