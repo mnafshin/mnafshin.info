@@ -21,7 +21,7 @@ export const SECURITY_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'S2.4', group: 'Chapter 2 · Server-side classes of bugs', title: 'Sessions, cookies and tokens', articleId: 'sessions-cookies-and-tokens' },
   { id: 'S2.5', group: 'Chapter 2 · Server-side classes of bugs', title: 'Authorization: deny by default', articleId: 'authorization-deny-by-default' },
   { id: 'S2.6', group: 'Chapter 2 · Server-side classes of bugs', title: 'Object-level access (IDOR / BOLA) and mass assignment', articleId: 'object-level-access-and-mass-assignment' },
-  { id: 'S2.7', group: 'Chapter 2 · Server-side classes of bugs', title: 'File uploads and path traversal' },
+  { id: 'S2.7', group: 'Chapter 2 · Server-side classes of bugs', title: 'File uploads and path traversal', articleId: 'file-uploads-and-path-traversal' },
   { id: 'S3.1', group: 'Chapter 3 · OAuth and OpenID Connect', title: 'What OAuth 2 and OpenID Connect are' },
   { id: 'S3.2', group: 'Chapter 3 · OAuth and OpenID Connect', title: 'OAuth security pitfalls' },
   { id: 'S4.1', group: 'Chapter 4 · The browser security model', title: 'Same-origin policy, CORS and CSRF' },
@@ -52,6 +52,7 @@ export const SECURITY_CONCEPT_ORDER = [
   'sessions-cookies-and-tokens',
   'authorization-deny-by-default',
   'object-level-access-and-mass-assignment',
+  'file-uploads-and-path-traversal',
 ] as const;
 
 /** Published SecurityPlained concept articles, in learning order. */
