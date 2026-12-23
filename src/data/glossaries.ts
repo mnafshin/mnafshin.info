@@ -468,6 +468,18 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A background process that reads committed outbox rows (via polling or transaction log tailing/CDC) and publishes them to a message broker with at-least-once delivery.',
     },
+    {
+      term: 'At-least-once delivery',
+      articleId: 'sd06-delivery-guarantees-ordering-partitions',
+      definition:
+        'A messaging guarantee where committed events are never lost, but failures and retries can deliver the same event more than once, requiring idempotent consumers.',
+    },
+    {
+      term: 'Partition key',
+      articleId: 'sd06-delivery-guarantees-ordering-partitions',
+      definition:
+        'A value attached to a message (such as orderId) that the broker hashes to route related events to the same ordered partition or FIFO message group.',
+    },
   ],
   devtools: [
     {
