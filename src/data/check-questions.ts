@@ -347,6 +347,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Splitting the flow into a front-channel code redirect and a back-channel token exchange keeps actual access and refresh tokens out of the browser URL.',
     },
   ],
+  'security/oauth-security-pitfalls': [
+    {
+      prompt: 'How does PKCE with S256 protect the OAuth 2.0 authorization code flow?',
+      choices: [
+        'It encrypts the user\'s password inside the redirect URL so the client can store it',
+        'It binds the authorization request to the token exchange using a one-time code_verifier and its SHA-256 code_challenge, so an intercepted code cannot be exchanged without the original verifier',
+        'It removes the need for HTTPS on the Authorization Server endpoints',
+      ],
+      answer: 1,
+      explain: 'Only the SHA-256 code_challenge travels on the browser redirect; the original code_verifier stays local and is verified on the back-channel /token request.',
+    },
+    {
+      prompt: 'Why do RFC 9700 and OAuth 2.1 require exact string matching for redirect_uri values?',
+      choices: [
+        'Because loose wildcard or prefix matching can let an open redirect or path variation steer authorization codes to an unintended page',
+        'Because browsers reject any URL containing more than one slash',
+        'Because exact matching automatically rotates expired refresh tokens',
+      ],
+      answer: 0,
+      explain: 'Exact string matching against pre-registered HTTPS redirect URIs prevents authorization codes from being redirected to untrusted paths or subdomains.',
+    },
+    {
+      prompt: 'What makes a sender-constrained token (such as a DPoP-bound token) safer than a plain bearer token?',
+      choices: [
+        'It never expires, so clients do not need refresh tokens',
+        'It is sent in the URL query string so proxies can cache it',
+        'It is cryptographically bound to a client\'s private key, so a copied token string cannot be replayed without fresh proof of key possession',
+      ],
+      answer: 2,
+      explain: 'A plain bearer token works for anyone who holds the string, whereas a sender-constrained token requires both the token and proof of possession of the bound key.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',

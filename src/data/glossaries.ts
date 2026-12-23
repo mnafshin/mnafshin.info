@@ -365,6 +365,10 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'OpenID Connect (OIDC)', articleId: 'oauth2-and-openid-connect', definition: 'An identity layer built on top of OAuth 2 that lets an application verify who a user is and receive basic profile claims in a signed ID token.' },
     { term: 'ID token', articleId: 'oauth2-and-openid-connect', definition: 'A signed JSON Web Token (JWT) issued by an OpenID Connect provider to the client application as proof that the user authenticated and who they are; it is meant for the client, not for calling APIs.' },
     { term: 'OAuth scope', articleId: 'oauth2-and-openid-connect', definition: 'A named permission string (such as openid or calendar:read) that a client requests during an OAuth 2 flow to limit what an issued access token is allowed to do.' },
+    { term: 'PKCE (Proof Key for Code Exchange)', articleId: 'oauth-security-pitfalls', definition: 'An OAuth 2.0 extension (RFC 7636) that binds an authorization request to its token exchange using a one-time random code_verifier and its SHA-256 code_challenge, preventing intercepted authorization codes from being redeemed.' },
+    { term: 'Implicit grant', articleId: 'oauth-security-pitfalls', definition: 'A retired OAuth 2.0 flow (response_type=token) that returned access tokens directly in the browser redirect URL fragment; deprecated by RFC 9700 and removed from OAuth 2.1 in favor of authorization code with PKCE.' },
+    { term: 'Sender-constrained token', articleId: 'oauth-security-pitfalls', definition: 'An OAuth token cryptographically bound to a specific client key or certificate so that presenting a copied token without proof of possession is rejected.' },
+    { term: 'DPoP (Demonstrating Proof of Possession)', articleId: 'oauth-security-pitfalls', definition: 'An application-layer OAuth 2.0 mechanism (RFC 9449) that sender-constrains tokens by having the client sign a short-lived HTTP proof JWT with its private key on each request.' },
   ],
   db: [
     {
