@@ -311,6 +311,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'If the SQL fails, Spring translates the database error into a DataAccessException.',
     },
   ],
+  'spring/entities-repositories-and-derived-queries': [
+    {
+      prompt: 'Why does a JPA @Entity class need a protected no-argument constructor?',
+      choices: [
+        'So Spring can serialize it to XML',
+        'So Hibernate can create an instance when reading rows from the database',
+        'So Java can use the class as a record',
+      ],
+      answer: 1,
+      explain:
+        'JPA requires a no-argument constructor so Hibernate can instantiate the entity when reading rows back from the database; marking it protected keeps application code from calling it directly.',
+    },
+    {
+      prompt: 'What do you get by declaring an interface that extends JpaRepository<Product, Long>?',
+      choices: [
+        'Ready-to-use methods like saveAll, findAll, and findById without writing an implementation class',
+        'A Flyway migration file generated in db/migration',
+        'An HTTP controller on /catalog',
+      ],
+      answer: 0,
+      explain:
+        'Spring Data generates the repository implementation at startup, giving you saveAll, findAll, and findById for Product entities with a Long @Id.',
+    },
+    {
+      prompt: 'How does Spring Data handle a method named findByName(String name) on ProductRepository?',
+      choices: [
+        'It requires a hand-written SQL file named findByName.sql',
+        'It parses the method name and builds a query filtering on the name field',
+        'It loads every row into memory and filters in Java',
+      ],
+      answer: 1,
+      explain:
+        'findByName is a derived query: Spring Data parses the findBy prefix and the entity field name, so Hibernate runs a SELECT with WHERE name = ?.',
+    },
+  ],
   'spring/rest-apis-crud-errors-and-versioning': [
     {
       prompt: 'Which status codes fit a successful GET, a successful POST that created something, and a successful DELETE with no body?',

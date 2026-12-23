@@ -155,6 +155,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'The bill of materials: a list of version rules. With the Spring Boot BOM, you usually write no versions on managed dependencies, and one Boot upgrade moves the tested stack together.',
     },
+    {
+      term: 'JPA entity',
+      articleId: 'entities-repositories-and-derived-queries',
+      definition:
+        'A Java class annotated with @Entity that Hibernate maps to a database table, one object per row.',
+    },
+    {
+      term: 'JpaRepository',
+      articleId: 'entities-repositories-and-derived-queries',
+      definition:
+        'A Spring Data interface that generates standard CRUD methods such as saveAll, findAll, and findById for an entity without writing an implementation class.',
+    },
+    {
+      term: 'Derived query',
+      articleId: 'entities-repositories-and-derived-queries',
+      definition:
+        'A repository query that Spring Data builds automatically from a method name, such as findByName(String name).',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },
