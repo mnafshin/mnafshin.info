@@ -281,6 +281,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'Spring AOP advice that wraps a matched method call with a ProceedingJoinPoint so you can run logic before and after joinPoint.proceed().',
     },
+    {
+      term: 'SecurityFilterChain',
+      articleId: 'spring-security-filter-chain-users-and-password-encoding',
+      definition:
+        'The ordered list of Spring Security Servlet filters that inspects HTTP requests for authentication, CSRF, and authorization before they reach DispatcherServlet.',
+    },
+    {
+      term: 'UserDetailsService',
+      articleId: 'spring-security-filter-chain-users-and-password-encoding',
+      definition:
+        'The Spring Security interface that loads a user account by username, returning its encoded password and granted authorities.',
+    },
+    {
+      term: 'DelegatingPasswordEncoder',
+      articleId: 'spring-security-filter-chain-users-and-password-encoding',
+      definition:
+        'Spring Security’s recommended PasswordEncoder that stores an algorithm prefix such as {bcrypt} with each hash so password algorithms can be upgraded safely over time.',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },

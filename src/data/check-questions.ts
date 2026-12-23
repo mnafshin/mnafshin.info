@@ -1224,6 +1224,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Spring AOP intercepts calls through runtime proxies around Spring beans, so internal calls via this bypass the proxy and skip the aspect.',
     },
   ],
+  'spring/spring-security-filter-chain-users-and-password-encoding': [
+    {
+      prompt: 'In what order do incoming HTTP requests pass through Spring Security’s Servlet architecture before reaching DispatcherServlet?',
+      choices: [
+        'DispatcherServlet → UserDetailsService → FilterChainProxy',
+        'DelegatingFilterProxy → FilterChainProxy → SecurityFilterChain',
+        'SecurityFilterChain → PasswordEncoder → DelegatingFilterProxy',
+      ],
+      answer: 1,
+      explain:
+        'DelegatingFilterProxy bridges the Servlet container to Spring, FilterChainProxy selects the matching chain, and SecurityFilterChain runs the ordered security filters before DispatcherServlet.',
+    },
+    {
+      prompt: 'How do you customize HTTP access rules in Spring Security 7?',
+      choices: [
+        'Extend WebSecurityConfigurerAdapter and override configure(HttpSecurity)',
+        'Put all URL rules in pom.xml',
+        'Declare a @Bean SecurityFilterChain method that configures HttpSecurity with the lambda DSL and calls http.build()',
+      ],
+      answer: 2,
+      explain:
+        'WebSecurityConfigurerAdapter was removed in Spring Security 6; declaring a @Bean SecurityFilterChain with the HttpSecurity lambda DSL replaces Spring Boot’s default chain.',
+    },
+    {
+      prompt: 'Why does Spring Security recommend PasswordEncoderFactories.createDelegatingPasswordEncoder()?',
+      choices: [
+        'It encodes new passwords with bcrypt and stores an algorithm prefix like {bcrypt}, allowing legacy verification and future algorithm upgrades',
+        'It stores passwords as plaintext using {noop} for faster logins',
+        'It bypasses UserDetailsService completely',
+      ],
+      answer: 0,
+      explain:
+        'DelegatingPasswordEncoder encodes new passwords with bcrypt by default and stores an algorithm ID prefix so applications can verify older hashes and upgrade algorithms safely.',
+    },
+  ],
   'spring/rest-apis-crud-errors-and-versioning': [
     {
       prompt: 'Which status codes fit a successful GET, a successful POST that created something, and a successful DELETE with no body?',

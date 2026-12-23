@@ -36,6 +36,7 @@ export const CONCEPT_ORDER = [
   'spring-boot-testing-pyramid-slices-and-resttestclient',
   'testcontainers-and-service-connection',
   'spring-aop-aspects-pointcuts-and-advice',
+  'spring-security-filter-chain-users-and-password-encoding',
 ] as const;
 
 /** Published concept articles, in learning order. */
@@ -52,7 +53,6 @@ export async function getConceptArticles(): Promise<SpringArticle[]> {
  * into the published articles, so a 1:1 list would not fit cleanly.
  */
 export const SPRING_UPCOMING_CURRICULUM: readonly CurriculumTopic[] = [
-  { id: 'T13.1', group: '13. Spring Security 7', title: 'Security basics: the filter chain, SecurityFilterChain bean, users, password encoding' },
   { id: 'T13.2', group: '13. Spring Security 7', title: 'Authorization: URL rules, method security, roles vs authorities' },
   { id: 'T13.3', group: '13. Spring Security 7', title: 'Stateless APIs: JWT resource server and OAuth2 login' },
   { id: 'T14.1', group: '14. Actuator and observability', title: 'Production-ready: Actuator endpoints, health, Micrometer metrics, tracing with the OpenTelemetry starter' },
