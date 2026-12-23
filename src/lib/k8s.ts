@@ -15,7 +15,7 @@ export const K8S_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'K02', group: 'Basics', title: 'Cluster architecture: control plane and nodes', articleId: 'cluster-architecture-control-plane-and-nodes' },
   { id: 'K03', group: 'Basics', title: 'Local setup: kind or minikube and kubectl basics', articleId: 'local-setup-kind-minikube-kubectl-basics' },
   { id: 'K04', group: 'Basics', title: 'Pods', articleId: 'pods' },
-  { id: 'K05', group: 'Basics', title: 'Deployments, ReplicaSets, rolling updates and rollback' },
+  { id: 'K05', group: 'Basics', title: 'Deployments, ReplicaSets, rolling updates and rollback', articleId: 'deployments-replicasets-rolling-updates-and-rollback' },
   { id: 'K06', group: 'Basics', title: 'Services and DNS' },
   { id: 'K07', group: 'Basics', title: 'Ingress and Gateway API' },
   { id: 'K08', group: 'Basics', title: 'ConfigMaps and Secrets (usage)' },
@@ -47,6 +47,7 @@ export const K8S_CONCEPT_ORDER = [
   'cluster-architecture-control-plane-and-nodes', // K02
   'local-setup-kind-minikube-kubectl-basics', // K03
   'pods', // K04
+  'deployments-replicasets-rolling-updates-and-rollback', // K05
 ] as const;
 
 /** Published KubePlained concept articles, in learning order. */
