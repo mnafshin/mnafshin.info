@@ -579,6 +579,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A Kubernetes object that tracks the live IP addresses and readiness state of the Pods backing a Service, updated automatically as Pods start, stop, or fail.',
     },
+    {
+      term: 'Ingress',
+      articleId: 'ingress-and-gateway-api',
+      definition:
+        'A Kubernetes API object (networking.k8s.io/v1) that defines Layer 7 HTTP/HTTPS host and path routing rules and TLS settings, enforced by an Ingress Controller.',
+    },
+    {
+      term: 'Gateway API',
+      articleId: 'ingress-and-gateway-api',
+      definition:
+        'Kubernetes’s modern, portable, role-oriented successor to Ingress that splits traffic routing into GatewayClass, Gateway, and Route resources such as HTTPRoute.',
+    },
+    {
+      term: 'HTTPRoute',
+      articleId: 'ingress-and-gateway-api',
+      definition:
+        'The Gateway API resource owned by application teams that attaches to a shared Gateway via parentRefs and defines HTTP path, header, and weighted backend routing rules.',
+    },
   ],
   'system-design': [
     {

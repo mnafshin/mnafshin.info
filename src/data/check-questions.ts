@@ -627,6 +627,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'kube-proxy chooses a backing Pod when a TCP connection opens. Long-lived multiplexed protocols like HTTP/2 and gRPC reuse that single connection, requiring Layer 7 (per-request) load balancing to spread traffic evenly.',
     },
   ],
+  'k8s/ingress-and-gateway-api': [
+    {
+      prompt: 'You apply an Ingress manifest routing api.shop.example/orders to order-service, but external requests never reach your Pods. What is the most fundamental requirement for an Ingress manifest to actually route traffic?',
+      choices: [
+        'Changing order-service from ClusterIP to a LoadBalancer Service',
+        'Running an Ingress Controller in the cluster that matches the Ingress ingressClassName and programs the proxy or load balancer',
+        'Hardcoding your Pod IP addresses inside the Ingress spec.rules list',
+      ],
+      answer: 1,
+      explain: 'An Ingress object is declarative configuration only. An Ingress Controller must watch it and configure the underlying reverse proxy or load balancer to forward traffic to your ClusterIP Service.',
+    },
+    {
+      prompt: 'In Kubernetes Gateway API, which resource do application developers typically own and commit alongside their Deployment and Service to define URL path and traffic-splitting rules?',
+      choices: [
+        'GatewayClass',
+        'Gateway',
+        'HTTPRoute',
+      ],
+      answer: 2,
+      explain: 'Gateway API separates responsibilities by role: infrastructure providers define GatewayClass, platform teams manage the shared Gateway listeners and TLS, and application developers own HTTPRoute manifests attached via parentRefs.',
+    },
+    {
+      prompt: 'Why is splitting 10% of /orders traffic to order-service-v2 cleaner in Gateway API than in Ingress?',
+      choices: [
+        'HTTPRoute has a native, portable weight field in backendRefs instead of relying on controller-specific metadata.annotations',
+        'Gateway API automatically creates a separate cloud LoadBalancer for every weighted backend',
+        'Ingress cannot route traffic to ClusterIP Services at all',
+      ],
+      answer: 0,
+      explain: 'Ingress only models basic host and path rules, forcing teams to use non-portable controller annotations for canary weights. Gateway API expresses weighted splits natively in HTTPRoute backendRefs.',
+    },
+  ],
   'spring/auto-configuration': [
     {
       prompt: 'How does auto-configuration decide which beans to build?',
