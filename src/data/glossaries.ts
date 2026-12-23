@@ -209,6 +209,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A Java exception extending Exception (not RuntimeException) that the compiler requires you to catch or declare with throws; Spring commits transactions on checked exceptions by default.',
     },
+    {
+      term: 'Transaction propagation',
+      articleId: 'transactional-propagation-isolation-and-readonly',
+      definition:
+        'The @Transactional rule that decides whether a method joins an active outer transaction (REQUIRED) or opens an independent one (REQUIRES_NEW).',
+    },
+    {
+      term: 'Isolation level',
+      articleId: 'transactional-propagation-isolation-and-readonly',
+      definition:
+        'A transaction setting such as READ_COMMITTED or REPEATABLE_READ that controls how strongly a running transaction is shielded from concurrent changes by other transactions.',
+    },
+    {
+      term: 'Read-only transaction',
+      articleId: 'transactional-propagation-isolation-and-readonly',
+      definition:
+        'A transaction marked with @Transactional(readOnly = true), allowing Hibernate to skip dirty checking and loaded-state snapshots on query-only methods.',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },
