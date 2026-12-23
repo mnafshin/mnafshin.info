@@ -1011,6 +1011,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Events and describe show what Kubernetes itself did—scheduling, image pulls, volume mounts, and probe results—but the API server purges Events after about an hour by default, so they are for live triage rather than historical debugging.',
     },
   ],
+  'k8s/resource-requests-and-limits-and-qos': [
+    {
+      prompt: 'An order-service container reaches its CPU limit during a traffic spike. What happens to it?',
+      choices: [
+        'The kernel kills it with OOMKilled and exit code 137, and the kubelet restarts it',
+        'The kernel throttles it: it keeps running but gets less CPU time, so requests take longer',
+        'The scheduler moves the Pod to another node that has more free CPU',
+      ],
+      answer: 1,
+      explain: 'CPU is compressible. A CPU limit is enforced by throttling, so the container slows down (latency spikes, slow startup, probe timeouts) but is not killed. Being killed with OOMKilled is what happens when a container exceeds its memory limit.',
+    },
+    {
+      prompt: 'A Pod has one container with a memory request of 512Mi, a memory limit of 512Mi, a CPU request of 250m, and no CPU limit. Which QoS class does Kubernetes assign?',
+      choices: [
+        'Guaranteed, because the memory request equals the memory limit',
+        'BestEffort, because no CPU limit is set',
+        'Burstable, because some resources are set but CPU request and limit are not equal',
+      ],
+      answer: 2,
+      explain: 'Guaranteed requires every container to have CPU and memory requests and limits, with each request equal to its limit. Here some values are set, so the Pod is not BestEffort, but the missing CPU limit means it is Burstable.',
+    },
+    {
+      prompt: 'Why should a Spring Boot container not set its JVM heap to 100% of the container memory limit?',
+      choices: [
+        'Because the JVM also uses memory outside the heap, such as metaspace, thread stacks, and native memory, and all of it counts toward the container limit',
+        'Because Kubernetes reserves half of every memory limit for the kubelet',
+        'Because a heap above 50% of the limit automatically changes the Pod to BestEffort',
+      ],
+      answer: 0,
+      explain: 'The container memory limit covers the whole process, not just the heap. If the heap plus metaspace, thread stacks, compiled code, and other native memory passes the limit, the kernel kills the container with OOMKilled, so leave headroom, for example with -XX:MaxRAMPercentage below 100.',
+    },
+  ],
   'spring/auto-configuration': [
     {
       prompt: 'How does auto-configuration decide which beans to build?',
