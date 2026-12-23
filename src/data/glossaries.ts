@@ -382,6 +382,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A named combination of a cluster, a user and an optional default namespace in a kubeconfig file. The current context determines where kubectl sends commands.',
     },
+    {
+      term: 'Pod',
+      articleId: 'pods',
+      definition:
+        'The smallest deployable unit in Kubernetes: a logical host wrapping one or more tightly coupled containers with a shared IP address, localhost port space and optional shared volumes.',
+    },
+    {
+      term: 'Init container',
+      articleId: 'pods',
+      definition:
+        'A specialized container in a Pod that runs to completion before the main application container starts, used for one-shot setup tasks like fetching config or waiting on a dependency.',
+    },
+    {
+      term: 'Sidecar container',
+      articleId: 'pods',
+      definition:
+        'A helper container (declared in initContainers with restartPolicy: Always in modern Kubernetes) that starts before and runs alongside the main application container for the lifetime of the Pod.',
+    },
   ],
   'system-design': [
     {
