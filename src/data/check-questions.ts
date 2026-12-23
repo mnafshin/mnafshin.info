@@ -515,6 +515,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'FOR UPDATE SKIP LOCKED lets each worker lock and claim an unlocked pending order immediately without waiting behind other workers.',
     },
   ],
+  'db/09-orm-concepts': [
+    {
+      prompt: 'What does an ORM\'s Identity Map guarantee inside a single transaction or session?',
+      choices: [
+        'Every SQL query bypasses PostgreSQL and reads from disk directly',
+        'Loading the same (table, primary key) row twice returns the same in-memory object instance and avoids conflicting copies',
+        'Foreign-key constraints are disabled for the duration of the session',
+      ],
+      answer: 1,
+      explain: 'An Identity Map maps (table, primary key) to one object instance per session so two references to the same row stay consistent.',
+    },
+    {
+      prompt: 'What causes the N+1 query problem when loading orders and their order_items, and what are the two main fixes?',
+      choices: [
+        'Missing primary keys; fix it by adding more indexes',
+        'Lazy-loading a child collection inside a loop over N parent rows; fix it with a single JOIN fetch or a 2-query batch using ANY(ARRAY[...])',
+        'Using READ COMMITTED isolation; fix it by switching to SERIALIZABLE',
+      ],
+      answer: 1,
+      explain: 'Looping over N orders and lazily fetching each order\'s items runs 1 + N queries. Replace it with a JOIN projection or a 2-query batch fetch.',
+    },
+    {
+      prompt: 'You need to cancel 10,000 expired pending orders in a nightly job. Which approach fits best?',
+      choices: [
+        'Load all 10,000 Order entities into the ORM persistence context and mutate each in a loop',
+        'Run a single plain SQL bulk UPDATE statement directly in PostgreSQL',
+        'Switch the relationship to eager loading and fetch all customers too',
+      ],
+      answer: 1,
+      explain: 'Loading 10,000 entities wastes memory and dirty-checking CPU; a single bulk SQL UPDATE handles the job cleanly in one round trip.',
+    },
+  ],
   'k8s/containers-images-and-orchestration': [
     {
       prompt: 'What is a container, in this article\'s terms?',

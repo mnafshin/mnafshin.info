@@ -503,6 +503,30 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A monotonically increasing number issued with each distributed lock grant and verified by the storage layer (WHERE fence_token < $token) so a paused stale holder cannot overwrite newer work.',
     },
+    {
+      term: 'ORM',
+      articleId: '09-orm-concepts',
+      definition:
+        'Object-Relational Mapper: a library that maps relational database rows to in-memory application objects and generates SQL for reads and writes.',
+    },
+    {
+      term: 'Identity Map',
+      articleId: '09-orm-concepts',
+      definition:
+        'A per-session ORM cache keyed by (table, primary key) that ensures loading the same row twice inside a transaction returns one shared object instance.',
+    },
+    {
+      term: 'Unit of Work',
+      articleId: '09-orm-concepts',
+      definition:
+        'A session workspace (persistence context) that tracks loaded and modified objects, detects changes via dirty checking, and flushes the resulting SQL at commit.',
+    },
+    {
+      term: 'N+1 query problem',
+      articleId: '09-orm-concepts',
+      definition:
+        'A performance pitfall where 1 query fetches N parent rows and a lazy-loaded collection triggers N extra queries inside a loop; fixed with a JOIN or 2-query batch fetch.',
+    },
   ],
   k8s: [
     {
