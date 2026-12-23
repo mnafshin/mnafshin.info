@@ -17,7 +17,7 @@ export const SECURITY_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'S1.4', group: 'Chapter 1 · Foundations', title: 'Trust boundaries: validate on the way in, encode on the way out' },
   { id: 'S2.1', group: 'Chapter 2 · Server-side classes of bugs', title: 'SQL injection and parameterized queries', articleId: 'sql-injection-and-parameterized-queries' },
   { id: 'S2.2', group: 'Chapter 2 · Server-side classes of bugs', title: 'Command and other injection', articleId: 'command-and-other-injection' },
-  { id: 'S2.3', group: 'Chapter 2 · Server-side classes of bugs', title: 'Authentication: passwords, hashing, MFA and passkeys' },
+  { id: 'S2.3', group: 'Chapter 2 · Server-side classes of bugs', title: 'Authentication: passwords, hashing, MFA and passkeys', articleId: 'authentication-passwords-hashing-mfa-passkeys' },
   { id: 'S2.4', group: 'Chapter 2 · Server-side classes of bugs', title: 'Sessions, cookies and tokens' },
   { id: 'S2.5', group: 'Chapter 2 · Server-side classes of bugs', title: 'Authorization: deny by default' },
   { id: 'S2.6', group: 'Chapter 2 · Server-side classes of bugs', title: 'Object-level access (IDOR / BOLA) and mass assignment' },
@@ -48,6 +48,7 @@ export const SECURITY_CONCEPT_ORDER = [
   'trust-boundaries',
   'sql-injection-and-parameterized-queries',
   'command-and-other-injection',
+  'authentication-passwords-hashing-mfa-passkeys',
 ] as const;
 
 /** Published SecurityPlained concept articles, in learning order. */
