@@ -317,6 +317,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A Spring Security method-security annotation that evaluates a SpEL expression—using roles, authorities, or method arguments—before allowing a bean method to run.',
     },
+    {
+      term: 'OAuth 2.0 resource server',
+      articleId: 'spring-security-jwt-resource-server-and-oauth2-login',
+      definition:
+        'A Spring Security API configured with spring-boot-starter-oauth2-resource-server that validates Bearer JWTs issued by an external authorization server on every request.',
+    },
+    {
+      term: 'JwtAuthenticationConverter',
+      articleId: 'spring-security-jwt-resource-server-and-oauth2-login',
+      definition:
+        'A Spring Security component that converts a verified Jwt into an Authentication, customizable to extract roles or authorities from non-standard JWT claims.',
+    },
+    {
+      term: 'SessionCreationPolicy.STATELESS',
+      articleId: 'spring-security-jwt-resource-server-and-oauth2-login',
+      definition:
+        'A Spring Security session setting that prevents creating or using HTTP sessions, requiring every API request to authenticate itself with credentials such as a Bearer JWT.',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },

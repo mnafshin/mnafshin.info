@@ -1486,6 +1486,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Spring Boot Starter Security does not enable method security by default; adding @EnableMethodSecurity activates @PreAuthorize and @PostAuthorize through Spring AOP proxies.',
     },
   ],
+  'spring/spring-security-jwt-resource-server-and-oauth2-login': [
+    {
+      prompt: 'How does Spring Security map a JWT scope claim such as "orders:read" into a GrantedAuthority by default?',
+      choices: [
+        'It adds the ROLE_ prefix, producing ROLE_orders:read',
+        'It adds the SCOPE_ prefix, producing SCOPE_orders:read',
+        'It ignores scope claims unless you disable JWT validation',
+      ],
+      answer: 1,
+      explain:
+        'Spring Security maps each entry in a JWT’s scope or scp claim to a GrantedAuthority prefixed with SCOPE_, so hasAuthority("SCOPE_orders:read") matches it.',
+    },
+    {
+      prompt: 'How can a Spring MVC controller access claims like the subject (sub) from a verified JWT?',
+      choices: [
+        'Inject @AuthenticationPrincipal Jwt jwt as a controller method parameter and call jwt.getSubject()',
+        'Read the raw password from application.yml',
+        'Decode the token manually with Base64 without verifying the signature',
+      ],
+      answer: 0,
+      explain:
+        'Once the resource server filter chain verifies the JWT, @AuthenticationPrincipal Jwt exposes the validated token and its claims directly to your controller.',
+    },
+    {
+      prompt: 'Why is CSRF typically disabled on a stateless Bearer-token API but kept enabled on a browser app using oauth2Login?',
+      choices: [
+        'Because Spring Security does not support CSRF with OAuth 2.0',
+        'Because oauth2Login relies on session cookies that browsers send automatically, whereas Bearer headers are never attached automatically by browsers',
+        'Because SessionCreationPolicy.STATELESS blocks GET requests if CSRF is on',
+      ],
+      answer: 1,
+      explain:
+        'Browsers attach session cookies automatically to cross-site requests, so cookie-based oauth2Login apps must keep CSRF enabled; purely stateless Bearer-token APIs do not rely on cookies.',
+    },
+  ],
   'spring/rest-apis-crud-errors-and-versioning': [
     {
       prompt: 'Which status codes fit a successful GET, a successful POST that created something, and a successful DELETE with no body?',
