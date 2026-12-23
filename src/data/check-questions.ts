@@ -323,6 +323,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Holding a transaction open across slow network I/O ties up database connections and row locks on tables like inventory and orders.',
     },
   ],
+  'db/06-isolation-levels-and-anomalies': [
+    {
+      prompt: 'What happens in PostgreSQL if you request the READ UNCOMMITTED isolation level?',
+      choices: [
+        'PostgreSQL allows dirty reads so queries can see uncommitted changes',
+        'PostgreSQL treats it as READ COMMITTED and never allows dirty reads',
+        'PostgreSQL rejects the transaction with an error',
+      ],
+      answer: 1,
+      explain: 'Because of its MVCC snapshot architecture, PostgreSQL implements three real isolation levels and silently maps READ UNCOMMITTED to READ COMMITTED.',
+    },
+    {
+      prompt: 'What anomaly can still happen under PostgreSQL\'s REPEATABLE READ that SERIALIZABLE (SSI) catches?',
+      choices: [
+        'Dirty reads of uncommitted rows',
+        'Write skew, where two transactions read overlapping data and update different rows, breaking a shared invariant',
+        'Non-repeatable reads of the same row inside one transaction',
+      ],
+      answer: 1,
+      explain: 'PostgreSQL\'s REPEATABLE READ prevents dirty, non-repeatable, and phantom reads plus same-row lost updates, but cross-row write skew requires SERIALIZABLE.',
+    },
+    {
+      prompt: 'Your app runs a REPEATABLE READ or SERIALIZABLE transaction and PostgreSQL returns SQLSTATE 40001. What should your application do?',
+      choices: [
+        'Ignore the error and continue executing statements in the same transaction',
+        'Roll back and retry the entire transaction from the beginning',
+        'Switch the connection to READ UNCOMMITTED automatically',
+      ],
+      answer: 1,
+      explain: 'SQLSTATE 40001 signals a serialization conflict; the aborted transaction must be rolled back and retried cleanly from the start.',
+    },
+  ],
   'k8s/containers-images-and-orchestration': [
     {
       prompt: 'What is a container, in this article\'s terms?',
