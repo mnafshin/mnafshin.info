@@ -31,6 +31,7 @@ export const CONCEPT_ORDER = [
   'jdbcclient-and-flyway',
   'entities-repositories-and-derived-queries',
   'relationships-n-plus-one-projections-and-paging',
+  'transactional-and-rollback-rules',
 ] as const;
 
 /** Published concept articles, in learning order. */
@@ -47,7 +48,7 @@ export async function getConceptArticles(): Promise<SpringArticle[]> {
  * into the published articles, so a 1:1 list would not fit cleanly.
  */
 export const SPRING_UPCOMING_CURRICULUM: readonly CurriculumTopic[] = [
-  { id: 'T10.1', group: '10. Transactions', title: '@Transactional explained: boundaries, propagation, isolation, rollback rules, testing' },
+  { id: 'T10.2', group: '10. Transactions', title: '@Transactional in depth: propagation, isolation, readOnly, and test rollback' },
   { id: 'T11.1', group: '11. Testing', title: 'Testing pyramid in Spring: JUnit 6, @SpringBootTest, test slices (@WebMvcTest, @DataJpaTest), @MockitoBean, RestTestClient' },
   { id: 'T11.2', group: '11. Testing', title: 'Real databases in tests with Testcontainers 2 and @ServiceConnection' },
   { id: 'T12.1', group: '12. AOP and cross-cutting concerns', title: 'AOP: problems it solves, aspects, pointcuts, advice types, and where Spring already uses it' },
