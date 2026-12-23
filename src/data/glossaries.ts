@@ -619,6 +619,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'An event handler that produces the same final state even if the broker delivers the same message more than once, using natural idempotency or a processed_events table in the same database transaction.',
     },
+    {
+      term: 'Poison pill',
+      articleId: 'sd08-retries-dlq-and-replay',
+      definition:
+        'A message that fails processing every time—such as corrupt JSON, a schema break, or an invalid field—and must be routed straight to a dead-letter queue instead of retried.',
+    },
+    {
+      term: 'Dead-letter queue (DLQ)',
+      articleId: 'sd08-retries-dlq-and-replay',
+      definition:
+        'A dedicated queue or topic that stores poison pills and events that exhaust their retry limit, along with diagnostic metadata for alerting, triage, and controlled replay.',
+    },
+    {
+      term: 'Exponential backoff with jitter',
+      articleId: 'sd08-retries-dlq-and-replay',
+      definition:
+        'A retry schedule that doubles the wait after each failed attempt and adds a random delay so recovering services are not hit by a synchronized retry storm.',
+    },
   ],
   devtools: [
     {
