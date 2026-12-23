@@ -58,6 +58,7 @@ export const SYSTEM_DESIGN_CONCEPT_ORDER = [
   'sd04-dual-write-problem',
   'sd05-transactional-outbox-and-relay',
   'sd06-delivery-guarantees-ordering-partitions',
+  'sd07-idempotency-end-to-end',
 ] as const;
 
 /** Published System Design concept articles, in learning order. */
