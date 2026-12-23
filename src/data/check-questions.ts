@@ -1000,6 +1000,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Unordered worker pools and non-blocking retry topics let later events for the same key finish ahead of earlier ones, violating per-key sequence.',
     },
   ],
+  'system-design/sd07-idempotency-end-to-end': [
+    {
+      prompt: 'A client retries POST /orders using the same Idempotency-Key but changes quantity from 100 to 200. What should the server do?',
+      choices: [
+        'Process it as a new order because the payload is different',
+        'Reject the request (e.g., HTTP 422 Unprocessable Content) because the payload fingerprint does not match the original key',
+        'Silently return the stored response from the first 100-share order',
+      ],
+      answer: 1,
+      explain:
+        'Reusing an idempotency key with a changed payload is a client bug. Comparing a stored request fingerprint lets the server reject the mismatch with 422 instead of silently hiding it or creating a second order.',
+    },
+    {
+      prompt: 'Why is checking a separate Redis SETNX key before updating Postgres not enough to make an event consumer idempotent?',
+      choices: [
+        'Because Redis cannot store UUID strings as keys',
+        'Because a crash between the Redis write and the Postgres commit can either skip an unprocessed event or apply the update twice',
+        'Because Kafka automatically deduplicates messages before Redis is called',
+      ],
+      answer: 1,
+      explain:
+        'Using Redis outside the database transaction reintroduces a dual-write gap. Writing processed_events inside the same local database transaction as the business update ensures both commit or roll back together.',
+    },
+    {
+      prompt: 'Which of these consumer operations is naturally idempotent without needing a processed_events table?',
+      choices: [
+        'UPDATE cash_accounts SET balance = balance - 100 WHERE account_id = ?',
+        'UPDATE orders SET status = \'CANCELLED\' WHERE order_id = ?',
+        'INSERT INTO audit_log (event_type, created_at) VALUES (\'ORDER_ACCEPTED\', NOW())',
+      ],
+      answer: 1,
+      explain:
+        'Setting a field to a fixed target state (status = CANCELLED) produces the same result whether run once or ten times, unlike subtracting from a balance or appending unkeyed rows.',
+    },
+  ],
   'terms/agent-vs-agentic-vs-chatbot': [
     {
       prompt: 'How does a chatbot behave?',

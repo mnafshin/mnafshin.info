@@ -544,6 +544,18 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A value attached to a message (such as orderId) that the broker hashes to route related events to the same ordered partition or FIFO message group.',
     },
+    {
+      term: 'Idempotency key',
+      articleId: 'sd07-idempotency-end-to-end',
+      definition:
+        'A client-generated unique token sent in the Idempotency-Key header so the server can recognize retries of a mutating request and replay the saved response instead of repeating the write.',
+    },
+    {
+      term: 'Idempotent consumer',
+      articleId: 'sd07-idempotency-end-to-end',
+      definition:
+        'An event handler that produces the same final state even if the broker delivers the same message more than once, using natural idempotency or a processed_events table in the same database transaction.',
+    },
   ],
   devtools: [
     {
