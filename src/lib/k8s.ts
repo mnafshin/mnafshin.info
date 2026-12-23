@@ -16,7 +16,7 @@ export const K8S_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'K03', group: 'Basics', title: 'Local setup: kind or minikube and kubectl basics', articleId: 'local-setup-kind-minikube-kubectl-basics' },
   { id: 'K04', group: 'Basics', title: 'Pods', articleId: 'pods' },
   { id: 'K05', group: 'Basics', title: 'Deployments, ReplicaSets, rolling updates and rollback', articleId: 'deployments-replicasets-rolling-updates-and-rollback' },
-  { id: 'K06', group: 'Basics', title: 'Services and DNS' },
+  { id: 'K06', group: 'Basics', title: 'Services and DNS', articleId: 'services-and-dns' },
   { id: 'K07', group: 'Basics', title: 'Ingress and Gateway API' },
   { id: 'K08', group: 'Basics', title: 'ConfigMaps and Secrets (usage)' },
   { id: 'K09', group: 'Basics', title: 'Probes: liveness vs readiness vs startup, graceful shutdown (e.g. readiness down when the DB is down, up when Kafka is degraded)' },
@@ -48,6 +48,7 @@ export const K8S_CONCEPT_ORDER = [
   'local-setup-kind-minikube-kubectl-basics', // K03
   'pods', // K04
   'deployments-replicasets-rolling-updates-and-rollback', // K05
+  'services-and-dns', // K06
 ] as const;
 
 /** Published KubePlained concept articles, in learning order. */

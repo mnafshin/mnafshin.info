@@ -531,6 +531,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Old ReplicaSets are retained at 0 replicas (controlled by revisionHistoryLimit, default 10), making Pod-level rollback quick, but external state such as destructive Flyway or Liquibase migrations is untouched.',
     },
   ],
+  'k8s/services-and-dns': [
+    {
+      prompt: 'How does a Kubernetes Service know which Pods should receive traffic as Pods are replaced during a rolling update?',
+      choices: [
+        'It reads a static list of Pod IP addresses that you update manually in the Service manifest',
+        'It matches Pods by label selector and tracks live, Ready Pod IPs automatically in EndpointSlices',
+        'It asks every container to register its own IP address with kube-apiserver at startup',
+      ],
+      answer: 1,
+      explain: 'A Service selects Pods dynamically via spec.selector, and Kubernetes keeps EndpointSlices updated with the IP addresses of Ready matching Pods only.',
+    },
+    {
+      prompt: 'Your checkout-service runs in the checkout namespace and needs to call order-service in the orders namespace on its Service port 80. Which URL works via CoreDNS?',
+      choices: [
+        'http://order-service.orders.svc.cluster.local',
+        'http://order-service',
+        'http://orders.order-service.cluster.local:8080',
+      ],
+      answer: 0,
+      explain: 'Short names like http://order-service only resolve within the same namespace. Across namespaces, CoreDNS resolves <service>.<namespace>.svc.cluster.local (or <service>.<namespace>) on the Service port.',
+    },
+    {
+      prompt: 'Why can a single order-service Pod become overloaded even after scaling to 10 replicas when checkout-service calls it over a ClusterIP Service using gRPC or HTTP/2?',
+      choices: [
+        'CoreDNS caches only one Pod IP per namespace for 24 hours',
+        'ClusterIP load-balances at Layer 4 (per TCP connection), so thousands of requests multiplexed over one long-lived HTTP/2 or gRPC connection all stick to the same Pod',
+        'ClusterIP Services do not support more than one replica unless spec.type is set to NodePort',
+      ],
+      answer: 1,
+      explain: 'kube-proxy chooses a backing Pod when a TCP connection opens. Long-lived multiplexed protocols like HTTP/2 and gRPC reuse that single connection, requiring Layer 7 (per-request) load balancing to spread traffic evenly.',
+    },
+  ],
   'spring/auto-configuration': [
     {
       prompt: 'How does auto-configuration decide which beans to build?',
