@@ -14,7 +14,7 @@ export const K8S_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'K01', group: 'Basics', title: 'Why containers and orchestration; images', articleId: 'containers-images-and-orchestration' },
   { id: 'K02', group: 'Basics', title: 'Cluster architecture: control plane and nodes', articleId: 'cluster-architecture-control-plane-and-nodes' },
   { id: 'K03', group: 'Basics', title: 'Local setup: kind or minikube and kubectl basics', articleId: 'local-setup-kind-minikube-kubectl-basics' },
-  { id: 'K04', group: 'Basics', title: 'Pods' },
+  { id: 'K04', group: 'Basics', title: 'Pods', articleId: 'pods' },
   { id: 'K05', group: 'Basics', title: 'Deployments, ReplicaSets, rolling updates and rollback' },
   { id: 'K06', group: 'Basics', title: 'Services and DNS' },
   { id: 'K07', group: 'Basics', title: 'Ingress and Gateway API' },
@@ -46,6 +46,7 @@ export const K8S_CONCEPT_ORDER = [
   'containers-images-and-orchestration', // K01
   'cluster-architecture-control-plane-and-nodes', // K02
   'local-setup-kind-minikube-kubectl-basics', // K03
+  'pods', // K04
 ] as const;
 
 /** Published KubePlained concept articles, in learning order. */

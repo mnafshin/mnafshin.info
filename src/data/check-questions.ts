@@ -339,6 +339,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Each kind node runs its own container runtime inside a container, separate from your host Docker daemon, so local images must be loaded with kind load docker-image (or pushed to a registry).',
     },
   ],
+  'k8s/pods': [
+    {
+      prompt: 'Which two resources do containers inside the same Pod share?',
+      choices: [
+        'A single IP address / localhost port space and any declared Pod volumes',
+        'The same read-only container image and identical TCP ports',
+        'Separate IP addresses on different worker nodes',
+      ],
+      answer: 0,
+      explain: 'All containers in a Pod share one network namespace (one IP and localhost port space) and can mount the same Pod volumes, while each keeps its own image and filesystem.',
+    },
+    {
+      prompt: 'Why is "one main application container per Pod" the default rule for backend services?',
+      choices: [
+        'Kubernetes technically forbids running more than one container in a Pod',
+        'Containers in a Pod scale, deploy and restart together, so separate services should live in separate Pods to scale independently',
+        'Multi-container Pods cannot mount volumes or use environment variables',
+      ],
+      answer: 1,
+      explain: 'Because a Pod is the unit of scaling and scheduling, putting unrelated services in one Pod forces them to scale together; multi-container Pods are for tightly coupled init or sidecar helpers.',
+    },
+    {
+      prompt: 'What happens if the worker node running a bare Pod dies permanently?',
+      choices: [
+        'Kubernetes moves that exact Pod with its original IP address onto a healthy node',
+        'kubelet on another node automatically restarts the bare Pod from etcd',
+        'That Pod is gone for good—Pods are ephemeral, so a controller such as a Deployment is needed to create a replacement Pod',
+      ],
+      answer: 2,
+      explain: 'Pods are mortal and never moved across nodes once lost. In production you use a controller like a Deployment to watch for missing Pods and create fresh replacements.',
+    },
+  ],
   'spring/auto-configuration': [
     {
       prompt: 'How does auto-configuration decide which beans to build?',
