@@ -56,6 +56,7 @@ export const SYSTEM_DESIGN_CONCEPT_ORDER = [
   'sd02-rest-vs-grpc-part2',
   'sd03-queues-vs-logs',
   'sd04-dual-write-problem',
+  'sd05-transactional-outbox-and-relay',
 ] as const;
 
 /** Published System Design concept articles, in learning order. */

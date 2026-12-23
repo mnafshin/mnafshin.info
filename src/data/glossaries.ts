@@ -393,6 +393,18 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A distributed transaction protocol where a coordinator asks multiple systems to prepare and then commit together. Rarely used between a database and a broker due to missing support, locking, and shared downtime.',
     },
+    {
+      term: 'Transactional outbox',
+      articleId: 'sd05-transactional-outbox-and-relay',
+      definition:
+        'A pattern that writes business state and an outgoing event record in one local database transaction, then relies on a separate relay to publish the event to the broker.',
+    },
+    {
+      term: 'Message relay',
+      articleId: 'sd05-transactional-outbox-and-relay',
+      definition:
+        'A background process that reads committed outbox rows (via polling or transaction log tailing/CDC) and publishes them to a message broker with at-least-once delivery.',
+    },
   ],
   devtools: [
     {
