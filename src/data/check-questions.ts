@@ -451,6 +451,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Deadlocks happen when transactions acquire locks in opposite orders; locking rows in a consistent sorted order (like ORDER BY product_id) eliminates the wait cycle.',
     },
   ],
+  'db/08-choosing-a-concurrency-strategy': [
+    {
+      prompt: 'Which concurrency strategy fits staff editing product descriptions across separate HTTP requests with low contention?',
+      choices: [
+        'Pessimistic SELECT ... FOR UPDATE held open while the browser form is open',
+        'Optimistic locking with a version column and HTTP 412 Precondition Failed on mismatch',
+        'A Redis distributed lock with a 30-minute TTL',
+      ],
+      answer: 1,
+      explain: 'Optimistic locking holds no database lock across human think-time and cleanly catches rare concurrent edits with HTTP 412.',
+    },
+    {
+      prompt: 'Why can a TTL-based distributed lock alone fail to guarantee correctness?',
+      choices: [
+        'Because a paused or slow worker can outlive the lock TTL, letting a second worker acquire the lock while the first still writes unless the storage layer checks a fencing token or UNIQUE constraint',
+        'Because distributed locks cannot work on Linux servers',
+        'Because PostgreSQL ignores UNIQUE constraints whenever Redis is used',
+      ],
+      answer: 0,
+      explain: 'A TTL lease is great for efficiency, but GC pauses or network delays can expire the lease while the holder is still running; pair it with a fencing token or UNIQUE key for correctness.',
+    },
+    {
+      prompt: 'You have 10 background workers claiming pending orders from PostgreSQL without blocking one another. Which pattern fits best?',
+      choices: [
+        'SELECT ... FOR UPDATE SKIP LOCKED inside a short transaction',
+        'READ UNCOMMITTED with no locks',
+        'Holding a table-level ACCESS EXCLUSIVE lock for the entire batch',
+      ],
+      answer: 0,
+      explain: 'FOR UPDATE SKIP LOCKED lets each worker lock and claim an unlocked pending order immediately without waiting behind other workers.',
+    },
+  ],
   'k8s/containers-images-and-orchestration': [
     {
       prompt: 'What is a container, in this article\'s terms?',
