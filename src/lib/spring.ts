@@ -30,6 +30,7 @@ export const CONCEPT_ORDER = [
   'restclient-and-http-service-clients',
   'jdbcclient-and-flyway',
   'entities-repositories-and-derived-queries',
+  'relationships-n-plus-one-projections-and-paging',
 ] as const;
 
 /** Published concept articles, in learning order. */
@@ -46,7 +47,6 @@ export async function getConceptArticles(): Promise<SpringArticle[]> {
  * into the published articles, so a 1:1 list would not fit cleanly.
  */
 export const SPRING_UPCOMING_CURRICULUM: readonly CurriculumTopic[] = [
-  { id: 'T9.2', group: '9. Spring Data JPA', title: 'Relationships, N+1, fetch strategies, projections, paging' },
   { id: 'T10.1', group: '10. Transactions', title: '@Transactional explained: boundaries, propagation, isolation, rollback rules, testing' },
   { id: 'T11.1', group: '11. Testing', title: 'Testing pyramid in Spring: JUnit 6, @SpringBootTest, test slices (@WebMvcTest, @DataJpaTest), @MockitoBean, RestTestClient' },
   { id: 'T11.2', group: '11. Testing', title: 'Real databases in tests with Testcontainers 2 and @ServiceConnection' },

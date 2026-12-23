@@ -438,6 +438,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'findByName is a derived query: Spring Data parses the findBy prefix and the entity field name, so Hibernate runs a SELECT with WHERE name = ?.',
     },
   ],
+  'spring/relationships-n-plus-one-projections-and-paging': [
+    {
+      prompt: 'How does @EntityGraph(attributePaths = "category") on ProductRepository.findAll() fix the N+1 problem?',
+      choices: [
+        'It caches every table in memory permanently',
+        'It tells Hibernate to load products and their categories together in one joined SELECT query',
+        'It switches every association in the entire application to FetchType.EAGER',
+      ],
+      answer: 1,
+      explain:
+        '@EntityGraph loads the named lazy association in a single LEFT JOIN query for that repository method while keeping category lazy everywhere else.',
+    },
+    {
+      prompt: 'Why use a record projection like CatalogItem(String name, String category) with @Query instead of returning full Product entities?',
+      choices: [
+        'It selects only the two needed columns straight into a record with zero JPA entity loads',
+        'JPA entities cannot be serialized to JSON',
+        'Projections skip the database and read from application.properties',
+      ],
+      answer: 0,
+      explain:
+        'A projection selects only the columns the response needs and constructs CatalogItem directly, avoiding loading full managed entities.',
+    },
+    {
+      prompt: 'When calling GET /catalog?page=1&size=2 with Pageable and PagedModel, which page is returned and how many SQL queries run?',
+      choices: [
+        'The first page, in 1 query',
+        'The second page (since pages are zero-based), in 2 queries: one for the page rows and one to count total rows',
+        'All rows at once, in 4 queries',
+      ],
+      answer: 1,
+      explain:
+        'Pages count from zero, so page=1 is the second page. Hibernate runs one query for the slice of rows and one COUNT query for totalElements and totalPages.',
+    },
+  ],
   'spring/rest-apis-crud-errors-and-versioning': [
     {
       prompt: 'Which status codes fit a successful GET, a successful POST that created something, and a successful DELETE with no body?',

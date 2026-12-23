@@ -173,6 +173,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A repository query that Spring Data builds automatically from a method name, such as findByName(String name).',
     },
+    {
+      term: 'N+1 problem',
+      articleId: 'relationships-n-plus-one-projections-and-paging',
+      definition:
+        'A query pattern where one SELECT loads a list of rows and then one extra SELECT runs for each related row your code touches.',
+    },
+    {
+      term: '@EntityGraph',
+      articleId: 'relationships-n-plus-one-projections-and-paging',
+      definition:
+        'A Spring Data JPA annotation that tells one repository method which lazy associations to load together in a single joined query.',
+    },
+    {
+      term: 'JPA projection',
+      articleId: 'relationships-n-plus-one-projections-and-paging',
+      definition:
+        'A query result that selects only the fields you ask for, such as into a Java record, instead of loading full managed entities.',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },
