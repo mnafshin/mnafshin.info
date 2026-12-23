@@ -227,6 +227,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A transaction marked with @Transactional(readOnly = true), allowing Hibernate to skip dirty checking and loaded-state snapshots on query-only methods.',
     },
+    {
+      term: 'Test slice',
+      articleId: 'spring-boot-testing-pyramid-slices-and-resttestclient',
+      definition:
+        'A Spring Boot test annotation such as @WebMvcTest or @DataJpaTest that starts only one layer of the ApplicationContext instead of the full application.',
+    },
+    {
+      term: '@MockitoBean',
+      articleId: 'spring-boot-testing-pyramid-slices-and-resttestclient',
+      definition:
+        'A Spring Framework test annotation that registers a Mockito mock for a bean inside the test ApplicationContext, replacing Spring Boot’s older @MockBean.',
+    },
+    {
+      term: 'RestTestClient',
+      articleId: 'spring-boot-testing-pyramid-slices-and-resttestclient',
+      definition:
+        'Spring Framework 7’s fluent HTTP test client built on RestClient that verifies endpoints both against a running server and over MockMvc in web slices.',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },
