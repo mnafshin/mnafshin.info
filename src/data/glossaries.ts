@@ -783,6 +783,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A multi-step pattern for breaking schema changes: add new optional fields alongside old ones, migrate all consumers to the new fields, then remove the old fields once unused.',
     },
+    {
+      term: 'Saga pattern',
+      articleId: 'sd10-sagas-and-long-running-workflows',
+      definition:
+        'A workflow pattern that coordinates a sequence of local database transactions across services without two-phase commit, using compensating transactions to undo earlier steps if a later step fails.',
+    },
+    {
+      term: 'Compensating transaction',
+      articleId: 'sd10-sagas-and-long-running-workflows',
+      definition:
+        'A new forward local transaction that semantically reverses the business effect of an earlier committed saga step—such as releasing a cash hold—while preserving the audit trail.',
+    },
+    {
+      term: 'Semantic lock',
+      articleId: 'sd10-sagas-and-long-running-workflows',
+      definition:
+        'An application-level provisional state (such as PENDING or RESERVED) on an in-flight record that warns concurrent transactions not to rely on or overwrite it until the saga finishes.',
+    },
   ],
   devtools: [
     {

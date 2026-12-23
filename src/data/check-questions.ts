@@ -1498,6 +1498,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'A Schema Registry enforces structural compatibility, not business semantics. Consumer-driven contract tests verify field usage and example values in pull requests across independent teams.',
     },
   ],
+  'system-design/sd10-sagas-and-long-running-workflows': [
+    {
+      prompt: 'In the Securities Order Intake saga, Exchange Routing rejects an order after Cash/Margin Reservation already committed a cash hold. How does the saga undo the hold?',
+      choices: [
+        'It rolls back the committed database transaction inside Cash/Margin Reservation using two-phase commit',
+        'It runs a compensating transaction (releaseFunds) that writes a new local commit freeing the cash while keeping the audit trail',
+        'It deletes the original hold row directly from the Cash/Margin Reservation database table',
+      ],
+      answer: 1,
+      explain:
+        'Once a local transaction commits, there is no cross-service database rollback. A compensating transaction is a new forward commit that semantically reverses the business effect and preserves the audit trail.',
+    },
+    {
+      prompt: 'When should a platform team prefer orchestration over choreography for a saga?',
+      choices: [
+        'When the workflow spans more than two or three steps, needs explicit per-step timeouts, and crosses multiple teams',
+        'Whenever two services share the same database and want a single ACID transaction',
+        'Only when services cannot emit events through a transactional outbox',
+      ],
+      answer: 0,
+      explain:
+        'Choreography works well for short 2–3 step flows, but longer multi-team workflows benefit from an orchestrator (or durable workflow engine) that centralizes state visibility, timeouts, retries, and reverse compensation.',
+    },
+    {
+      prompt: 'Why do sagas need semantic locks like PENDING and RESERVED states?',
+      choices: [
+        'To replace database primary keys across microservices',
+        'To prevent concurrent requests from misreading or overwriting half-finished work because sagas lack automatic ACID isolation',
+        'To make compensating transactions unnecessary when a pivot step fails',
+      ],
+      answer: 1,
+      explain:
+        'Because each local transaction commits immediately, sagas have no automatic isolation. Semantic locks mark in-flight records so other requests avoid dirty reads or lost updates until the saga settles.',
+    },
+  ],
   'terms/agent-vs-agentic-vs-chatbot': [
     {
       prompt: 'How does a chatbot behave?',
