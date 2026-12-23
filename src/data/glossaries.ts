@@ -446,6 +446,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A helper container (declared in initContainers with restartPolicy: Always in modern Kubernetes) that starts before and runs alongside the main application container for the lifetime of the Pod.',
     },
+    {
+      term: 'Deployment',
+      articleId: 'deployments-replicasets-rolling-updates-and-rollback',
+      definition:
+        'A Kubernetes controller for stateless workloads that manages ReplicaSets to provide self-healing, scaling, declarative rolling updates and revision rollbacks.',
+    },
+    {
+      term: 'ReplicaSet',
+      articleId: 'deployments-replicasets-rolling-updates-and-rollback',
+      definition:
+        'A Kubernetes controller that maintains a desired number of identical Pods matching its label selector, usually created and managed automatically by a Deployment.',
+    },
+    {
+      term: 'Rolling update',
+      articleId: 'deployments-replicasets-rolling-updates-and-rollback',
+      definition:
+        'The default Deployment update strategy that replaces old Pods with new ones incrementally—controlled by maxSurge and maxUnavailable—so the service stays available during a release.',
+    },
   ],
   'system-design': [
     {

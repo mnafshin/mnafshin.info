@@ -435,6 +435,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Pods are mortal and never moved across nodes once lost. In production you use a controller like a Deployment to watch for missing Pods and create fresh replacements.',
     },
   ],
+  'k8s/deployments-replicasets-rolling-updates-and-rollback': [
+    {
+      prompt: 'Which change to a Deployment manifest triggers a new rollout and creates a new ReplicaSet?',
+      choices: [
+        'Increasing spec.replicas from 3 to 5',
+        'Updating spec.template, such as changing the container image from order-service:1.2.0 to 1.3.0',
+        'Running kubectl get rs to inspect the Deployment',
+      ],
+      answer: 1,
+      explain: 'A Deployment starts a new rollout only when spec.template changes. Changing spec.replicas simply scales the current ReplicaSet up or down without creating a new revision.',
+    },
+    {
+      prompt: 'With replicas: 3, maxSurge: 1, and maxUnavailable: 0, what does Kubernetes do first during a rolling update?',
+      choices: [
+        'Terminates all three old Pods immediately before starting any new Pods',
+        'Terminates one old Pod first so the cluster temporarily drops to two running Pods',
+        'Starts one new Pod first (bringing the temporary total to four) and waits for it to become Ready before terminating an old Pod',
+      ],
+      answer: 2,
+      explain: 'maxUnavailable: 0 guarantees all three desired replicas stay available during the update, while maxSurge: 1 allows one extra Pod above the desired count so the new Pod can become Ready before an old one is removed.',
+    },
+    {
+      prompt: 'Why is kubectl rollout undo fast, and what is a key limitation backend developers must keep in mind?',
+      choices: [
+        'Kubernetes keeps old ReplicaSets scaled to 0 (default 10) so it scales the previous one back up, but rollback restores only the Pod template—not backward-incompatible database schema migrations',
+        'Kubernetes snapshots the entire database automatically with each revision and rolls back both Pods and SQL tables together',
+        'Kubernetes rebuilds the old container image from Git history, which takes several minutes',
+      ],
+      answer: 0,
+      explain: 'Old ReplicaSets are retained at 0 replicas (controlled by revisionHistoryLimit, default 10), making Pod-level rollback quick, but external state such as destructive Flyway or Liquibase migrations is untouched.',
+    },
+  ],
   'spring/auto-configuration': [
     {
       prompt: 'How does auto-configuration decide which beans to build?',
