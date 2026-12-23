@@ -263,6 +263,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A Spring test annotation on a static method that registers runtime values—such as a custom container’s port—into the Spring Environment when @ServiceConnection is not available.',
     },
+    {
+      term: 'Cross-cutting concern',
+      articleId: 'spring-aop-aspects-pointcuts-and-advice',
+      definition:
+        'Shared infrastructure behavior—such as timing, logging, security checks, or transactions—that spans many unrelated classes and can be extracted into an @Aspect.',
+    },
+    {
+      term: 'Pointcut',
+      articleId: 'spring-aop-aspects-pointcuts-and-advice',
+      definition:
+        'An expression such as execution(...) or @annotation(...) that selects which Spring bean methods an AOP aspect should intercept.',
+    },
+    {
+      term: '@Around advice',
+      articleId: 'spring-aop-aspects-pointcuts-and-advice',
+      definition:
+        'Spring AOP advice that wraps a matched method call with a ProceedingJoinPoint so you can run logic before and after joinPoint.proceed().',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },

@@ -35,6 +35,7 @@ export const CONCEPT_ORDER = [
   'transactional-propagation-isolation-and-readonly',
   'spring-boot-testing-pyramid-slices-and-resttestclient',
   'testcontainers-and-service-connection',
+  'spring-aop-aspects-pointcuts-and-advice',
 ] as const;
 
 /** Published concept articles, in learning order. */
@@ -51,7 +52,6 @@ export async function getConceptArticles(): Promise<SpringArticle[]> {
  * into the published articles, so a 1:1 list would not fit cleanly.
  */
 export const SPRING_UPCOMING_CURRICULUM: readonly CurriculumTopic[] = [
-  { id: 'T12.1', group: '12. AOP and cross-cutting concerns', title: 'AOP: problems it solves, aspects, pointcuts, advice types, and where Spring already uses it' },
   { id: 'T13.1', group: '13. Spring Security 7', title: 'Security basics: the filter chain, SecurityFilterChain bean, users, password encoding' },
   { id: 'T13.2', group: '13. Spring Security 7', title: 'Authorization: URL rules, method security, roles vs authorities' },
   { id: 'T13.3', group: '13. Spring Security 7', title: 'Stateless APIs: JWT resource server and OAuth2 login' },

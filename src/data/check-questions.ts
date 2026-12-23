@@ -1093,6 +1093,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Testcontainers 2 renamed the artifact to org.testcontainers:testcontainers-postgresql and moved the class to org.testcontainers.postgresql.PostgreSQLContainer without the generic wildcard.',
     },
   ],
+  'spring/spring-aop-aspects-pointcuts-and-advice': [
+    {
+      prompt: 'Which starter enables AspectJ-based AOP auto-configuration in Spring Boot 4?',
+      choices: [
+        'spring-boot-starter-aspectj',
+        'spring-boot-starter-proxy-only',
+        'spring-boot-starter-bytecode-weaving',
+      ],
+      answer: 0,
+      explain:
+        'Spring Boot 4 uses spring-boot-starter-aspectj (renamed from Spring Boot 3’s spring-boot-starter-aop) and enables @AspectJ auto-proxying automatically.',
+    },
+    {
+      prompt: 'Which advice annotation wraps a target method call via ProceedingJoinPoint so you can measure elapsed time before and after joinPoint.proceed()?',
+      choices: [
+        '@Before',
+        '@AfterReturning',
+        '@Around',
+      ],
+      answer: 2,
+      explain:
+        '@Around advice receives a ProceedingJoinPoint and controls when—or whether—joinPoint.proceed() runs, making it ideal for timing or wrapping the full call.',
+    },
+    {
+      prompt: 'Why does a self-call using this.someMethod() bypass a Spring AOP aspect?',
+      choices: [
+        'Because Spring AOP is proxy-based and self-calls do not enter the bean through its proxy',
+        'Because @Aspect classes cannot intercept methods on @Service beans',
+        'Because CGLIB proxies only intercept static methods',
+      ],
+      answer: 0,
+      explain:
+        'Spring AOP intercepts calls through runtime proxies around Spring beans, so internal calls via this bypass the proxy and skip the aspect.',
+    },
+  ],
   'spring/rest-apis-crud-errors-and-versioning': [
     {
       prompt: 'Which status codes fit a successful GET, a successful POST that created something, and a successful DELETE with no body?',
