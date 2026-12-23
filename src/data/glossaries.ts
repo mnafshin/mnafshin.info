@@ -245,6 +245,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'Spring Framework 7’s fluent HTTP test client built on RestClient that verifies endpoints both against a running server and over MockMvc in web slices.',
     },
+    {
+      term: 'Testcontainers',
+      articleId: 'testcontainers-and-service-connection',
+      definition:
+        'A Java testing library that starts and removes disposable Docker containers for real backing services such as PostgreSQL during integration tests.',
+    },
+    {
+      term: '@ServiceConnection',
+      articleId: 'testcontainers-and-service-connection',
+      definition:
+        'A Spring Boot annotation on a Testcontainers container bean or field that feeds the container’s dynamic host, port, and credentials directly into auto-configuration.',
+    },
+    {
+      term: '@DynamicPropertySource',
+      articleId: 'testcontainers-and-service-connection',
+      definition:
+        'A Spring test annotation on a static method that registers runtime values—such as a custom container’s port—into the Spring Environment when @ServiceConnection is not available.',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },
