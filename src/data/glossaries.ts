@@ -417,6 +417,30 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'PostgreSQL\'s serialization-failure error code under Repeatable Read or Serializable. Applications must catch 40001, roll back, and retry the transaction from the start.',
     },
+    {
+      term: 'Optimistic locking',
+      articleId: '07-locking-optimistic-pessimistic-deadlocks',
+      definition:
+        'A concurrency pattern that holds no database lock across reads and instead checks a version column in the UPDATE WHERE clause, returning HTTP 412 Precondition Failed when 0 rows match.',
+    },
+    {
+      term: 'Pessimistic locking',
+      articleId: '07-locking-optimistic-pessimistic-deadlocks',
+      definition:
+        'Acquiring explicit row locks up front with SELECT ... FOR UPDATE (or FOR NO KEY UPDATE) inside a transaction so competing writers wait until COMMIT or ROLLBACK.',
+    },
+    {
+      term: 'SKIP LOCKED',
+      articleId: '07-locking-optimistic-pessimistic-deadlocks',
+      definition:
+        'A SELECT ... FOR UPDATE modifier that skips rows already locked by other transactions, commonly used by worker queues to claim jobs without blocking.',
+    },
+    {
+      term: 'Deadlock',
+      articleId: '07-locking-optimistic-pessimistic-deadlocks',
+      definition:
+        'A wait cycle where two or more transactions each hold a lock the other needs. PostgreSQL aborts one with SQLSTATE 40P01; prevent deadlocks by locking rows in a consistent sorted order.',
+    },
   ],
   k8s: [
     {
