@@ -1355,6 +1355,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'DelegatingPasswordEncoder encodes new passwords with bcrypt by default and stores an algorithm ID prefix so applications can verify older hashes and upgrade algorithms safely.',
     },
   ],
+  'spring/spring-security-authorization-roles-authorities-and-method-security': [
+    {
+      prompt: 'How does Spring Security evaluate requestMatchers rules inside authorizeHttpRequests?',
+      choices: [
+        'From bottom to top, applying the last matching rule',
+        'From top to bottom, stopping at the first matching rule',
+        'In alphabetical order by URL path',
+      ],
+      answer: 1,
+      explain:
+        'Spring Security checks requestMatchers from top to bottom and applies the first match, so specific path and HTTP method rules must come before broader matchers and anyRequest().authenticated().',
+    },
+    {
+      prompt: 'What is the difference between hasRole("BARISTA") and hasAuthority("ORDER_REFUND") in Spring Security?',
+      choices: [
+        'hasRole("BARISTA") automatically checks for ROLE_BARISTA, while hasAuthority("ORDER_REFUND") matches the exact string with no prefix',
+        'hasAuthority automatically adds the ROLE_ prefix, while hasRole does not',
+        'hasRole only works on controllers and hasAuthority only works on repositories',
+      ],
+      answer: 0,
+      explain:
+        'In Spring Security, a role is a GrantedAuthority prefixed with ROLE_; hasRole adds ROLE_ automatically, whereas hasAuthority checks the exact authority string.',
+    },
+    {
+      prompt: 'What must you add in Spring Boot to activate @PreAuthorize and @PostAuthorize on service beans?',
+      choices: [
+        'Nothing—Spring Boot Starter Security enables method security by default',
+        '@EnableMethodSecurity on a @Configuration class',
+        '@EnableAutoConfiguration on every controller',
+      ],
+      answer: 1,
+      explain:
+        'Spring Boot Starter Security does not enable method security by default; adding @EnableMethodSecurity activates @PreAuthorize and @PostAuthorize through Spring AOP proxies.',
+    },
+  ],
   'spring/rest-apis-crud-errors-and-versioning': [
     {
       prompt: 'Which status codes fit a successful GET, a successful POST that created something, and a successful DELETE with no body?',

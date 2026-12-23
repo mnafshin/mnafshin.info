@@ -299,6 +299,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'Spring Security’s recommended PasswordEncoder that stores an algorithm prefix such as {bcrypt} with each hash so password algorithms can be upgraded safely over time.',
     },
+    {
+      term: 'GrantedAuthority',
+      articleId: 'spring-security-authorization-roles-authorities-and-method-security',
+      definition:
+        'A single permission string attached to a signed-in user’s Authentication in Spring Security, such as ORDER_REFUND or a ROLE_-prefixed role like ROLE_BARISTA.',
+    },
+    {
+      term: '@EnableMethodSecurity',
+      articleId: 'spring-security-authorization-roles-authorities-and-method-security',
+      definition:
+        'A Spring Security configuration annotation that activates method-level authorization annotations such as @PreAuthorize and @PostAuthorize on Spring beans.',
+    },
+    {
+      term: '@PreAuthorize',
+      articleId: 'spring-security-authorization-roles-authorities-and-method-security',
+      definition:
+        'A Spring Security method-security annotation that evaluates a SpEL expression—using roles, authorities, or method arguments—before allowing a bean method to run.',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },
