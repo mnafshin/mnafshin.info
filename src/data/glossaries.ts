@@ -759,6 +759,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'Coordinating Pod termination—typically a short preStop sleep, draining in-flight requests on SIGTERM, and sizing terminationGracePeriodSeconds—so rolling updates and scale-downs do not drop active requests.',
     },
+    {
+      term: 'Kubernetes Event',
+      articleId: 'debugging-apps-in-the-cluster',
+      definition:
+        'A short-lived cluster record (default TTL ~1 hour) emitted by Kubernetes components when something notable happens to an object—such as scheduling, image pulls, volume mounts, or probe failures.',
+    },
+    {
+      term: 'Port forwarding',
+      articleId: 'debugging-apps-in-the-cluster',
+      definition:
+        'A developer troubleshooting tunnel opened with kubectl port-forward that routes a local port through the Kubernetes API server straight to a Pod or Service without exposing it through Ingress.',
+    },
+    {
+      term: 'Ephemeral container',
+      articleId: 'debugging-apps-in-the-cluster',
+      definition:
+        'A temporary troubleshooting container attached to a running Pod with kubectl debug; it shares the Pod network namespace (and optionally a target container process namespace) so you can debug minimal or distroless images without restarting the Pod.',
+    },
   ],
   'system-design': [
     {

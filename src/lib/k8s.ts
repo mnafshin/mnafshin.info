@@ -20,7 +20,7 @@ export const K8S_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'K07', group: 'Basics', title: 'Ingress and Gateway API', articleId: 'ingress-and-gateway-api' },
   { id: 'K08', group: 'Basics', title: 'ConfigMaps and Secrets (usage)', articleId: 'configmaps-and-secrets' },
   { id: 'K09', group: 'Basics', title: 'Probes: liveness vs readiness vs startup, graceful shutdown (e.g. readiness down when the DB is down, up when Kafka is degraded)', articleId: 'probes-and-graceful-shutdown' },
-  { id: 'K10', group: 'Basics', title: 'Debugging apps in the cluster (logs, exec, port-forward, events)' },
+  { id: 'K10', group: 'Basics', title: 'Debugging apps in the cluster (logs, exec, port-forward, events)', articleId: 'debugging-apps-in-the-cluster' },
   { id: 'K11', group: 'Basics', title: 'Resource requests and limits, QoS' },
   { id: 'K12', group: 'Basics', title: 'Autoscaling (HPA) and cluster autoscaling' },
   { id: 'K13', group: 'Basics', title: 'Storage: PV/PVC and StatefulSets' },
@@ -52,6 +52,7 @@ export const K8S_CONCEPT_ORDER = [
   'ingress-and-gateway-api', // K07
   'configmaps-and-secrets', // K08
   'probes-and-graceful-shutdown', // K09
+  'debugging-apps-in-the-cluster', // K10
 ] as const;
 
 /** Published KubePlained concept articles, in learning order. */
