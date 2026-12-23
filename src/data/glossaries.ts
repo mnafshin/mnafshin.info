@@ -635,6 +635,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A PostgreSQL setting that aborts a statement if it cannot acquire its lock within the limit, preventing an ALTER TABLE from stalling live traffic behind a lock queue.',
     },
+    {
+      term: 'Offset pagination',
+      articleId: '12-pagination-sorting-sparse-fields',
+      definition:
+        'Paging with LIMIT and OFFSET. It can jump to a page number, but deep pages discard earlier rows and live inserts can shift which rows appear on later pages.',
+    },
+    {
+      term: 'Keyset pagination',
+      articleId: '12-pagination-sorting-sparse-fields',
+      definition:
+        'Paging by seeking past the last row already returned, using the sort keys plus a unique tie-breaker, often compared as a row value such as (placed_at, order_id).',
+    },
+    {
+      term: 'Sparse fields',
+      articleId: '12-pagination-sorting-sparse-fields',
+      definition:
+        'Returning only an allowlisted set of columns instead of SELECT *, which shrinks list responses and can allow an index-only scan.',
+    },
   ],
   k8s: [
     {
