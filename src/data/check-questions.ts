@@ -155,6 +155,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Template engines separate trusted template syntax from untrusted data only when the template itself is fixed and user input is supplied solely through the data context.',
     },
   ],
+  'security/authentication-passwords-hashing-mfa-passkeys': [
+    {
+      prompt: 'TeamNotes needs to store user passwords for sign-in. Which approach is safest?',
+      choices: [
+        'Encrypt each password with AES-256 so the server can decrypt and compare it on login',
+        'Hash each password with SHA-256 and a fixed application-wide salt',
+        'Hash each password with a unique random salt and an adaptive algorithm such as Argon2id',
+      ],
+      answer: 2,
+      explain: 'Password storage should be one-way and deliberately slow. A unique random salt stops lookup tables, and an adaptive algorithm like Argon2id makes offline guessing expensive in both memory and CPU.',
+    },
+    {
+      prompt: 'Under NIST SP 800-63B-4, which password policy actually improves security?',
+      choices: [
+        'Force users to change passwords every 90 days and require at least one symbol, digit, and uppercase letter',
+        'Favor length (15+ characters alone, or 8+ with MFA), allow password managers, and reject known breached passwords',
+        'Block spaces and pasting in the password field so users type their password by hand',
+      ],
+      answer: 1,
+      explain: 'Long passwords screened against known breached-password lists are much stronger than short passwords forced through arbitrary symbol rules or scheduled rotation.',
+    },
+    {
+      prompt: 'Why are WebAuthn passkeys resistant to phishing compared to passwords and TOTP codes?',
+      choices: [
+        'The passkey private key stays on the user\'s device and the browser binds the signature to the exact site origin, so a look-alike domain cannot use it',
+        'Passkeys send a longer random password over HTTPS so attackers cannot read it in transit',
+        'Passkeys automatically rotate the user\'s password every 30 seconds on the server',
+      ],
+      answer: 0,
+      explain: 'Passkeys use public-key cryptography tied to the site\'s relying party ID. The browser verifies the real origin before signing the challenge, so a fake domain cannot replay or capture the credential.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',

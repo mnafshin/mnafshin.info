@@ -234,6 +234,10 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'OS command injection', articleId: 'command-and-other-injection', definition: 'A flaw where untrusted data is mixed into an operating system command sent to a shell, letting outside input run unintended system commands.' },
     { term: 'Argument injection', articleId: 'command-and-other-injection', definition: 'A flaw where untrusted input passed to an external program is interpreted as a command-line flag or option, even when no shell is used.' },
     { term: 'Server-side template injection', articleId: 'command-and-other-injection', definition: 'A flaw where untrusted data is concatenated into template source code instead of passed as a data variable, letting the template engine evaluate it as instructions.' },
+    { term: 'Authentication', articleId: 'authentication-passwords-hashing-mfa-passkeys', definition: 'Verifying that a person or client really is who they claim to be, using proof such as a password, a second factor, or a passkey.' },
+    { term: 'Adaptive password hashing', articleId: 'authentication-passwords-hashing-mfa-passkeys', definition: 'One-way password hashing using algorithms like Argon2id or scrypt whose memory and CPU cost can be increased over time to keep offline guessing expensive.' },
+    { term: 'Salt', articleId: 'authentication-passwords-hashing-mfa-passkeys', definition: 'A unique random value combined with each password before hashing so identical passwords produce different stored hashes and defeat precomputed lookup tables.' },
+    { term: 'Passkey', articleId: 'authentication-passwords-hashing-mfa-passkeys', definition: 'A WebAuthn public-key credential whose private key stays on the user\'s device while the server stores only the public key, providing phishing-resistant sign-in bound to the real site origin.' },
   ],
   db: [
     {
