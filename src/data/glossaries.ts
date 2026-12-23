@@ -859,6 +859,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'An application-level provisional state (such as PENDING or RESERVED) on an in-flight record that warns concurrent transactions not to rely on or overwrite it until the saga finishes.',
     },
+    {
+      term: 'Change data capture (CDC)',
+      articleId: 'sd11-cdc-bulk-migration-and-backfill',
+      definition:
+        'A technique that streams committed row inserts, updates, and deletes from a database transaction log (such as PostgreSQL WAL or MySQL binlog) into an event log without polling tables.',
+    },
+    {
+      term: 'Incremental snapshot',
+      articleId: 'sd11-cdc-bulk-migration-and-backfill',
+      definition:
+        'A resumable CDC backfill method that reads historical rows in primary-key chunks while live log streaming continues, using watermark signals to reconcile concurrent updates.',
+    },
+    {
+      term: 'Anti-corruption layer (ACL)',
+      articleId: 'sd11-cdc-bulk-migration-and-backfill',
+      definition:
+        'A translation boundary placed between a legacy or acquired system and newer services so cryptic source schemas are mapped into clean canonical domain events.',
+    },
   ],
   devtools: [
     {

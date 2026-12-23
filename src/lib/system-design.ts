@@ -62,6 +62,7 @@ export const SYSTEM_DESIGN_CONCEPT_ORDER = [
   'sd08-retries-dlq-and-replay',
   'sd09-event-schemas-and-schema-registry',
   'sd10-sagas-and-long-running-workflows',
+  'sd11-cdc-bulk-migration-and-backfill',
 ] as const;
 
 /** Published System Design concept articles, in learning order. */
