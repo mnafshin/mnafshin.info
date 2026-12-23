@@ -637,6 +637,18 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'The Gateway API resource owned by application teams that attaches to a shared Gateway via parentRefs and defines HTTP path, header, and weighted backend routing rules.',
     },
+    {
+      term: 'ConfigMap',
+      articleId: 'configmaps-and-secrets',
+      definition:
+        'A Kubernetes API object that stores non-sensitive configuration as key-value pairs or files, injected into Pods at runtime as environment variables or mounted volumes.',
+    },
+    {
+      term: 'Secret',
+      articleId: 'configmaps-and-secrets',
+      definition:
+        'A Kubernetes API object for sensitive data such as passwords, tokens, or TLS keys. Its data field uses Base64 encoding (not encryption), so real Secrets should be kept out of Git.',
+    },
   ],
   'system-design': [
     {

@@ -723,6 +723,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Ingress only models basic host and path rules, forcing teams to use non-portable controller annotations for canary weights. Gateway API expresses weighted splits natively in HTTPRoute backendRefs.',
     },
   ],
+  'k8s/configmaps-and-secrets': [
+    {
+      prompt: 'You update an environment-variable key inside a ConfigMap that your running order-service Deployment loads with envFrom. What happens to the already-running Pods?',
+      choices: [
+        'Kubernetes automatically updates the environment variables inside the running containers within a minute',
+        'Nothing changes in the running Pods until they are restarted or replaced by a new rollout',
+        'Kubernetes immediately terminates and recreates all Pods referencing that ConfigMap',
+      ],
+      answer: 1,
+      explain: 'Container environment variables are read only once at container startup. Editing a ConfigMap does not change env vars in running Pods until the Pods restart or the Deployment rolls.',
+    },
+    {
+      prompt: 'Why should you never commit a raw Kubernetes Secret manifest containing real credentials to a Git repository?',
+      choices: [
+        'Kubernetes rejects Secrets that were applied from YAML files instead of kubectl create secret',
+        'Base64 in a Secret is plain encoding rather than encryption, so anyone with access to the file can decode the credentials instantly',
+        'Secret manifests expire after 24 hours unless managed by a Deployment',
+      ],
+      answer: 1,
+      explain: 'Base64 only encodes bytes into ASCII text—it provides no cryptographic protection. Anyone who can read the YAML or the Secret object can recover the original value with base64 -d.',
+    },
+    {
+      prompt: 'You mount a ConfigMap into order-service as a volume so Kubernetes can refresh the file on disk automatically. Which mount option prevents automatic updates from reaching the container?',
+      choices: [
+        'Setting readOnly: true on the volumeMount',
+        'Mounting a single key with subPath on the volumeMount',
+        'Loading the mounted directory with Spring Boot configtree:',
+      ],
+      answer: 1,
+      explain: 'Kubernetes refreshes directory-mounted ConfigMap and Secret volumes automatically after a short sync delay, but a volumeMount that uses subPath does not receive updates until the Pod restarts.',
+    },
+  ],
   'spring/auto-configuration': [
     {
       prompt: 'How does auto-configuration decide which beans to build?',
