@@ -151,6 +151,34 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Many containers on many machines need scheduling, self-healing, scaling, rollouts and service discovery: the job of an orchestrator like Kubernetes.',
     },
   ],
+  'k8s/cluster-architecture-control-plane-and-nodes': [
+    {
+      prompt: 'Which component is the only one that reads from and writes directly to etcd?',
+      choices: ['kubelet', 'kube-apiserver', 'kube-scheduler'],
+      answer: 1,
+      explain: 'kube-apiserver is the single front door to the cluster and the only component that talks directly to etcd; every other component goes through the API server.',
+    },
+    {
+      prompt: 'What happens differently when a single order-service container crashes versus when its whole worker node goes offline?',
+      choices: [
+        'The local kubelet restarts a crashed container on the same node, whereas the control plane creates and schedules a replacement Pod on another healthy node when a node dies',
+        'kube-scheduler restarts crashed containers directly on the same node, whereas kubelet moves Pods to a new node',
+        'Both cases are handled only after you run kubectl apply again',
+      ],
+      answer: 0,
+      explain: 'kubelet watches containers on its own node and restarts a crashed container locally; when a whole node is lost, the control plane controllers and scheduler replace the Pod on a healthy node.',
+    },
+    {
+      prompt: 'When kubectl apply returns "deployment.apps/order-service configured", what has actually happened?',
+      choices: [
+        'All new containers have already started and passed health checks',
+        'The API server validated and saved the desired state in etcd; controllers, the scheduler and kubelet still reconcile it asynchronously',
+        'kubectl connected directly to each worker node and started the containers',
+      ],
+      answer: 1,
+      explain: 'kubectl apply is asynchronous: it confirms that kube-apiserver validated and stored your desired state in etcd, while the reconciliation loops still need time to schedule Pods and start containers.',
+    },
+  ],
   'spring/auto-configuration': [
     {
       prompt: 'How does auto-configuration decide which beans to build?',

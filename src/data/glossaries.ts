@@ -256,6 +256,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A system, such as Kubernetes, that schedules, heals, scales and rolls out many containers across many machines, and helps them find each other.',
     },
+    {
+      term: 'Control plane',
+      articleId: 'cluster-architecture-control-plane-and-nodes',
+      definition:
+        'The half of a Kubernetes cluster that stores desired state and makes global decisions through the API server, etcd, controller manager and scheduler.',
+    },
+    {
+      term: 'etcd',
+      articleId: 'cluster-architecture-control-plane-and-nodes',
+      definition:
+        'The consistent key-value store that holds all Kubernetes cluster state. Only kube-apiserver reads from and writes to it directly.',
+    },
+    {
+      term: 'kubelet',
+      articleId: 'cluster-architecture-control-plane-and-nodes',
+      definition:
+        'The agent on each worker node that watches for Pods assigned to its machine, ensures their containers stay running via the container runtime, and reports status back.',
+    },
   ],
   'system-design': [
     {
