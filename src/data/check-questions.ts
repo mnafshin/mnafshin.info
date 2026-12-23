@@ -506,6 +506,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Neither removes duplicates for you; readers must handle the same event arriving twice.',
     },
   ],
+  'system-design/sd04-dual-write-problem': [
+    {
+      prompt: 'What happens if a service commits an order to Postgres and crashes right before publishing OrderAccepted to Kafka?',
+      choices: [
+        'Postgres automatically rolls the committed order back',
+        'The order stays saved in Postgres while Kafka never receives the event, and any in-memory retry is lost',
+        'Kafka pulls the missing row directly from Postgres',
+      ],
+      answer: 1,
+      explain:
+        'Once Postgres commits, a crash before the Kafka write leaves a saved order with no event. In-memory retries die with the process.',
+    },
+    {
+      prompt: 'Why is publishing to Kafka inside the database transaction (before COMMIT) still unsafe?',
+      choices: [
+        'If the database commit fails or rolls back after Kafka accepts the event, consumers see a phantom event for an order that does not exist',
+        'Kafka rejects any message sent from inside a @Transactional method',
+        'It makes the event arrive twice as slowly but guarantees atomicity',
+      ],
+      answer: 0,
+      explain:
+        'Kafka cannot roll back a message once published, so a failed DB commit creates a phantom event, and calling the broker inside the transaction also holds DB locks open.',
+    },
+    {
+      prompt: 'What is the core idea behind the transactional outbox fix introduced at the end of SD04?',
+      choices: [
+        'Use two-phase commit (2PC) between Postgres and Kafka on every request',
+        'Write both the order and an event record in one local database transaction, then let a separate relay publish it to the broker',
+        'Skip the database and store orders only in Kafka',
+      ],
+      answer: 1,
+      explain:
+        'Writing the business row and the event record in one local database transaction makes them atomic; a separate relay then publishes committed events to Kafka (covered in SD05).',
+    },
+  ],
   'terms/agent-vs-agentic-vs-chatbot': [
     {
       prompt: 'How does a chatbot behave?',

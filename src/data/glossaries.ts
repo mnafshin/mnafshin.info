@@ -318,6 +318,18 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'An append-only record of messages that many readers can replay, each tracking its own offset. Kafka is the usual example; use a log for shared facts that several teams read.',
     },
+    {
+      term: 'Dual-write problem',
+      articleId: 'sd04-dual-write-problem',
+      definition:
+        'Updating two separate systems (such as a database and a message broker) in one request without a shared transaction, so a failure or race can leave them out of sync.',
+    },
+    {
+      term: 'Two-phase commit (2PC)',
+      articleId: 'sd04-dual-write-problem',
+      definition:
+        'A distributed transaction protocol where a coordinator asks multiple systems to prepare and then commit together. Rarely used between a database and a broker due to missing support, locking, and shared downtime.',
+    },
   ],
   devtools: [
     {
