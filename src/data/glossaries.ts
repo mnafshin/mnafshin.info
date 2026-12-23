@@ -299,6 +299,10 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'Deny by default', articleId: 'authorization-deny-by-default', definition: 'An access-control principle where every request is rejected unless an explicit allow rule matches, including when an authorization check fails or encounters an unknown state.' },
     { term: 'RBAC (Role-Based Access Control)', articleId: 'authorization-deny-by-default', definition: 'An authorization model that groups permissions into named roles (such as viewer, editor, or admin) and assigns those roles to users.' },
     { term: 'ABAC (Attribute-Based Access Control)', articleId: 'authorization-deny-by-default', definition: 'An authorization model that evaluates attributes of the user, action, resource, and context together to decide whether to allow a request.' },
+    { term: 'IDOR (Insecure Direct Object Reference)', articleId: 'object-level-access-and-mass-assignment', definition: 'An access-control flaw where an application uses a client-supplied identifier to fetch or modify a record without verifying that the caller is authorized to access that specific object.' },
+    { term: 'BOLA (Broken Object Level Authorization)', articleId: 'object-level-access-and-mass-assignment', definition: 'The OWASP API Security Top 10 (#1) name for missing object-level ownership or permission checks when an API endpoint accesses a record by a caller-supplied ID.' },
+    { term: 'Mass assignment', articleId: 'object-level-access-and-mass-assignment', definition: 'A flaw where a server automatically binds raw request parameters directly to an internal model or database entity, letting a caller overwrite fields they are not allowed to change.' },
+    { term: 'BOPLA (Broken Object Property Level Authorization)', articleId: 'object-level-access-and-mass-assignment', definition: 'The OWASP API Security Top 10 (API3:2023) category covering missing authorization on individual object fields, combining both mass assignment on writes and excessive data exposure on reads.' },
   ],
   db: [
     {
