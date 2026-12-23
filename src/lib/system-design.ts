@@ -64,6 +64,7 @@ export const SYSTEM_DESIGN_CONCEPT_ORDER = [
   'sd10-sagas-and-long-running-workflows',
   'sd11-cdc-bulk-migration-and-backfill',
   'sd12-concurrency-control-across-services',
+  'sd13-resilience-patterns',
 ] as const;
 
 /** Published System Design concept articles, in learning order. */

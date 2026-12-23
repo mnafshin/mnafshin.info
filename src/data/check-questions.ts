@@ -1996,6 +1996,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Because the target resource itself checks the monotonic fencing token, any delayed write from an earlier lock holder is rejected even after a long pause.',
     },
   ],
+  'system-design/sd13-resilience-patterns': [
+    {
+      prompt: 'Three services in a synchronous call chain each retry three times with no retry budget when Risk slows down. What happens first?',
+      choices: [
+        'Retries cancel each other out so total load on Risk stays flat',
+        'Load multiplies up to 27x at Risk, turning a partial slowdown into a retry storm',
+        'HTTP automatically converts synchronous retries into a dead-letter queue',
+      ],
+      answer: 1,
+      explain:
+        'Unbounded retries across multiple layers amplify traffic exponentially. Retry only idempotent calls at one layer with backoff, jitter, and a strict retry budget.',
+    },
+    {
+      prompt: 'In Order Intake, slow calls to Risk fill the shared worker pool and freeze healthy Quote lookups too. Which pattern isolates those two paths?',
+      choices: [
+        'A bulkhead that assigns separate concurrency pools or semaphores to Risk and Quote',
+        'Increasing the default request timeout from 5 seconds to 60 seconds',
+        'Removing connect timeouts so sockets stay open longer',
+      ],
+      answer: 0,
+      explain:
+        'A bulkhead partitions concurrency per dependency so a slowdown in Risk saturates only Risk slots while Quote lookups keep serving traffic.',
+    },
+    {
+      prompt: 'How does load shedding differ from per-tenant rate limiting?',
+      choices: [
+        'Rate limiting always returns 503 while load shedding returns 200',
+        'Rate limiting enforces fair per-client quotas (429), whereas load shedding protects server health under global overload by dropping low-priority work first (503)',
+        'Load shedding only applies to asynchronous Kafka consumers',
+      ],
+      answer: 1,
+      explain:
+        'Even when every tenant stays within its rate limit, combined traffic can saturate CPU or queues; load shedding drops lower-priority requests first so critical work survives.',
+    },
+  ],
 
   'terms/agent-vs-agentic-vs-chatbot': [
     {
