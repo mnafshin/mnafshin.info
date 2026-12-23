@@ -321,6 +321,10 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'BOLA (Broken Object Level Authorization)', articleId: 'object-level-access-and-mass-assignment', definition: 'The OWASP API Security Top 10 (#1) name for missing object-level ownership or permission checks when an API endpoint accesses a record by a caller-supplied ID.' },
     { term: 'Mass assignment', articleId: 'object-level-access-and-mass-assignment', definition: 'A flaw where a server automatically binds raw request parameters directly to an internal model or database entity, letting a caller overwrite fields they are not allowed to change.' },
     { term: 'BOPLA (Broken Object Property Level Authorization)', articleId: 'object-level-access-and-mass-assignment', definition: 'The OWASP API Security Top 10 (API3:2023) category covering missing authorization on individual object fields, combining both mass assignment on writes and excessive data exposure on reads.' },
+    { term: 'Path traversal', articleId: 'file-uploads-and-path-traversal', definition: 'A flaw where untrusted input influences a filesystem path and causes the application to read, write, or overwrite files outside the intended base directory (CWE-22).' },
+    { term: 'Canonical path', articleId: 'file-uploads-and-path-traversal', definition: 'A single, fully resolved absolute filesystem path with relative segments and symbolic links expanded, used to verify that a target stays inside an allowed base directory.' },
+    { term: 'Magic bytes', articleId: 'file-uploads-and-path-traversal', definition: 'The fixed sequence of leading bytes at the start of a file that identifies its actual binary format (such as PNG or PDF), independently of its filename extension or HTTP Content-Type header.' },
+    { term: 'Web root', articleId: 'file-uploads-and-path-traversal', definition: 'The directory from which a web server directly serves or executes files in response to HTTP requests; user-uploaded files should be stored outside it.' },
   ],
   db: [
     {

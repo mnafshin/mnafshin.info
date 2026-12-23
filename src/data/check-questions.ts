@@ -283,6 +283,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'With an explicit allowlist DTO, only the exact fields a caller is allowed to edit are copied from the request; newly added internal fields stay protected until explicitly permitted.',
     },
   ],
+  'security/file-uploads-and-path-traversal': [
+    {
+      prompt: 'Why is stripping parent-directory sequences from a user-supplied filename not a reliable defense against path traversal?',
+      choices: [
+        'String filters only work on Windows servers and not on Linux',
+        'Denylist string filters miss alternate separators, encoding differences, absolute paths, and OS quirks; avoiding user input in paths or verifying canonical path containment is reliable',
+        'Parent-directory sequences cannot appear in HTTP multipart uploads',
+      ],
+      answer: 1,
+      explain: 'Denylist filters only catch patterns you remembered to list. The reliable defense is to keep user input out of filesystem paths altogether, or resolve the canonical path and verify it stays inside the intended base directory.',
+    },
+    {
+      prompt: 'What is the safest way for TeamNotes to name and store a user-uploaded note attachment?',
+      choices: [
+        'Keep the user\'s original filename inside the public web root so browsers can fetch it directly',
+        'Trust the HTTP Content-Type header and block only .exe and .php extensions',
+        'Validate size, extension, and magic bytes against an allowlist, save under a server-generated random ID outside the web root (or in object storage), and store the original name only as database metadata',
+      ],
+      answer: 2,
+      explain: 'Allowlisting real file types, replacing the filename with a random server-generated ID, and storing files outside the web root closes both path traversal and unsafe-upload execution risks.',
+    },
+    {
+      prompt: 'Why should a server send X-Content-Type-Options: nosniff and Content-Disposition: attachment when serving user-uploaded files?',
+      choices: [
+        'nosniff prevents browsers from guessing a different type and rendering an attachment as active HTML or script, while Content-Disposition: attachment forces a download instead of inline execution in your origin',
+        'They compress the uploaded file automatically so downloads use less bandwidth',
+        'They replace the need for checking whether the caller is authorized to access the attachment',
+      ],
+      answer: 0,
+      explain: 'Safe download headers stop browsers from sniffing or executing untrusted attachments in your site\'s origin, complementing server-side object-level authorization.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',
