@@ -643,6 +643,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'In transaction pooling mode, a backend connection returns to the pool on COMMIT/ROLLBACK, so only transaction-scoped state like SET LOCAL and pg_try_advisory_xact_lock is safe.',
     },
   ],
+  'db/11-versioned-schema-migrations': [
+    {
+      prompt: 'Why should you never edit a Flyway migration file that has already been applied to staging or production?',
+      choices: [
+        'Because Flyway validates checksums in flyway_schema_history, so editing an applied file breaks validation and leaves environments out of sync',
+        'Because PostgreSQL deletes the SQL file from disk after running it',
+        'Because Flyway only allows one migration per database',
+      ],
+      answer: 0,
+      explain: 'Flyway records each migration\'s checksum in flyway_schema_history. Always ship a new forward-fix migration instead of editing applied files.',
+    },
+    {
+      prompt: 'Why can a fast ALTER TABLE still cause a production outage if you do not set lock_timeout?',
+      choices: [
+        'ALTER TABLE always deletes existing indexes automatically',
+        'ALTER TABLE waits in a queue for an ACCESS EXCLUSIVE lock behind an active query, blocking every new SELECT, INSERT, and UPDATE behind it',
+        'PostgreSQL restarts the server after every ALTER TABLE',
+      ],
+      answer: 1,
+      explain: 'A waiting ACCESS EXCLUSIVE lock forms a lock queue that blocks all subsequent reads and writes; SET lock_timeout fails fast instead.',
+    },
+    {
+      prompt: 'How do you add a CHECK constraint to a large live PostgreSQL table without holding an exclusive lock during the full table scan?',
+      choices: [
+        'Run ADD CONSTRAINT ... NOT VALID first, then run VALIDATE CONSTRAINT in a second step',
+        'Drop all rows, add the constraint, and re-insert them',
+        'Use READ UNCOMMITTED during ALTER TABLE',
+      ],
+      answer: 0,
+      explain: 'ADD CONSTRAINT ... NOT VALID records the rule immediately without scanning existing rows, and VALIDATE CONSTRAINT scans under a lighter lock that allows concurrent reads and writes.',
+    },
+  ],
   'k8s/containers-images-and-orchestration': [
     {
       prompt: 'What is a container, in this article\'s terms?',

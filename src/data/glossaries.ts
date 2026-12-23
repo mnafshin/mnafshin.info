@@ -589,6 +589,30 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A PostgreSQL session state where BEGIN ran but neither COMMIT nor ROLLBACK has finished. Left open, it pins a pool slot, holds locks, and blocks VACUUM.',
     },
+    {
+      term: 'Schema migration',
+      articleId: '11-versioned-schema-migrations',
+      definition:
+        'An immutable, versioned SQL script (such as Flyway V1__..., V2__...) tracked in a history table with checksums so every environment evolves through the same ordered schema changes.',
+    },
+    {
+      term: 'Expand-and-contract',
+      articleId: '11-versioned-schema-migrations',
+      definition:
+        'A zero-downtime deployment pattern that splits breaking schema changes into three steps: add the new structure (expand), dual-write and backfill, then drop the old structure (contract) once old app instances are gone.',
+    },
+    {
+      term: 'CREATE INDEX CONCURRENTLY',
+      articleId: '11-versioned-schema-migrations',
+      definition:
+        'A PostgreSQL index build that allows concurrent writes while the index is built; it must run outside a transaction block.',
+    },
+    {
+      term: 'lock_timeout',
+      articleId: '11-versioned-schema-migrations',
+      definition:
+        'A PostgreSQL setting that aborts a statement if it cannot acquire its lock within the limit, preventing an ALTER TABLE from stalling live traffic behind a lock queue.',
+    },
   ],
   k8s: [
     {
