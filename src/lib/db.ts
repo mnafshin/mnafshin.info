@@ -20,7 +20,7 @@ export const DB_CURRICULUM: readonly CurriculumTopic[] = [
   { id: '6', group: 'Season 2: Correctness under concurrency', title: 'Isolation levels and anomalies', label: '6', articleId: '06-isolation-levels-and-anomalies' },
   { id: '7', group: 'Season 2: Correctness under concurrency', title: 'Locking: optimistic (version column, 412 on mismatch) vs pessimistic, deadlocks, preventing oversell', label: '7', articleId: '07-locking-optimistic-pessimistic-deadlocks' },
   { id: '8', group: 'Season 2: Correctness under concurrency', title: 'Choosing a concurrency strategy per use case (optimistic, pessimistic, distributed lock)', label: '8', articleId: '08-choosing-a-concurrency-strategy' },
-  { id: '9', group: 'Season 3: The application beside the database', title: 'ORM concepts: persistence context, dirty checking, lazy vs eager, N+1, batching (concept level; Hibernate/JPA lives on SpringUniverse)', label: '9' },
+  { id: '9', group: 'Season 3: The application beside the database', title: 'ORM concepts: persistence context, dirty checking, lazy vs eager, N+1, batching (concept level; Hibernate/JPA lives on SpringUniverse)', label: '9', articleId: '09-orm-concepts' },
   { id: '10', group: 'Season 3: The application beside the database', title: 'Connection pools', label: '10' },
   { id: '11', group: 'Season 3: The application beside the database', title: 'Versioned schema migrations (Flyway) and zero-downtime changes', label: '11' },
   { id: '12', group: 'Season 3: The application beside the database', title: 'Pagination: offset vs cursor/keyset, whitelisted sorting, sparse fields', label: '12' },
@@ -49,6 +49,7 @@ export const DB_CONCEPT_ORDER = [
   '06-isolation-levels-and-anomalies',
   '07-locking-optimistic-pessimistic-deadlocks',
   '08-choosing-a-concurrency-strategy',
+  '09-orm-concepts',
 ] as const;
 
 /** Published Database concept articles, in learning order. */
