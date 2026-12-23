@@ -1664,6 +1664,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Because each local transaction commits immediately, sagas have no automatic isolation. Semantic locks mark in-flight records so other requests avoid dirty reads or lost updates until the saga settles.',
     },
   ],
+  'system-design/sd11-cdc-bulk-migration-and-backfill': [
+    {
+      prompt: 'Why should a platform team prefer a transactional outbox over raw table CDC for services they own and actively develop?',
+      choices: [
+        'Log-based CDC cannot capture DELETE statements from PostgreSQL or MySQL',
+        'Raw table CDC exposes internal column names and table layouts, coupling downstream consumers to schema changes',
+        'Kafka Connect cannot run alongside a relational database in production',
+      ],
+      answer: 1,
+      explain:
+        'Log-based CDC captures inserts, updates, and deletes reliably, but raw table events leak internal persistence models. For services you own, deliberate domain events via a transactional outbox protect encapsulation; reserve raw table CDC for legacy or acquired databases you cannot easily modify.',
+    },
+    {
+      prompt: 'How do incremental (watermarked) snapshots improve large table backfills compared to a classic blocking initial snapshot?',
+      choices: [
+        'They copy the table in resumable primary-key chunks while live log streaming continues, using watermarks to drop stale snapshot rows overwritten by newer live events',
+        'They disable the database transaction log until the entire historical table is copied',
+        'They eliminate the need for idempotent upserts on the sink side',
+      ],
+      answer: 0,
+      explain:
+        'Incremental snapshots divide historical data into primary-key chunks interleaved with live WAL/binlog streaming. Open and close watermarks reconcile live updates against the active chunk, avoiding long locks and allowing pause/resume, while sinks still use idempotent upserts.',
+    },
+    {
+      prompt: 'In the acquired brokerage scenario, where is CDC eventual consistency acceptable versus where is strong consistency required?',
+      choices: [
+        'Eventual consistency fits pre-trade risk checks and cash holds; strong consistency is only for analytics warehouses',
+        'Both search indexes and cash holds should rely on asynchronous CDC mirrors to reduce database load',
+        'Eventual consistency fits search indexes, reporting, and analytics; pre-trade risk checks and cash holds require strong consistency on the owning database',
+      ],
+      answer: 2,
+      explain:
+        'CDC always carries replication lag (milliseconds normally, seconds or minutes during spikes or backfills). That stale-read window is fine for search, reporting, and analytics, but unsafe for pre-trade risk checks, cash holds, and live order-book state.',
+    },
+  ],
   'terms/agent-vs-agentic-vs-chatbot': [
     {
       prompt: 'How does a chatbot behave?',
