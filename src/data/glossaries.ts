@@ -236,6 +236,30 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'Designing tables so that, up to third normal form, each cell holds one value and every column depends on the key, the whole key, and nothing but the key.',
     },
+    {
+      term: 'B-tree index',
+      articleId: '03-indexes-btree-composite-covering',
+      definition:
+        'PostgreSQL\'s default balanced-tree index. It keeps key values sorted so the database can handle equality, ranges, ORDER BY, and prefix searches without scanning the whole table.',
+    },
+    {
+      term: 'Composite index',
+      articleId: '03-indexes-btree-composite-covering',
+      definition:
+        'An index over more than one column, sorted by the first column, then the second, and so on. Match leftmost prefixes and place equality columns before range columns.',
+    },
+    {
+      term: 'Covering index',
+      articleId: '03-indexes-btree-composite-covering',
+      definition:
+        'An index that contains every column a query needs — often via INCLUDE payload columns — so PostgreSQL can answer the query with an index-only scan instead of reading the heap.',
+    },
+    {
+      term: 'Expression index',
+      articleId: '03-indexes-btree-composite-covering',
+      definition:
+        'An index built on the result of a function or expression, such as lower(email), so queries filtering on that expression can seek the index and enforce computed uniqueness.',
+    },
   ],
   k8s: [
     {

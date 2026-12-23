@@ -131,6 +131,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: '1NF to 3NF in one line: one value per cell, and every column depends on the key, the whole key, and nothing but the key. A snapshot like unit_price is a separate fact, not a duplicate.',
     },
   ],
+  'db/03-indexes-btree-composite-covering': [
+    {
+      prompt: 'Which columns does PostgreSQL index automatically, and which common column is NOT auto-indexed?',
+      choices: [
+        'It auto-indexes foreign keys, but not primary keys',
+        'It auto-indexes PRIMARY KEY and UNIQUE constraints, but NOT foreign-key columns like orders.customer_id',
+        'It auto-indexes every column used in a WHERE clause',
+      ],
+      answer: 1,
+      explain: 'PostgreSQL creates a unique B-tree index behind every PRIMARY KEY and UNIQUE constraint, but leaves foreign-key columns unindexed unless you add an index yourself.',
+    },
+    {
+      prompt: 'For a query with WHERE customer_id = 1 AND status = \'paid\' AND placed_at >= \'2026-05-01+02\', which composite index column order fits best?',
+      choices: [
+        '(placed_at, customer_id, status)',
+        '(status, placed_at, customer_id)',
+        '(customer_id, status, placed_at DESC)',
+      ],
+      answer: 2,
+      explain: 'Put equality (=) columns first and range or sort columns after them; once a range opens up, values of columns to its right are no longer grouped together.',
+    },
+    {
+      prompt: 'Why might PostgreSQL ignore a plain index on customers(email) for WHERE lower(email) = \'lena@example.com\'?',
+      choices: [
+        'Because the index stores raw email values, not lower(email) — you need an expression index on (lower(email))',
+        'Because B-tree indexes do not support text columns',
+        'Because UNIQUE indexes cannot be used for SELECT queries',
+      ],
+      answer: 0,
+      explain: 'Wrapping an indexed column in a function prevents a direct seek into a plain column index. A unique expression index on (lower(email)) speeds up the query and enforces case-insensitive uniqueness.',
+    },
+  ],
   'k8s/containers-images-and-orchestration': [
     {
       prompt: 'What is a container, in this article\'s terms?',
