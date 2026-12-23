@@ -707,6 +707,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'ADD CONSTRAINT ... NOT VALID records the rule immediately without scanning existing rows, and VALIDATE CONSTRAINT scans under a lighter lock that allows concurrent reads and writes.',
     },
   ],
+  'db/12-pagination-sorting-sparse-fields': [
+    {
+      prompt: 'Why do deep OFFSET pages get slower, and what can go wrong while new orders are inserted?',
+      choices: [
+        'OFFSET is always free; inserts never change page contents',
+        'PostgreSQL still produces and discards the skipped rows, and inserts at the top can shift later rows so a client sees duplicates or misses an order',
+        'OFFSET disables indexes on every table',
+      ],
+      answer: 1,
+      explain: 'OFFSET walks past earlier rows, so deep pages cost more, and concurrent inserts can make offset pages drift.',
+    },
+    {
+      prompt: 'For newest-first orders, why use WHERE (placed_at, order_id) < ($1, $2) with ORDER BY placed_at DESC, order_id DESC?',
+      choices: [
+        'Because row-value comparison continues exactly after the last row, using order_id as a unique tie-breaker',
+        'Because PostgreSQL cannot sort by timestamps',
+        'Because it counts every row with COUNT(*)',
+      ],
+      answer: 0,
+      explain: 'The row comparison matches the sort order, and order_id breaks ties so pages do not skip or repeat rows.',
+    },
+    {
+      prompt: 'A client sends ?sort= with a column name. What should the API do?',
+      choices: [
+        'Concatenate the raw value into ORDER BY',
+        'Map it through a fixed allowlist of known columns and directions, and append order_id as a tie-breaker',
+        'Pass the column name as a bind parameter',
+      ],
+      answer: 1,
+      explain: 'Bind parameters cannot be column names. An allowlist avoids SQL injection and unindexed sorts.',
+    },
+  ],
   'k8s/containers-images-and-orchestration': [
     {
       prompt: 'What is a container, in this article\'s terms?',

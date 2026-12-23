@@ -23,7 +23,7 @@ export const DB_CURRICULUM: readonly CurriculumTopic[] = [
   { id: '9', group: 'Season 3: The application beside the database', title: 'ORM concepts: persistence context, dirty checking, lazy vs eager, N+1, batching (concept level; Hibernate/JPA lives on SpringUniverse)', label: '9', articleId: '09-orm-concepts' },
   { id: '10', group: 'Season 3: The application beside the database', title: 'Connection pools', label: '10', articleId: '10-connection-pools' },
   { id: '11', group: 'Season 3: The application beside the database', title: 'Versioned schema migrations (Flyway) and zero-downtime changes', label: '11', articleId: '11-versioned-schema-migrations' },
-  { id: '12', group: 'Season 3: The application beside the database', title: 'Pagination: offset vs cursor/keyset, whitelisted sorting, sparse fields', label: '12' },
+  { id: '12', group: 'Season 3: The application beside the database', title: 'Pagination: offset vs cursor/keyset, whitelisted sorting, sparse fields', label: '12', articleId: '12-pagination-sorting-sparse-fields' },
   { id: '13', group: 'Season 3: The application beside the database', title: 'Soft delete', label: '13' },
   { id: '14', group: 'Season 3: The application beside the database', title: 'Multi-tenant data: tenant_id on every query, no unscoped reads, why cross-tenant reads return 404', label: '14' },
   { id: '15', group: 'Season 3: The application beside the database', title: 'PostgreSQL row-level security as defence-in-depth', label: '15' },
@@ -52,6 +52,7 @@ export const DB_CONCEPT_ORDER = [
   '09-orm-concepts',
   '10-connection-pools',
   '11-versioned-schema-migrations',
+  '12-pagination-sorting-sparse-fields',
 ] as const;
 
 /** Published Database concept articles, in learning order. */
