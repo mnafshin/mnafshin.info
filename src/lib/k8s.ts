@@ -17,7 +17,7 @@ export const K8S_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'K04', group: 'Basics', title: 'Pods', articleId: 'pods' },
   { id: 'K05', group: 'Basics', title: 'Deployments, ReplicaSets, rolling updates and rollback', articleId: 'deployments-replicasets-rolling-updates-and-rollback' },
   { id: 'K06', group: 'Basics', title: 'Services and DNS', articleId: 'services-and-dns' },
-  { id: 'K07', group: 'Basics', title: 'Ingress and Gateway API' },
+  { id: 'K07', group: 'Basics', title: 'Ingress and Gateway API', articleId: 'ingress-and-gateway-api' },
   { id: 'K08', group: 'Basics', title: 'ConfigMaps and Secrets (usage)' },
   { id: 'K09', group: 'Basics', title: 'Probes: liveness vs readiness vs startup, graceful shutdown (e.g. readiness down when the DB is down, up when Kafka is degraded)' },
   { id: 'K10', group: 'Basics', title: 'Debugging apps in the cluster (logs, exec, port-forward, events)' },
@@ -49,6 +49,7 @@ export const K8S_CONCEPT_ORDER = [
   'pods', // K04
   'deployments-replicasets-rolling-updates-and-rollback', // K05
   'services-and-dns', // K06
+  'ingress-and-gateway-api', // K07
 ] as const;
 
 /** Published KubePlained concept articles, in learning order. */
