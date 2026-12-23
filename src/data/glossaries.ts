@@ -192,6 +192,9 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'Allowlist', articleId: 'trust-boundaries', definition: 'A validation rule that describes what is accepted and rejects everything else. The opposite, a denylist, tries to name everything bad and is easier to get around.' },
     { term: 'Output encoding', articleId: 'trust-boundaries', definition: 'Rewriting special characters so that the destination, such as a web page, treats data as ordinary text rather than as instructions. The right encoding depends on the destination.' },
     { term: 'Parameterized query', articleId: 'trust-boundaries', definition: 'A database query in which the query and the values are sent separately, so the database always treats the values as data.' },
+    { term: 'SQL injection', articleId: 'sql-injection-and-parameterized-queries', definition: 'A flaw where untrusted data becomes part of a SQL statement\'s structure instead of staying a value, letting outside input change what the database does.' },
+    { term: 'Prepared statement', articleId: 'sql-injection-and-parameterized-queries', definition: 'A database API feature that compiles a fixed SQL template with placeholders and binds data values separately, implementing a parameterized query.' },
+    { term: 'Least privilege', articleId: 'sql-injection-and-parameterized-queries', definition: 'Giving an account or service only the minimum permissions it needs to do its job, limiting the damage if another control fails.' },
   ],
   db: [
     {

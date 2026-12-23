@@ -91,6 +91,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Validation protects your app\'s rules. Whether a value is read as data or as instructions depends on where it goes, so each destination needs its own encoding or safe API.',
     },
   ],
+  'security/sql-injection-and-parameterized-queries': [
+    {
+      prompt: 'Why does a parameterized query prevent SQL injection?',
+      choices: [
+        'It removes all punctuation from user input before the query runs',
+        'It sends the SQL structure and the data values separately, so the database always treats the bound values as plain data',
+        'It encrypts the SQL string so the database skips parsing',
+      ],
+      answer: 1,
+      explain: 'The database parses and plans the fixed SQL template first, then fills the bound values into data-only slots. Bound values cannot introduce SQL keywords or change the query structure.',
+    },
+    {
+      prompt: 'TeamNotes lets users choose which column to sort by in ORDER BY. How should the server handle that choice?',
+      choices: [
+        'Pass the column name through a ? placeholder',
+        'Escape single quotes in the column name and append it to the SQL string',
+        'Map the user\'s choice to a fixed allowlist of application-owned column names and reject anything else',
+      ],
+      answer: 2,
+      explain: 'SQL placeholders only work for data values, not table names, column names, or keywords like ASC and DESC. Map user choices to a small, fixed allowlist in your code.',
+    },
+    {
+      prompt: 'Does using an ORM or stored procedures automatically protect an application from SQL injection?',
+      choices: [
+        'Yes, as long as an ORM library is installed',
+        'No — concatenating untrusted text into raw SQL, JPQL/HQL strings, or dynamic SQL inside a stored procedure still allows injection',
+        'Only if manual string escaping is also enabled',
+      ],
+      answer: 1,
+      explain: 'ORMs and stored procedures protect you only when you bind parameters instead of concatenating untrusted text into query strings.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',

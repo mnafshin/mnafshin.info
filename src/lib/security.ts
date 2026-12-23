@@ -15,7 +15,7 @@ export const SECURITY_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'S1.2', group: 'Chapter 1 · Foundations', title: 'Secure by design and the development lifecycle', articleId: 'secure-by-design-lifecycle' },
   { id: 'S1.3', group: 'Chapter 1 · Foundations', title: 'Threat modeling in 30 minutes', articleId: 'threat-modeling-in-30-minutes' },
   { id: 'S1.4', group: 'Chapter 1 · Foundations', title: 'Trust boundaries: validate on the way in, encode on the way out' },
-  { id: 'S2.1', group: 'Chapter 2 · Server-side classes of bugs', title: 'SQL injection and parameterized queries' },
+  { id: 'S2.1', group: 'Chapter 2 · Server-side classes of bugs', title: 'SQL injection and parameterized queries', articleId: 'sql-injection-and-parameterized-queries' },
   { id: 'S2.2', group: 'Chapter 2 · Server-side classes of bugs', title: 'Command and other injection' },
   { id: 'S2.3', group: 'Chapter 2 · Server-side classes of bugs', title: 'Authentication: passwords, hashing, MFA and passkeys' },
   { id: 'S2.4', group: 'Chapter 2 · Server-side classes of bugs', title: 'Sessions, cookies and tokens' },
@@ -46,6 +46,7 @@ export const SECURITY_CONCEPT_ORDER = [
   'secure-by-design-lifecycle',
   'threat-modeling-in-30-minutes',
   'trust-boundaries',
+  'sql-injection-and-parameterized-queries',
 ] as const;
 
 /** Published SecurityPlained concept articles, in learning order. */
