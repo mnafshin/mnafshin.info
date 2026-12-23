@@ -668,6 +668,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Writing the business row and the event record in one local database transaction makes them atomic; a separate relay then publishes committed events to Kafka (covered in SD05).',
     },
   ],
+  'system-design/sd05-transactional-outbox-and-relay': [
+    {
+      prompt: 'How does the transactional outbox avoid the dual-write gap without using 2PC?',
+      choices: [
+        'It writes the order and the outgoing event row inside one local database transaction, then lets a separate relay publish the event',
+        'It sends the event to Kafka first and deletes it if Postgres rolls back',
+        'It keeps a database transaction open until every Kafka consumer finishes processing the event',
+      ],
+      answer: 0,
+      explain:
+        'Saving both the business row and the outbox row in one local transaction gives atomicity from the database itself, with no distributed transaction or broker call on the request path.',
+    },
+    {
+      prompt: 'When comparing a polling publisher against transaction log tailing (CDC such as Debezium), what is the main trade-off?',
+      choices: [
+        'Polling guarantees exactly-once delivery while CDC does not',
+        'Polling is simpler and database-agnostic but adds DB query load and poll delay; CDC gives near real-time delivery and commit order at the cost of extra connector infrastructure',
+        'CDC only works with Amazon SQS, whereas polling only works with Kafka',
+      ],
+      answer: 1,
+      explain:
+        'Polling runs on any SQL database with minimal setup but adds query load and interval latency; log tailing reads WAL/binlog for low latency and commit order but requires operating a CDC pipeline.',
+    },
+    {
+      prompt: 'Why does a transactional outbox plus relay still require idempotent consumers?',
+      choices: [
+        'Because Postgres can commit the outbox row without committing the order row',
+        'Because the relay can crash after publishing an event to the broker and before marking the row sent or saving its log offset, causing a duplicate on restart',
+        'Because outbox tables cannot store an event_id column',
+      ],
+      answer: 1,
+      explain:
+        'A crash between broker acknowledgement and offset/row update causes the relay to republish the same event on restart, making delivery at-least-once rather than exactly-once.',
+    },
+  ],
   'terms/agent-vs-agentic-vs-chatbot': [
     {
       prompt: 'How does a chatbot behave?',
