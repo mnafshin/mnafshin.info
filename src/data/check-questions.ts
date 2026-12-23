@@ -187,6 +187,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Passkeys use public-key cryptography tied to the site\'s relying party ID. The browser verifies the real origin before signing the challenge, so a fake domain cannot replay or capture the credential.',
     },
   ],
+  'security/sessions-cookies-and-tokens': [
+    {
+      prompt: 'TeamNotes is a standard web app with its own backend and needs immediate sign-out when an account is locked. Which session design fits best?',
+      choices: [
+        'A server-side session with a random opaque session ID stored in a hardened cookie',
+        'A long-lived signed JWT stored in localStorage with no server-side tracking',
+        'A Base64-encoded user ID in a cookie, because Base64 hides the value from users',
+      ],
+      answer: 0,
+      explain: 'Server-side sessions let you revoke access immediately by deleting the server record. Signed JWTs are readable when Base64-decoded and stay valid until expiry unless you add extra server state.',
+    },
+    {
+      prompt: 'Where should a browser store a session ID, and which settings protect it?',
+      choices: [
+        'In localStorage so the browser never sends it automatically',
+        'In a cookie with HttpOnly, Secure, SameSite, Path=/, no Domain attribute, and the __Host- prefix',
+        'In a URL query parameter so every link keeps the user signed in',
+      ],
+      answer: 1,
+      explain: 'Web Storage is readable by any JavaScript on the page, and URLs leak into logs and referrers. An HttpOnly, Secure, SameSite cookie with the __Host- prefix protects the session ID from scripts, plain HTTP, cross-site sends, and subdomain overwrites.',
+    },
+    {
+      prompt: 'Why should TeamNotes rotate the session ID on sign-in and enforce both idle and absolute timeouts on the server?',
+      choices: [
+        'To reduce the size of the cookie header on slow networks',
+        'To prevent session fixation and cap how long a session can stay active even under continuous requests',
+        'Because browsers ignore the Secure flag unless the ID changes every hour',
+      ],
+      answer: 1,
+      explain: 'Regenerating the session ID on login stops a pre-login ID from becoming authenticated (session fixation). Server-side idle and absolute timeouts close abandoned sessions and limit total session lifetime regardless of client-side cookie settings.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',

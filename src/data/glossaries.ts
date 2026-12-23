@@ -256,6 +256,9 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'Adaptive password hashing', articleId: 'authentication-passwords-hashing-mfa-passkeys', definition: 'One-way password hashing using algorithms like Argon2id or scrypt whose memory and CPU cost can be increased over time to keep offline guessing expensive.' },
     { term: 'Salt', articleId: 'authentication-passwords-hashing-mfa-passkeys', definition: 'A unique random value combined with each password before hashing so identical passwords produce different stored hashes and defeat precomputed lookup tables.' },
     { term: 'Passkey', articleId: 'authentication-passwords-hashing-mfa-passkeys', definition: 'A WebAuthn public-key credential whose private key stays on the user\'s device while the server stores only the public key, providing phishing-resistant sign-in bound to the real site origin.' },
+    { term: 'Session', articleId: 'sessions-cookies-and-tokens', definition: 'A server-tracked or token-backed state that remembers an authenticated user across stateless HTTP requests.' },
+    { term: 'HttpOnly cookie', articleId: 'sessions-cookies-and-tokens', definition: 'An HTTP cookie with the HttpOnly attribute set, preventing client-side JavaScript from reading its value via document.cookie.' },
+    { term: 'Session fixation', articleId: 'sessions-cookies-and-tokens', definition: 'A flaw where an application reuses an existing session identifier across login instead of issuing a fresh one, letting a previously known ID become authenticated.' },
   ],
   db: [
     {
