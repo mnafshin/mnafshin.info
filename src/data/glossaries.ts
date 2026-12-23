@@ -509,6 +509,30 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'The default Deployment update strategy that replaces old Pods with new ones incrementally—controlled by maxSurge and maxUnavailable—so the service stays available during a release.',
     },
+    {
+      term: 'Service',
+      articleId: 'services-and-dns',
+      definition:
+        'A Kubernetes object that gives a changing set of Pods a stable virtual IP address and DNS name, routing traffic to Ready Pods matched by its label selector.',
+    },
+    {
+      term: 'ClusterIP',
+      articleId: 'services-and-dns',
+      definition:
+        'The default Kubernetes Service type, assigning an internal virtual IP reachable only inside the cluster—used by most backend microservices.',
+    },
+    {
+      term: 'CoreDNS',
+      articleId: 'services-and-dns',
+      definition:
+        'The cluster DNS server in Kubernetes that automatically publishes DNS records for Services so Pods can call each other by name instead of IP address.',
+    },
+    {
+      term: 'EndpointSlice',
+      articleId: 'services-and-dns',
+      definition:
+        'A Kubernetes object that tracks the live IP addresses and readiness state of the Pods backing a Service, updated automatically as Pods start, stop, or fail.',
+    },
   ],
   'system-design': [
     {
