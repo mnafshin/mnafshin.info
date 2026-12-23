@@ -700,6 +700,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Adding rollbackFor = PaymentDeclinedException.class tells Spring to roll back the transaction whenever that checked exception or a subclass escapes the method.',
     },
   ],
+  'spring/transactional-propagation-isolation-and-readonly': [
+    {
+      prompt: 'When does Propagation.REQUIRES_NEW behave differently from the default Propagation.REQUIRED?',
+      choices: [
+        'It disables rollback for RuntimeException',
+        'It suspends any active outer transaction and starts a separate physical transaction that can commit even if the outer one rolls back',
+        'It forces the method to run without a database connection',
+      ],
+      answer: 1,
+      explain:
+        'REQUIRES_NEW suspends the outer transaction and opens an independent transaction, so writes like an audit log can commit even if the outer order transaction rolls back.',
+    },
+    {
+      prompt: 'What does @Transactional(readOnly = true) allow Hibernate to skip during a query?',
+      choices: [
+        'SQL WHERE clauses',
+        'Connection pooling',
+        'Storing loaded-state snapshots for dirty checking and automatic flushing',
+      ],
+      answer: 2,
+      explain:
+        'With readOnly = true, Hibernate avoids keeping loaded-state snapshots for dirty checking and sets flush mode to manual, reducing memory and CPU overhead on read queries.',
+    },
+    {
+      prompt: 'What pitfall can happen when a JPA test method is annotated with @Transactional?',
+      choices: [
+        'Spring rolls back the test transaction automatically without flushing, which can hide database constraint or lazy-loading failures',
+        'Spring commits every write permanently and never rolls back',
+        'Spring disables JUnit assertions inside the method',
+      ],
+      answer: 0,
+      explain:
+        'Because test-managed transactions roll back instead of committing, Hibernate may discard pending SQL without flushing unless you flush explicitly or let the service commit without a test transaction.',
+    },
+  ],
   'spring/rest-apis-crud-errors-and-versioning': [
     {
       prompt: 'Which status codes fit a successful GET, a successful POST that created something, and a successful DELETE with no body?',
