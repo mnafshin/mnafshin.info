@@ -695,6 +695,30 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A Kubernetes API object for sensitive data such as passwords, tokens, or TLS keys. Its data field uses Base64 encoding (not encryption), so real Secrets should be kept out of Git.',
     },
+    {
+      term: 'Startup probe',
+      articleId: 'probes-and-graceful-shutdown',
+      definition:
+        'A kubelet health check that runs when a container first starts and pauses liveness and readiness probes until the application finishes booting, preventing premature restarts of slow-starting apps.',
+    },
+    {
+      term: 'Readiness probe',
+      articleId: 'probes-and-graceful-shutdown',
+      definition:
+        'A kubelet health check that controls whether a Pod IP is marked ready in a Service EndpointSlice; failing it removes the Pod from traffic without restarting the container.',
+    },
+    {
+      term: 'Liveness probe',
+      articleId: 'probes-and-graceful-shutdown',
+      definition:
+        'A kubelet health check that detects a stuck or deadlocked process; when it fails repeatedly, kubelet restarts the container.',
+    },
+    {
+      term: 'Graceful shutdown',
+      articleId: 'probes-and-graceful-shutdown',
+      definition:
+        'Coordinating Pod termination—typically a short preStop sleep, draining in-flight requests on SIGTERM, and sizing terminationGracePeriodSeconds—so rolling updates and scale-downs do not drop active requests.',
+    },
   ],
   'system-design': [
     {
