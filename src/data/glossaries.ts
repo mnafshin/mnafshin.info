@@ -319,6 +319,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'The agent on each worker node that watches for Pods assigned to its machine, ensures their containers stay running via the container runtime, and reports status back.',
     },
+    {
+      term: 'kind',
+      articleId: 'local-setup-kind-minikube-kubectl-basics',
+      definition:
+        'Kubernetes IN Docker: a tool that runs local Kubernetes nodes as Docker containers, ideal for fast, throwaway or multi-node clusters and CI.',
+    },
+    {
+      term: 'kubeconfig',
+      articleId: 'local-setup-kind-minikube-kubectl-basics',
+      definition:
+        'The configuration file (by default ~/.kube/config) that tells kubectl which clusters, user credentials and contexts it can connect to.',
+    },
+    {
+      term: 'kubectl context',
+      articleId: 'local-setup-kind-minikube-kubectl-basics',
+      definition:
+        'A named combination of a cluster, a user and an optional default namespace in a kubeconfig file. The current context determines where kubectl sends commands.',
+    },
   ],
   'system-design': [
     {

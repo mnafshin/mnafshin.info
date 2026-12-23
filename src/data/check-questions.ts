@@ -243,6 +243,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'kubectl apply is asynchronous: it confirms that kube-apiserver validated and stored your desired state in etcd, while the reconciliation loops still need time to schedule Pods and start containers.',
     },
   ],
+  'k8s/local-setup-kind-minikube-kubectl-basics': [
+    {
+      prompt: 'When is kind usually a better fit than minikube for a backend developer?',
+      choices: [
+        'When you want fast, Docker-based, throwaway or multi-node clusters that mirror CI workflows',
+        'When you specifically need a full virtual machine with built-in one-command add-ons like dashboard',
+        'When you want to deploy directly to a production cloud cluster',
+      ],
+      answer: 0,
+      explain: 'kind runs each Kubernetes node as a Docker container, making startup, multi-node configs and teardown fast and repeatable—ideal for quick experiments and CI.',
+    },
+    {
+      prompt: 'What three pieces does a kubectl context combine inside your kubeconfig file?',
+      choices: [
+        'A Docker image, a Pod name and a port number',
+        'A cluster, a user and an optional default namespace',
+        'A control plane, a kubelet and a container runtime',
+      ],
+      answer: 1,
+      explain: 'A context is a named tuple of cluster, user and optional namespace. Checking kubectl config current-context ensures your commands hit the cluster you intend.',
+    },
+    {
+      prompt: 'Why might a freshly built local image fail to start in kind until you run kind load docker-image?',
+      choices: [
+        'kind only runs Java JAR files without container images',
+        'The container runtime inside the kind node cannot see images stored only in your laptop\'s local Docker daemon unless they are loaded or pushed to a registry',
+        'kubectl apply deletes local Docker images before scheduling Pods',
+      ],
+      answer: 1,
+      explain: 'Each kind node runs its own container runtime inside a container, separate from your host Docker daemon, so local images must be loaded with kind load docker-image (or pushed to a registry).',
+    },
+  ],
   'spring/auto-configuration': [
     {
       prompt: 'How does auto-configuration decide which beans to build?',
