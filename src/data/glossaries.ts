@@ -1023,6 +1023,30 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A monotonically increasing number issued by a lock service on each lease grant and checked by the target store or service to reject late writes from paused earlier lock holders.',
     },
+    {
+      term: 'Circuit breaker',
+      articleId: 'sd13-resilience-patterns',
+      definition:
+        'A guardrail that tracks recent failures or slow calls to a dependency and switches from Closed to Open so new calls fail fast until Half-Open probes confirm recovery.',
+    },
+    {
+      term: 'Bulkhead',
+      articleId: 'sd13-resilience-patterns',
+      definition:
+        'Isolating concurrency into separate thread pools, connection pools, or semaphores per dependency so one slow peer cannot starve unrelated paths.',
+    },
+    {
+      term: 'Load shedding',
+      articleId: 'sd13-resilience-patterns',
+      definition:
+        'Dropping excess or low-priority requests early (typically with HTTP 503) when a server nears CPU, memory, or queue saturation so critical work stays healthy.',
+    },
+    {
+      term: 'Retry budget',
+      articleId: 'sd13-resilience-patterns',
+      definition:
+        'A cap on the share of outbound requests that may be retries (for example, 10% of total traffic per client) to prevent retry storms against a struggling dependency.',
+    },
   ],
   devtools: [
     {
