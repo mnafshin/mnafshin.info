@@ -915,6 +915,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'When a Pod enters Terminating, kube-proxy and Ingress controllers update asynchronously while kubelet sends SIGTERM. A short preStop sleep keeps the app serving straggler requests while routing rules catch up, and terminationGracePeriodSeconds must cover both preStop and in-flight draining.',
     },
   ],
+  'k8s/debugging-apps-in-the-cluster': [
+    {
+      prompt: 'Your order-service Pod is in CrashLoopBackOff, and running kubectl logs <pod> only shows the first few startup lines of the newest restart. Which flag shows the stack trace from the container that just crashed?',
+      choices: [
+        'kubectl logs --previous <pod> (or -p)',
+        'kubectl logs --events <pod>',
+        'kubectl logs --follow <pod> (or -f)',
+      ],
+      answer: 0,
+      explain: 'Without --previous (-p), kubectl logs reads the currently starting container. Adding --previous fetches stdout and stderr from the last terminated container instance, where the crash stack trace lives.',
+    },
+    {
+      prompt: 'You need to test DNS resolution and inspect network connections from inside a running order-service Pod, but it uses a distroless image with no sh, bash, or curl. What is the cleanest Kubernetes-native way to debug it?',
+      choices: [
+        'Use kubectl exec -it <pod> -- bash and install curl with apt-get',
+        'Attach an ephemeral container with kubectl debug -it <pod> --image=... --target=order-service',
+        'Edit the live Deployment to replace the production image with busybox',
+      ],
+      answer: 1,
+      explain: 'kubectl debug attaches a temporary ephemeral container that shares the Pod network namespace (and target process namespace with --target) without restarting the Pod or modifying the Deployment.',
+    },
+    {
+      prompt: 'Why should you check kubectl describe pod and kubectl get events early in triage, and what limitation do Kubernetes Events have?',
+      choices: [
+        'They separate cluster-side issues (Pending, ImagePullBackOff, failed probes) from app crashes, but Events expire after a short TTL (~1 hour by default)',
+        'They stream live application stdout and keep a permanent 30-day audit history in etcd',
+        'They automatically restart unhealthy containers and clear CrashLoopBackOff state',
+      ],
+      answer: 0,
+      explain: 'Events and describe show what Kubernetes itself did—scheduling, image pulls, volume mounts, and probe results—but the API server purges Events after about an hour by default, so they are for live triage rather than historical debugging.',
+    },
+  ],
   'spring/auto-configuration': [
     {
       prompt: 'How does auto-configuration decide which beans to build?',
