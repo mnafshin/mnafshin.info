@@ -123,6 +123,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'ORMs and stored procedures protect you only when you bind parameters instead of concatenating untrusted text into query strings.',
     },
   ],
+  'security/command-and-other-injection': [
+    {
+      prompt: 'TeamNotes needs to zip a folder of exported notes. What is the safest way to implement this?',
+      choices: [
+        'Build a shell command string and escape spaces and semicolons in the folder name',
+        'Use the programming language\'s built-in archive library instead of invoking an OS shell command',
+        'Run the shell command as a background task so the user cannot see its output',
+      ],
+      answer: 1,
+      explain: 'Avoiding OS commands altogether with a built-in library removes the shell interpreter from the path, so there is no shell grammar for untrusted input to manipulate.',
+    },
+    {
+      prompt: 'Even when an application runs an external binary with an argument list and shell disabled, why is allowlist validation (and -- where supported) still important?',
+      choices: [
+        'Because an argument starting with a hyphen can still be interpreted by the binary as a command-line flag (argument injection)',
+        'Because argument lists automatically re-enable the system shell when inputs contain spaces',
+        'Because allowlists are required to compile the external binary',
+      ],
+      answer: 0,
+      explain: 'Disabling the shell stops shell metacharacters from chaining commands, but the target program still parses its own flags. Allowlist validation and an end-of-options marker (--) prevent argument injection.',
+    },
+    {
+      prompt: 'How do you prevent server-side template injection when rendering a personalized message?',
+      choices: [
+        'Concatenate the user\'s name into the template string and remove curly braces',
+        'Keep the template fixed in your codebase and pass the user\'s name only as a bound data variable',
+        'Pass the combined string through eval() before handing it to the template engine',
+      ],
+      answer: 1,
+      explain: 'Template engines separate trusted template syntax from untrusted data only when the template itself is fixed and user input is supplied solely through the data context.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',

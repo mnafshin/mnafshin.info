@@ -213,6 +213,9 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'SQL injection', articleId: 'sql-injection-and-parameterized-queries', definition: 'A flaw where untrusted data becomes part of a SQL statement\'s structure instead of staying a value, letting outside input change what the database does.' },
     { term: 'Prepared statement', articleId: 'sql-injection-and-parameterized-queries', definition: 'A database API feature that compiles a fixed SQL template with placeholders and binds data values separately, implementing a parameterized query.' },
     { term: 'Least privilege', articleId: 'sql-injection-and-parameterized-queries', definition: 'Giving an account or service only the minimum permissions it needs to do its job, limiting the damage if another control fails.' },
+    { term: 'OS command injection', articleId: 'command-and-other-injection', definition: 'A flaw where untrusted data is mixed into an operating system command sent to a shell, letting outside input run unintended system commands.' },
+    { term: 'Argument injection', articleId: 'command-and-other-injection', definition: 'A flaw where untrusted input passed to an external program is interpreted as a command-line flag or option, even when no shell is used.' },
+    { term: 'Server-side template injection', articleId: 'command-and-other-injection', definition: 'A flaw where untrusted data is concatenated into template source code instead of passed as a data variable, letting the template engine evaluate it as instructions.' },
   ],
   db: [
     {
