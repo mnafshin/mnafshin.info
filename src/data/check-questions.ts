@@ -831,6 +831,41 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'Because test-managed transactions roll back instead of committing, Hibernate may discard pending SQL without flushing unless you flush explicitly or let the service commit without a test transaction.',
     },
   ],
+  'spring/spring-boot-testing-pyramid-slices-and-resttestclient': [
+    {
+      prompt: 'How does @WebMvcTest differ from @SpringBootTest?',
+      choices: [
+        '@WebMvcTest starts only the Spring MVC web slice instead of loading the entire ApplicationContext',
+        '@WebMvcTest requires a production PostgreSQL database',
+        '@WebMvcTest cannot test @ExceptionHandler methods',
+      ],
+      answer: 0,
+      explain:
+        '@WebMvcTest is a web test slice from spring-boot-webmvc-test that loads only MVC components like controllers and exception handlers without booting services or repositories.',
+    },
+    {
+      prompt: 'Why use @MockitoBean instead of Mockito’s plain @Mock inside a @WebMvcTest class?',
+      choices: [
+        '@MockitoBean automatically starts an embedded H2 database',
+        '@MockitoBean registers the Mockito mock inside Spring’s ApplicationContext so Spring injects it into the controller',
+        '@MockitoBean disables JSON serialization',
+      ],
+      answer: 1,
+      explain:
+        '@MockitoBean replaces or adds a Mockito mock bean inside Spring’s ApplicationContext so the controller under test receives the mock automatically.',
+    },
+    {
+      prompt: 'Where can Spring Framework 7’s RestTestClient be used?',
+      choices: [
+        'Only in plain unit tests with no HTTP layer',
+        'Only against external production URLs',
+        'Both against a running server in @SpringBootTest(RANDOM_PORT) and without a running server over MockMvc in @WebMvcTest',
+      ],
+      answer: 2,
+      explain:
+        'RestTestClient exposes one fluent testing API backed by RestClient that works both against a live random-port server and over MockMvc in web slice tests.',
+    },
+  ],
   'spring/rest-apis-crud-errors-and-versioning': [
     {
       prompt: 'Which status codes fit a successful GET, a successful POST that created something, and a successful DELETE with no body?',
