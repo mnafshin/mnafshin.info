@@ -16,7 +16,7 @@ export const DB_CURRICULUM: readonly CurriculumTopic[] = [
   { id: '2', group: 'Season 1: Foundations', title: 'Keys, constraints and normalization', label: '2', articleId: '02-keys-constraints-normalization' },
   { id: '3', group: 'Season 1: Foundations', title: "Indexes: B-tree, composite, covering, and why an index isn't used", label: '3', articleId: '03-indexes-btree-composite-covering' },
   { id: '4', group: 'Season 1: Foundations', title: 'Reading query plans with EXPLAIN', label: '4', articleId: '04-reading-query-plans-explain' },
-  { id: '5', group: 'Season 2: Correctness under concurrency', title: 'Transactions and ACID', label: '5' },
+  { id: '5', group: 'Season 2: Correctness under concurrency', title: 'Transactions and ACID', label: '5', articleId: '05-transactions-and-acid' },
   { id: '6', group: 'Season 2: Correctness under concurrency', title: 'Isolation levels and anomalies', label: '6' },
   { id: '7', group: 'Season 2: Correctness under concurrency', title: 'Locking: optimistic (version column, 412 on mismatch) vs pessimistic, deadlocks, preventing oversell', label: '7' },
   { id: '8', group: 'Season 2: Correctness under concurrency', title: 'Choosing a concurrency strategy per use case (optimistic, pessimistic, distributed lock)', label: '8' },
@@ -45,6 +45,7 @@ export const DB_CONCEPT_ORDER = [
   '02-keys-constraints-normalization',
   '03-indexes-btree-composite-covering',
   '04-reading-query-plans-explain',
+  '05-transactions-and-acid',
 ] as const;
 
 /** Published Database concept articles, in learning order. */

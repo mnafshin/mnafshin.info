@@ -259,6 +259,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'A huge gap between estimated and actual rows points to stale statistics, and heavy Rows Removed by Filter on a Seq Scan points to a missing or poorly ordered index.',
     },
   ],
+  'db/05-transactions-and-acid': [
+    {
+      prompt: 'What happens in PostgreSQL if a statement fails inside an explicit BEGIN ... COMMIT transaction?',
+      choices: [
+        'PostgreSQL skips only the failing statement and lets later statements commit normally',
+        'The transaction enters an aborted state and rejects all further commands until you ROLLBACK (or roll back to a SAVEPOINT)',
+        'PostgreSQL automatically commits the statements that ran before the error',
+      ],
+      answer: 1,
+      explain: 'PostgreSQL preserves atomicity by putting the transaction into an aborted state after any error until you ROLLBACK or ROLLBACK TO SAVEPOINT.',
+    },
+    {
+      prompt: 'How does PostgreSQL guarantee Durability when COMMIT returns success?',
+      choices: [
+        'By flushing sequential change records to the Write-Ahead Log (WAL) on disk before confirming COMMIT',
+        'By writing every modified table and index page synchronously to disk in random order before COMMIT',
+        'By keeping changes only in RAM until the next scheduled backup',
+      ],
+      answer: 0,
+      explain: 'PostgreSQL appends change records sequentially to the WAL and flushes them before acknowledging COMMIT, so it can replay committed work after a crash.',
+    },
+    {
+      prompt: 'Why should you avoid calling an external payment gateway HTTP API while holding an open database transaction?',
+      choices: [
+        'Because PostgreSQL forbids HTTP calls on the same machine as the database',
+        'Because an open transaction holds row locks and pins a pooled connection for the entire network call, blocking other shoppers if the gateway is slow',
+        'Because WAL durability stops working if a transaction lasts longer than one second',
+      ],
+      answer: 1,
+      explain: 'Holding a transaction open across slow network I/O ties up database connections and row locks on tables like inventory and orders.',
+    },
+  ],
   'k8s/containers-images-and-orchestration': [
     {
       prompt: 'What is a container, in this article\'s terms?',
