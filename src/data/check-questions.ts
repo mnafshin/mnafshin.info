@@ -251,6 +251,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'Decoupling handlers from raw role names and evaluating resource attributes (such as workspace membership or archived status) keeps access control maintainable as roles and rules evolve.',
     },
   ],
+  'security/object-level-access-and-mass-assignment': [
+    {
+      prompt: 'A TeamNotes endpoint checks that the caller has the note:write permission, then loads the note using only req.params.noteId. What is still missing?',
+      choices: [
+        'Switching the note ID from an integer to a UUID',
+        'An object-level authorization check confirming the note belongs to a workspace the caller is authorized to edit',
+        'Returning HTTP 403 instead of HTTP 404 when a note is not found',
+      ],
+      answer: 1,
+      explain: 'Route- or function-level checks only verify that the user can edit notes in general. Without an object-level ownership or workspace check on the specific record, the endpoint is vulnerable to IDOR / BOLA.',
+    },
+    {
+      prompt: 'Why are random UUIDs not a substitute for object-level authorization checks?',
+      choices: [
+        'UUIDs cannot be indexed in a relational database',
+        'UUIDs are not secrets and can leak via shared links, browser history, or logs—anyone who obtains one still gains access if the server skips the ownership check',
+        'UUIDs only protect GET requests and do not work on POST or PUT endpoints',
+      ],
+      answer: 1,
+      explain: 'Random identifiers are useful defense in depth against sequential enumeration, but they do not replace verifying on the server that the caller is permitted to access that specific object.',
+    },
+    {
+      prompt: 'Why is an allowlisted input DTO safer against mass assignment than a denylist that strips fields like isAdmin?',
+      choices: [
+        'A denylist silently exposes any new sensitive column added to the database model later, whereas an allowlist keeps every unlisted field unreachable by default',
+        'Denylists cannot inspect JSON request bodies',
+        'Input DTOs automatically encrypt every field in the database',
+      ],
+      answer: 0,
+      explain: 'With an explicit allowlist DTO, only the exact fields a caller is allowed to edit are copied from the request; newly added internal fields stay protected until explicitly permitted.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',
