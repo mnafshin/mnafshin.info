@@ -63,6 +63,7 @@ export const SYSTEM_DESIGN_CONCEPT_ORDER = [
   'sd09-event-schemas-and-schema-registry',
   'sd10-sagas-and-long-running-workflows',
   'sd11-cdc-bulk-migration-and-backfill',
+  'sd12-concurrency-control-across-services',
 ] as const;
 
 /** Published System Design concept articles, in learning order. */
