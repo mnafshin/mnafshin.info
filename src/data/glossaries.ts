@@ -387,6 +387,10 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'Implicit grant', articleId: 'oauth-security-pitfalls', definition: 'A retired OAuth 2.0 flow (response_type=token) that returned access tokens directly in the browser redirect URL fragment; deprecated by RFC 9700 and removed from OAuth 2.1 in favor of authorization code with PKCE.' },
     { term: 'Sender-constrained token', articleId: 'oauth-security-pitfalls', definition: 'An OAuth token cryptographically bound to a specific client key or certificate so that presenting a copied token without proof of possession is rejected.' },
     { term: 'DPoP (Demonstrating Proof of Possession)', articleId: 'oauth-security-pitfalls', definition: 'An application-layer OAuth 2.0 mechanism (RFC 9449) that sender-constrains tokens by having the client sign a short-lived HTTP proof JWT with its private key on each request.' },
+    { term: 'Same-origin policy', articleId: 'same-origin-policy-cors-and-csrf', definition: 'The browser rule that stops a page from one origin (scheme, host and port) from reading responses or page content that belong to another origin, while usually still allowing cross-origin sending and embedding.' },
+    { term: 'CORS (Cross-Origin Resource Sharing)', articleId: 'same-origin-policy-cors-and-csrf', definition: 'A set of HTTP response headers, such as Access-Control-Allow-Origin, by which a server lets chosen other origins read its responses; a controlled relaxation of the same-origin policy, not an access-control or CSRF defense.' },
+    { term: 'CSRF (Cross-Site Request Forgery)', articleId: 'same-origin-policy-cors-and-csrf', definition: 'A forged request from another site that makes a signed-in user\'s browser send a state-changing request, with the user\'s cookies attached, that the user did not intend.' },
+    { term: 'CSRF token', articleId: 'same-origin-policy-cors-and-csrf', definition: 'A random, unguessable value tied to the user\'s session that the server puts in its own forms or expects in a custom header and checks on state-changing requests, so another site cannot forge them.' },
   ],
   db: [
     {

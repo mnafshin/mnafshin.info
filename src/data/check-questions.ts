@@ -379,6 +379,38 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
       explain: 'A plain bearer token works for anyone who holds the string, whereas a sender-constrained token requires both the token and proof of possession of the bound key.',
     },
   ],
+  'security/same-origin-policy-cors-and-csrf': [
+    {
+      prompt: 'Which part of a cross-origin interaction does the same-origin policy mainly block?',
+      choices: [
+        'Sending requests to another site, such as submitting a form',
+        'Embedding images or scripts from another site',
+        'A script reading the response or page content that belongs to another origin',
+      ],
+      answer: 2,
+      explain: 'The same-origin policy mainly blocks cross-origin reading. Cross-origin sending and embedding are usually allowed, which is why forged requests can still reach a server.',
+    },
+    {
+      prompt: 'Why does a correctly configured CORS policy not protect TeamNotes against CSRF?',
+      choices: [
+        'CORS only decides whether a browser lets a script from another origin read a response; a forged request can still be sent with the user\'s cookies',
+        'CORS encrypts responses, which slows down every request',
+        'CORS works only for GET requests and never for POST requests',
+      ],
+      answer: 0,
+      explain: 'CORS relaxes the same-origin policy for reading. CSRF does not need to read the response, so it needs its own defenses such as SameSite cookies and CSRF tokens.',
+    },
+    {
+      prompt: 'How does a CSRF token protect a state-changing form in TeamNotes?',
+      choices: [
+        'It encrypts the session cookie so other sites cannot read it',
+        'It is a random value tied to the user\'s session that the server checks on submission; another site cannot read TeamNotes pages, so it cannot learn the token',
+        'It tells the browser to block every request that uses the POST method',
+      ],
+      answer: 1,
+      explain: 'The server accepts the change only when the request carries the session\'s CSRF token, which another site cannot obtain because the same-origin policy blocks reading TeamNotes pages.',
+    },
+  ],
   'db/01-relational-model-and-sql': [
     {
       prompt: 'In the relational model, what are tables, rows and columns?',

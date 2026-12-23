@@ -24,7 +24,7 @@ export const SECURITY_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'S2.7', group: 'Chapter 2 · Server-side classes of bugs', title: 'File uploads and path traversal', articleId: 'file-uploads-and-path-traversal' },
   { id: 'S3.1', group: 'Chapter 3 · OAuth and OpenID Connect', title: 'What OAuth 2 and OpenID Connect are', articleId: 'oauth2-and-openid-connect' },
   { id: 'S3.2', group: 'Chapter 3 · OAuth and OpenID Connect', title: 'OAuth security pitfalls', articleId: 'oauth-security-pitfalls' },
-  { id: 'S4.1', group: 'Chapter 4 · The browser security model', title: 'Same-origin policy, CORS and CSRF' },
+  { id: 'S4.1', group: 'Chapter 4 · The browser security model', title: 'Same-origin policy, CORS and CSRF', articleId: 'same-origin-policy-cors-and-csrf' },
   { id: 'S4.2', group: 'Chapter 4 · The browser security model', title: 'Cross-site scripting and output encoding' },
   { id: 'S4.3', group: 'Chapter 4 · The browser security model', title: 'CSP, security headers and SRI' },
   { id: 'S5.1', group: 'Chapter 5 · Secrets, errors and observability', title: 'SSRF: when your server fetches URLs' },
@@ -55,6 +55,7 @@ export const SECURITY_CONCEPT_ORDER = [
   'file-uploads-and-path-traversal',
   'oauth2-and-openid-connect',
   'oauth-security-pitfalls',
+  'same-origin-policy-cors-and-csrf',
 ] as const;
 
 /** Published SecurityPlained concept articles, in learning order. */
