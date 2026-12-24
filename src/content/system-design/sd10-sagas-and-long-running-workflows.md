@@ -24,6 +24,15 @@ Grouping saga steps into three types makes failure paths easy to reason about:
 
 Each service still writes its event or reply through the **transactional outbox** ([SD05](/system-design/sd05-transactional-outbox-and-relay/)). That way a crash right after a local commit never strands the workflow.
 
+```mermaid
+flowchart TD
+  S1["1. Order Intake:<br/>Create Order (Pending)"] --> S2["2. Cash/Margin:<br/>Reserve Funds"]
+  S2 --> S3["3. Exchange Routing:<br/>Place Trade (Pivot)"]
+  S3 -->|"filled"| S4["4. Booking & Notify:<br/>Confirm Order (Retryable)"]
+  S3 -->|"rejected"| C2["Compensate:<br/>Release Cash/Margin Hold"]
+  C2 --> C1["Compensate:<br/>Mark Order Rejected"]
+```
+
 ## Choreography vs orchestration
 
 Two styles drive a saga from step to step: **choreography** and **orchestration**.

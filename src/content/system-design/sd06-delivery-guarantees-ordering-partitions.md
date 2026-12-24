@@ -33,6 +33,15 @@ Brokers scale past this wall by splitting one stream into ordered lanes:
 
 In both brokers, order holds **inside** one partition or message group, never **across** them.
 
+```mermaid
+flowchart TD
+  P["Order Intake (Producer)<br/>partition key = orderId"]
+  P -->|"hash(Order-42)"| P0["Partition 0 (strict order)<br/>1. OrderAccepted -> 2. OrderFilled"]
+  P -->|"hash(Order-99)"| P1["Partition 1 (strict order)<br/>1. OrderAccepted -> 2. OrderCancelled"]
+  P0 --> C0["Consumer A<br/>(one partition, strict offset order)"]
+  P1 --> C1["Consumer B<br/>(runs in parallel)"]
+```
+
 ## Picking a partition key and avoiding hot keys
 
 To keep related events in the same lane, the producer sets a **partition key** (or `MessageGroupId`). The broker hashes that key to pick a partition, so matching events always land in the same log.
@@ -56,11 +65,36 @@ Start with the narrowest key that protects your business rule (`orderId` before 
 
 ## How retries and threads break order
 
-Even with a good key, three common bugs break per-key order:
+A partition key only guarantees order **inside the broker's log**. Order can still break *before* the log (when a producer retries) or *after* the log (inside your consumer's threads or retry path).
 
-1. **Producer retries without idempotence**: a producer sends `OrderAccepted` and `OrderFilled` with several requests in flight. If the first batch fails and retries after the second succeeds, the broker stores `OrderFilled` first. Turn on Kafka's idempotent producer (`enable.idempotence=true`, now the default) so per-partition sequence numbers block both duplicates and out-of-order retries.
-2. **Unordered thread pools in a consumer**: a consumer polls a partition in order and hands records to a worker pool. Order breaks the moment thread B finishes `OrderFilled` before thread A finishes `OrderAccepted`. If you need extra concurrency inside one partition, route each key to its own single-threaded queue.
-3. **Non-blocking consumer retries**: if `OrderAccepted` fails and the consumer moves it to a retry topic while advancing the offset, `OrderFilled` runs first on stale state. On the other hand, pausing the whole partition until the retry passes blocks every other key on that lane (head-of-line blocking). We cover retry topics, dead-letter queues, and replay trade-offs in SD08.
+```mermaid
+flowchart TD
+  P["1. Before the log: Producer retry<br/>Batch 1 (Accepted) fails and retries after Batch 2 (Filled)<br/>Fix: enable.idempotence=true"]
+  P --> LOG["Broker Partition 0 (ordered)<br/>1. Order-42 Accepted  ->  2. Order-42 Filled"]
+  LOG --> T["2. After the log: Unordered thread pool<br/>Thread B finishes Filled before Thread A finishes Accepted<br/>Fix: 1 thread per partition or shard by orderId"]
+  LOG --> R["3. After the log: Consumer retry trap (Accepted fails)<br/>Skip to retry topic -> Filled runs on stale state<br/>Pause partition -> blocks Order-99 (head-of-line)"]
+```
+
+### 1. Producer retries overtaking newer batches
+
+A producer often keeps several batches in flight at once for throughput. Suppose Batch 1 carries `OrderAccepted` for `Order-42` and Batch 2 carries `OrderFilled`. If Batch 1 hits a brief network error while Batch 2 succeeds, retrying Batch 1 writes `OrderAccepted` *after* `OrderFilled` in the partition.
+
+Turn on Kafka's idempotent producer (`enable.idempotence=true`, now the default). It attaches a per-partition sequence number to every batch so the broker rejects duplicates and keeps retries in send order.
+
+### 2. Unordered thread pools inside the consumer
+
+Kafka delivers Partition 0 to your consumer in exact offset order: `OrderAccepted`, then `OrderFilled`. If the consumer immediately hands both records to a shared worker thread pool, order is gone—Thread B can finish `OrderFilled` while Thread A is still writing `OrderAccepted`.
+
+Keep processing single-threaded per partition. If you need extra concurrency inside one partition, shard records in memory by `orderId` so every event for `Order-42` still runs on one single-threaded worker queue.
+
+### 3. The consumer retry trap: stale state vs. head-of-line blocking
+
+Now suppose `OrderAccepted` for `Order-42` fails inside the consumer because of a short database timeout. You face an uncomfortable choice:
+
+- **Skip and retry later (non-blocking):** you park `OrderAccepted` on a retry topic and advance the offset. Moments later, `OrderFilled` arrives and runs against an order that does not exist yet.
+- **Stop and wait (blocking):** you pause Partition 0 until `OrderAccepted` succeeds. `Order-42` stays in order, but `Order-99` and every other order sharing that partition freeze behind it—this is **head-of-line blocking**.
+
+There is no free way out of this trade-off; you choose based on whether your domain can tolerate out-of-order retries or brief partition stalls. We design retry topics, dead-letter queues, and safe replay in [SD08](/system-design/sd08-retries-dlq-and-replay/).
 
 ## Recap
 

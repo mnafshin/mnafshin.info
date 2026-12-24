@@ -79,6 +79,15 @@ The `proto_descriptor` file is the compiled `.proto` contract. When the contract
 
 A few cautions. Keep the edge thin: translate, authenticate, and route, but put no business rules there. Decide how gRPC error codes map to HTTP status codes, such as `NOT_FOUND` to 404, so outside callers get useful answers. Long streams of messages are not always a clean fit for JSON over HTTP. How the proxy runs inside the cluster, and how services trust each other with mutual TLS, is covered on the Kubernetes channel.
 
+```mermaid
+flowchart TD
+  App["Trading App<br/>(JSON over HTTPS)"] --> Edge["Edge Gateway / Envoy<br/>(gRPC-JSON Transcoder)"]
+  Edge -->|"gRPC / Protobuf"| Intake["Order Intake"]
+  Intake -->|"gRPC (deadline)"| Risk["Risk Service"]
+  Intake -->|"Event Bridge"| Broker["Event Broker<br/>(OrderAccepted)"]
+  Broker --> Teams["Booking, Compliance,<br/>Notifications, Analytics"]
+```
+
 ## The event bridge: from calls to events
 
 Transcoding handles the front of the order's journey. The back is a different meeting point. Order Intake is a call-based service: requests come in, answers go out. But in SD01 we decided that Booking, Compliance, Notifications and Analytics should not be called. They should react to an `OrderAccepted` event.
