@@ -92,6 +92,19 @@ Everything else listens for one event:
 
 Now Analytics can be down for an hour and orders still flow; it catches up later, because the messages wait for it. A new team subscribes to the event without asking Order Intake for anything, and because the event carries the order details, most listeners never have to call back.
 
+```mermaid
+flowchart TD
+  Client["Trading App"] -->|"sync HTTP"| Intake["Order Intake"]
+  Intake -->|"sync call (must pass)"| Risk["Risk Service"]
+  Intake -->|"save"| DB[("Orders DB")]
+  Intake -.->|"returns accepted"| Client
+  Intake -->|"publish OrderAccepted"| Bus["Event Broker"]
+  Bus --> Booking["Booking"]
+  Bus --> Compliance["Compliance"]
+  Bus --> Notify["Notifications"]
+  Bus --> Analytics["Analytics"]
+```
+
 ## What you pay for asynchronous work
 
 Events are not free, and a good design is honest about the bill.

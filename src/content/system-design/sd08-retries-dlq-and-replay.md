@@ -40,6 +40,17 @@ With **non-blocking retries**, the consumer moves the failed event off the main 
 
 Non-blocking retries protect throughput, but they weaken order. While `OrderAccepted` waits in `orders.retry.1m`, a new `OrderCancelled` for the same order can land on the main topic and run first. Pick blocking retries when strict per-key order beats speed. Pick non-blocking retries when real-time SLA matters more and Booking can guard against out-of-order states (for example, with a version check).
 
+```mermaid
+flowchart TD
+  Main["orders.events<br/>(main topic)"] --> C["Booking Consumer"]
+  C -->|"success"| Ok["Commit offset"]
+  C -->|"poison pill<br/>(bad schema / 4xx)"| DLQ["Dead-Letter Queue<br/>(with error metadata)"]
+  C -->|"transient error<br/>(timeout / 503)"| R1["Retry 1m -> 5m -> 30m"]
+  R1 -->|"retries exhausted"| DLQ
+  DLQ -->|"fix bug / inspect"| Replay["Controlled Replay<br/>(rate-limited, idempotent)"]
+  Replay --> Main
+```
+
 ## Dead-letter queues that do not become graveyards
 
 A **dead-letter queue (DLQ)**—or dead-letter topic in Kafka—holds poison pills and events that use up their retry budget (such as `maxReceiveCount` in SQS or the last retry topic in Kafka).

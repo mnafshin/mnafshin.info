@@ -36,6 +36,17 @@ Because both inserts share one local transaction, Postgres makes them atomic. If
 
 Each outbox row needs only a small contract: a unique `event_id`, an `aggregate_id` (the order ID, used as the broker partition key to keep per-order events in order), an `event_type`, the `payload`, and a timestamp. Table-level SQL details — indexing, lock-free batch reads with `FOR UPDATE SKIP LOCKED`, partitioning, and cleanup of sent rows — live on the **Database** channel rather than here.
 
+```mermaid
+flowchart TD
+  Intake["Order Intake"] --> TX
+  subgraph TX["Single Postgres Transaction"]
+    O["INSERT INTO orders"]
+    OB["INSERT INTO outbox_events<br/>(OrderAccepted)"]
+  end
+  TX -->|"committed rows / WAL"| Relay["Message Relay<br/>(polling or log tailing)"]
+  Relay -->|"at-least-once"| Kafka["Kafka: orders.events"]
+```
+
 ## How the relay publishes: polling vs log tailing
 
 Saving the outbox row is only half the job. A background **message relay** must forward committed rows from Postgres to Kafka or Amazon SNS. Teams pick between two relay designs.

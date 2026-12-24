@@ -20,6 +20,16 @@ To avoid sending the full schema in every event, the producer registers it in a 
 
 Even better, the registry acts as a gatekeeper. Before **Order Intake** can publish a new version of `OrderAccepted`, the registry checks it against the topic's compatibility rule. Breaking edits fail fast instead of filling consumer DLQs.
 
+```mermaid
+flowchart TD
+  Prod["Order Intake (Producer)"] -->|"1. Check & register schema"| Reg["Schema Registry<br/>(enforces BACKWARD)"]
+  Reg -->|"2. Returns schema_id"| Prod
+  Prod -->|"3. Publish [schema_id + Avro bytes]"| Kafka["Kafka: orders.events"]
+  Kafka --> Cons["Booking (Consumer)"]
+  Cons -->|"4. Fetch writer schema by schema_id"| Reg
+  Cons --> Decode["5. Decode using reader schema"]
+```
+
 ## Compatibility modes and why BACKWARD is the default
 
 A schema registry enforces one of three main modes, and each mode sets the safe deploy order:

@@ -46,6 +46,16 @@ If a live update changes a row inside the current chunk window, the watermark te
 
 On the sink side, make every loader **idempotent** ([SD07](/system-design/sd07-idempotency-end-to-end/)). Upsert by primary key and check a source commit position (such as the WAL LSN or row version) so a resumed backfill never writes duplicates or overwrites a newer row with older history. Deep online DDL and table-locking mechanics stay on the Database channel; here we focus on the cross-service integration contract.
 
+```mermaid
+flowchart TD
+  DB[("legacy_orders DB")] -->|"1. Chunked historical snapshot"| CDC["Debezium + Kafka Connect"]
+  DB -->|"2. Live WAL / binlog stream"| CDC
+  CDC --> Raw["Raw CDC Topic<br/>(legacy schema)"]
+  Raw --> ACL["Anti-Corruption Layer<br/>(map to domain model)"]
+  ACL --> Domain["Domain Topic: orders.events"]
+  Domain --> Sink["Search & Reporting Stores"]
+```
+
 ## Acquisitions and ETL as architecture
 
 During an acquisition, **batch ETL and CDC** are not throwaway scripts. They are a real architectural bridge.

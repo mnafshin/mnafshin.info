@@ -47,6 +47,19 @@ Postgres already saved the order, so the client gets a success reply. Kafka neve
 
 Adding **in-memory retries** around `kafkaProducer.send(...)` helps when the network blinks, but it cannot survive a crash. If the pod dies while retrying, the event in memory dies with it. Saving the retry to disk first just creates another write to keep in sync.
 
+```mermaid
+sequenceDiagram
+  participant Intake as Order Intake
+  participant DB as Postgres
+  participant Broker as Kafka
+
+  Intake->>DB: 1. INSERT order & COMMIT
+  DB-->>Intake: OK (order saved)
+  Note over Intake: Process crashes or network drops!
+  Intake--xBroker: 2. Publish OrderAccepted (never sent)
+  Note over DB,Broker: Result: order exists in DB, downstream teams never hear about it
+```
+
 ## Publishing before commit: phantom events
 
 The next idea is to flip the order, or to call Kafka inside the open database transaction before `COMMIT`:

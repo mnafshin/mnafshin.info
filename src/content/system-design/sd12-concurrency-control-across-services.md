@@ -74,6 +74,25 @@ To protect correctness across pauses, pair the lock with a **fencing token**: a 
 
 Notice the rule: **the target store or service must check the token**. If an external broker cannot check a rising token (or an idempotency key from [SD07](/system-design/sd07-idempotency-end-to-end/)), no lock server in front of it can make correctness airtight by itself.
 
+```mermaid
+sequenceDiagram
+  participant A as Worker A
+  participant Lock as Lock Store
+  participant B as Worker B
+  participant Store as Storage
+
+  A->>Lock: Acquire lease
+  Lock-->>A: Granted (fencing token = 33)
+  Note over A: GC pause (lease expires!)
+  B->>Lock: Acquire lease
+  Lock-->>B: Granted (fencing token = 34)
+  B->>Store: Write settlement (token = 34)
+  Store-->>B: OK (records last_token = 34)
+  Note over A: Worker A wakes up
+  A->>Store: Stale write (token = 33)
+  Store-->>A: Rejected (33 < 34)
+```
+
 ## Choosing the right concurrency tool
 
 Pick the simplest tool that keeps your rule true, in this order:

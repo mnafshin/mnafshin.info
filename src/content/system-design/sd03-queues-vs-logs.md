@@ -70,6 +70,19 @@ This retention lets Compliance replay: it resets its offsets to 30 days ago and 
 
 Kafka has costs too. Inside a group, each partition is read by one consumer at a time, so the partition count limits parallel work. Running Kafka well also takes skill, unless you use a managed service. Newer versions blur the line: Kafka 4.2 made **share groups** production-ready, letting several consumers share one partition, queue-style.
 
+```mermaid
+flowchart TD
+  subgraph Q["Queue fan-out: SNS + SQS"]
+    SNS["SNS Topic"] --> Q1["Booking SQS<br/>(deleted after ack)"]
+    SNS --> Q2["Analytics SQS<br/>(deleted after ack)"]
+  end
+  subgraph L["Log: Kafka Topic"]
+    K["Partition Log<br/>0 | 1 | 2 | 3 | 4 ..."]
+    K --> G1["Booking Group<br/>(offset = 4)"]
+    K --> G2["Analytics Group<br/>(offset = 2, can replay)"]
+  end
+```
+
 ## Choosing for OrderAccepted
 
 Put the needs side by side:

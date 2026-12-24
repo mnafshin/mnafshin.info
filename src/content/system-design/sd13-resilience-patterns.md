@@ -53,14 +53,14 @@ The first four tools shield callers from sick peers. A service must also shield 
 
 None of these five tools is enough on its own. Place them in one clear order from service entry to the outbound wire:
 
-```text
-Incoming request
-  -> 1. Rate limit & load shedding   (drop excess or low-priority load at entry)
-  -> 2. Bulkhead                     (cap Risk slots apart from Quote slots)
-  -> 3. Timeout & deadline           (cap wait time; pass remaining ms downstream)
-  -> 4. Circuit breaker              (fail fast when Risk error rate trips)
-  -> 5. Bounded retry + jitter       (retry transient idempotent errors in budget)
-  -> Outbound call to Risk
+```mermaid
+flowchart TD
+  In["Incoming request"] --> L1["1. Rate limit & load shedding<br/>(drop excess or low-priority load at entry)"]
+  L1 --> L2["2. Bulkhead<br/>(isolate Risk pool from Quote pool)"]
+  L2 --> L3["3. Timeout & deadline<br/>(cap wait time; pass remaining ms downstream)"]
+  L3 --> L4["4. Circuit breaker<br/>(fail fast when Risk error rate trips)"]
+  L4 --> L5["5. Bounded retry + jitter<br/>(retry transient idempotent calls within budget)"]
+  L5 --> Out["Outbound call to Risk"]
 ```
 
 Keep the policy in one layer instead of stacking retries in both app code and a service mesh. Spring and Resilience4j wiring live on the SpringUniverse channel, and Envoy or mesh rules live on the Kubernetes channel.

@@ -72,6 +72,17 @@ COMMIT;
 
 If the insert conflicts, Booking skips the debit and commits its broker offset. Because the marker and balance update share one ACID transaction, a crash commits both or rolls back both. (Deep table layout, lock tuning, and partition cleanup for `processed_events` live on the Database track.)
 
+```mermaid
+flowchart TD
+  E["OrderAccepted arrives<br/>(event_id)"] --> TX
+  subgraph TX["Booking: Single DB Transaction"]
+    I["INSERT INTO processed_events<br/>ON CONFLICT DO NOTHING"]
+    I -->|"0 rows (duplicate)"| Skip["Skip work & commit offset"]
+    I -->|"1 row (first time)"| Apply["Update ledger / position<br/>& COMMIT"]
+  end
+  Apply --> Ack["Commit broker offset"]
+```
+
 ## Why external dedup caches still leak duplicates
 
 A common trap is checking Redis before Postgres—for example, calling `SETNX event_id` in Redis, then updating the balance. That brings back the dual-write problem ([SD04](/system-design/sd04-dual-write-problem/)) on the consumer side:
