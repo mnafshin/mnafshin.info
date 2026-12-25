@@ -11,6 +11,17 @@ draft: false
 
 **Debugging an application in Kubernetes** works best as a calm, repeatable triage loop that moves from the least invasive checks to the most invasive ones. Rather than jumping straight into a container shell, you inspect what Kubernetes itself observed, read what your application printed, tunnel locally to reproduce the behavior, and only then step inside the Pod. Using our running Spring Boot `order-service` example from [Pods](/k8s/pods/) and [Probes and Graceful Shutdown](/k8s/probes-and-graceful-shutdown/), each step narrows the fault without disrupting live traffic.
 
+Follow this triage ladder from least invasive to most invasive before opening a shell inside a Pod:
+
+```mermaid
+flowchart TD
+  S1["1. get / describe / events<br/>Inspect Pod status & Events"]
+  S1 -->|"Pending / ImagePullBackOff"| CL["Cluster-side issue<br/>Scheduling, image tag, pull secret"]
+  S1 -->|"CrashLoopBackOff / OOMKilled"| S2["2. kubectl logs --previous<br/>Read stack trace & stdout/stderr"]
+  S2 -->|"need live HTTP check"| S3["3. kubectl port-forward<br/>Hit /actuator or API locally"]
+  S3 -->|"still unclear"| S4["4. kubectl exec / kubectl debug<br/>Inspect or attach ephemeral container"]
+```
+
 ## Step 1: Start with Pod status, `kubectl describe`, and Events
 
 When `order-service` misbehaves, start by asking Kubernetes what it tried to do. List your Pods with `kubectl get pods` (introduced in [Local Setup and kubectl Basics](/k8s/local-setup-kind-minikube-kubectl-basics/)), then inspect a specific Pod and the namespace's recent **Events**:

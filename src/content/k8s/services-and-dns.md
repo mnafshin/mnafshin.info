@@ -54,6 +54,16 @@ Suppose `checkout-service` needs to call `order-service`:
 
 For a backend developer, this keeps application configuration remarkably clean: your Spring Boot `application.yml` points to `http://order-service` and works identically in your local `kind` cluster ([Local Setup](/k8s/local-setup-kind-minikube-kubectl-basics/)), staging, and production.
 
+```mermaid
+flowchart TD
+  CALL["checkout-service Pod<br/>calls http://order-service"]
+  CALL -->|"1. DNS lookup"| DNS["CoreDNS<br/>order-service.orders.svc.cluster.local"]
+  DNS -->|"2. returns virtual IP"| CIP["ClusterIP<br/>10.96.42.10:80"]
+  CIP -->|"3. kube-proxy rules"| ES["EndpointSlice<br/>Ready Pods only"]
+  ES --> P1["order-service Pod A"]
+  ES --> P2["order-service Pod B"]
+```
+
 ## Service types: ClusterIP, NodePort, LoadBalancer, and Headless
 
 Kubernetes offers a small set of Service types depending on who needs to reach your Pods:
@@ -70,6 +80,12 @@ Default `ClusterIP` load balancing works at **Layer 4 (TCP connection level)**, 
 For classic short-lived HTTP/1.1 calls, connections open and close frequently enough that traffic spreads reasonably well across replicas. With **HTTP/2** or **gRPC**, however, clients typically open a single long-lived TCP connection and multiplex thousands of requests over it. If `checkout-service` opens one gRPC channel to `order-service`, every request sticks to the single Pod chosen when that connection opened—even if you scale `order-service` up to ten replicas.
 
 Handling long-lived connections evenly requires **Layer 7 (per-request) load balancing**—through an Ingress or Gateway API at the edge, client-side load balancing, or an L7 proxy such as Envoy in a service mesh later in the platform track.
+
+Step through why a long-lived gRPC channel sticks to one Pod on L4 `ClusterIP`, then switch to **With fix** to see L7 per-request balancing:
+
+```stepwalk
+k8s-grpc-l4
+```
 
 ## Recap
 

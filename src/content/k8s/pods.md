@@ -29,6 +29,21 @@ Multi-container Pods are reserved for tightly coupled helpers that share your ap
 - **Init containers** run sequentially to completion *before* the main container starts. Use them for one-shot setup—such as fetching startup configuration into a shared volume or waiting for a dependency—without adding extra CLI tools to your Spring Boot image. If an init container fails, `kubelet` retries it until it succeeds (unless `restartPolicy` is `Never`).
 - **Sidecar containers** run *alongside* the main container for the Pod's lifetime, such as a log shipper or local proxy. In modern Kubernetes (stable since v1.33), native sidecars are declared in `initContainers` with `restartPolicy: Always`, so they start before your app container, stay running beside it, and shut down only after your app exits.
 
+```mermaid
+flowchart TD
+  subgraph POD["Pod boundary (shared IP: 10.244.1.14)"]
+    INIT["Init container<br/>wait-for-db (runs first)"]
+    APP["order-service<br/>localhost:8080"]
+    SIDE["Sidecar helper<br/>ships logs / proxies"]
+    VOL[("Shared emptyDir<br/>/var/log/orders")]
+    INIT -->|"exits 0"| APP
+    APP <-->|"localhost"| SIDE
+    APP --> VOL
+    SIDE --> VOL
+  end
+  style POD stroke-dasharray: 6 4
+```
+
 ## Reading a Pod manifest for `order-service`
 
 Continuing our Spring Boot `order-service` from [Local Setup: kind, minikube and kubectl Basics](/k8s/local-setup-kind-minikube-kubectl-basics/), here is a minimal Pod manifest with an init container and a shared volume:
@@ -74,6 +89,12 @@ Kubernetes tracks both the high-level **Pod phase** (`status.phase`) and each **
 Note that `CrashLoopBackOff` in `kubectl get pods` is a display status, not a Pod phase—it means a container is `Waiting` between exponential-backoff restarts. `spec.restartPolicy`—`Always` (default), `OnFailure`, or `Never`—tells `kubelet` whether to restart a stopped container on that node.
 
 ## Pods are ephemeral—why you rarely create bare Pods
+
+Step through a Pod's lifecycle from `Pending` to container restarts and full replacement:
+
+```stepwalk
+k8s-pod-lifecycle
+```
 
 The essential backend mental model is that **Pods are mortal**. Each Pod gets a unique UID and IP address when created. If your Java process crashes, `kubelet` restarts the container inside the same Pod. If the worker node dies, or the Pod is deleted, that Pod is gone for good—Kubernetes never moves an existing Pod to another node or preserves its IP.
 

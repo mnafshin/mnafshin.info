@@ -32,6 +32,15 @@ The most common production mistake with probes is pointing both liveness and rea
 
 Spring Boot Actuator supports this split out of the box with `management.endpoint.health.probes.enabled=true`: `/actuator/health/liveness` checks only `livenessState` (never external systems), while `/actuator/health/readiness` checks `readinessState` plus only the critical dependencies you explicitly include.
 
+```mermaid
+flowchart TD
+  DB["Brief Postgres blip (5s)"] --> LP["Liveness probe checks DB<br/>fails on every replica"]
+  LP --> STORM["kubelet restarts all order-service Pods<br/>(restart storm + slow JVM cold starts)"]
+  LP -.-> FIX["Fix: keep liveness process-only;<br/>put critical DB checks in readiness,<br/>keep readiness UP if Kafka degrades"]
+  classDef fix fill:#dcfce7,stroke:#166534,stroke-width:2px,color:#14532d
+  class FIX fix
+```
+
 ## Configuring probes and shutdown for `order-service`
 
 Here is a clean container configuration inside the `order-service` Deployment combining all three probes with graceful shutdown:
@@ -87,6 +96,12 @@ Fixing this race takes three coordinated settings:
 1. **Wait briefly in `preStop`:** A 5-to-10-second `preStop` sleep delays `SIGTERM` while `order-service` keeps serving straggler requests routed before proxy rules finished propagating.
 2. **Drain in-flight requests in the app:** In Spring Boot, set `server.shutdown=graceful` and `spring.lifecycle.timeout-per-shutdown-phase=20s`. Once `SIGTERM` arrives, the server stops accepting new connections and lets active requests finish.
 3. **Size `terminationGracePeriodSeconds` for both:** The grace period starts when `preStop` begins—not when `SIGTERM` arrives. Set it higher than `preStop` plus your drain timeout (`5s + 20s` with a 10-second buffer → `35s`) so kubelet never cuts off a clean drain with `SIGKILL`.
+
+Step through the termination race without `preStop`, then run **With fix** to see `preStop` + Spring Boot graceful shutdown drain traffic cleanly:
+
+```stepwalk
+k8s-graceful-shutdown
+```
 
 ## Recap
 

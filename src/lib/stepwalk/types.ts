@@ -34,6 +34,6 @@ export type Scenario = {
   title: string;
   where: string;
   paths: Path[];
-  /** Shown in its own separate Fix box under the walkthrough. */
-  fix: string;
+  /** Shown in its own separate Fix box under the walkthrough (omit for educational flows without a failure). */
+  fix?: string;
 };

@@ -92,6 +92,26 @@ spec:
 
 Look at what improved compared to Ingress. The platform team owns `shop-gateway` in the `gateway-system` namespace (including its listeners and TLS), while your team owns `order-route` in your application namespace. Better yet, weighted traffic splitting is a first-class `weight` field in the spec—not a brittle vendor annotation—so the same manifest works across any conformant Gateway API controller.
 
+Compare the single-object Ingress path with Gateway API's role-separated resources:
+
+```mermaid
+flowchart TD
+  subgraph ING["Ingress (one resource)"]
+    C1["Client"] --> IC["Ingress Controller<br/>+ Ingress rules"]
+    IC --> S1["order-service"]
+    S1 --> P1["Pods"]
+  end
+  subgraph GW["Gateway API (split by role)"]
+    C2["Client"] --> G["Gateway<br/>[cluster / platform team]"]
+    GC["GatewayClass<br/>[platform team]"] -.->|"defines"| G
+    G --> HR["HTTPRoute<br/>[app team · 90/10 split]"]
+    HR -->|"90%"| V1["order-service-v1"]
+    HR -->|"10%"| V2["order-service-v2"]
+  end
+  style ING stroke-dasharray: 6 4
+  style GW stroke-dasharray: 6 4
+```
+
 ## Which one should you use as a backend developer?
 
 You will still encounter `Ingress` manifests in established clusters, so you need to know how to read their host, path, and `ingressClassName` rules when debugging production traffic. For new services and modern internal platforms (such as those built on Envoy Gateway, Cilium, or Istio), standardize on **Gateway API** and `HTTPRoute`. The clean split between platform-managed `Gateway` listeners and developer-owned `HTTPRoute` manifests matches how real backend teams ship services safely without stepping on each other's edge configuration.

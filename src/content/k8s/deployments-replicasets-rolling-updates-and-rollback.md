@@ -21,6 +21,15 @@ Each layer in this stack has one clear job:
 
 As a backend developer, you almost never write a bare `kind: Pod` or standalone `kind: ReplicaSet` manifest. You declare a **Deployment**, and Kubernetes creates and manages the ReplicaSets and Pods underneath it.
 
+```mermaid
+flowchart TD
+  DEP["Deployment<br/>order-service (desired: 3)"]
+  DEP -->|"owns & updates"| RS["ReplicaSet<br/>order-service-6c8f9b7d4"]
+  RS --> P1["Pod 1"]
+  RS --> P2["Pod 2"]
+  RS --> P3["Pod 3"]
+```
+
 ## A Deployment manifest for order-service
 
 Here is a Deployment manifest for our Spring Boot `order-service` running three replicas of version `1.2.0` (building on the container image tags from [Containers, Images and Why We Need Orchestration](/k8s/containers-images-and-orchestration/)):
@@ -69,6 +78,12 @@ Suppose you ship `order-service:1.3.0` and apply the updated manifest with `kube
 4. **Repeat until complete:** The controller keeps stepping the new ReplicaSet up and the old ReplicaSet down until all three Pods run `1.3.0` and the `1.2.0` ReplicaSet sits at `0` replicas.
 
 If you omit `spec.strategy`, Kubernetes uses `RollingUpdate` by default with `maxSurge: 25%` and `maxUnavailable: 25%`. The only built-in alternative is `strategy.type: Recreate`, which terminates *all* existing Pods before creating any new ones. `Recreate` causes brief downtime, so reserve it for workloads where two versions truly cannot run side by side—such as a development service holding an exclusive lock.
+
+Walk through a zero-downtime rolling update (`maxSurge: 1`, `maxUnavailable: 0`) from `1.2.0` to `1.3.0` and what `kubectl rollout undo` does if `1.3.0` misbehaves:
+
+```stepwalk
+k8s-rolling-update
+```
 
 ## Inspecting rollouts and rolling back
 
