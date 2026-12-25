@@ -3434,3 +3434,382 @@ html.dark .about-avatar {
   background: var(--bg-elevated);
   font-size: 0.92rem;
 }
+
+/* ---------- Step-by-step walkthroughs (```stepwalk fences) ---------- */
+
+.stepwalk {
+  --sw-ok: #0f766e;
+  --sw-ok-bg: #d5f5ef;
+  --sw-warn: #92400e;
+  --sw-warn-bg: #fef3c7;
+  --sw-bad: #9f1239;
+  --sw-bad-bg: #ffe4e6;
+  --sw-info: #1d4ed8;
+  --sw-info-bg: #dbeafe;
+  margin: 0 0 1.4rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+html.dark .stepwalk {
+  --sw-ok: #5eead4;
+  --sw-ok-bg: #134e4a;
+  --sw-warn: #fcd34d;
+  --sw-warn-bg: #451a03;
+  --sw-bad: #fda4af;
+  --sw-bad-bg: #881337;
+  --sw-info: #93c5fd;
+  --sw-info-bg: #1e3a8a;
+}
+
+.stepwalk .sw-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.stepwalk .sw-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--section, var(--accent));
+}
+
+.stepwalk .sw-where {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.stepwalk .sw-controls[hidden],
+.stepwalk .sw-path[hidden],
+.stepwalk .sw-dot[hidden] {
+  display: none;
+}
+
+.stepwalk .sw-controls {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.stepwalk .sw-paths,
+.stepwalk .sw-buttons,
+.stepwalk .sw-progress,
+.stepwalk .sw-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.stepwalk .sw-paths .sw-btn {
+  flex: 1 1 8rem;
+}
+
+.stepwalk .sw-btn {
+  min-height: 2.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stepwalk .sw-btn:hover {
+  border-color: var(--accent);
+}
+
+.stepwalk .sw-btn:focus-visible,
+.stepwalk .sw-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.stepwalk [data-sw-action="play"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.stepwalk .sw-path-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-elevated);
+}
+
+.stepwalk .sw-dot {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stepwalk .sw-dot[aria-current="step"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-elevated);
+}
+
+.stepwalk .sw-count {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.stepwalk .sw-path-title {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.stepwalk .sw-stage {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stepwalk .sw-lane {
+  padding: 0.5rem 0.55rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.55rem;
+  background: var(--bg);
+}
+
+.stepwalk .sw-lane-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.stepwalk .sw-lane-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.stepwalk .sw-lane-note {
+  font-size: 0.76rem;
+  color: var(--faint);
+}
+
+.stepwalk .sw-arrow {
+  text-align: center;
+  line-height: 1;
+  color: var(--faint);
+  font-size: 1rem;
+}
+
+.stepwalk .sw-chips {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.stepwalk .sw-chips-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stepwalk .sw-chip {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--bg-elevated);
+}
+
+.stepwalk .sw-chip-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.stepwalk .sw-chip-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.stepwalk .sw-chip-state {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.stepwalk .sw-log {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stepwalk .sw-slot {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.3rem 0.4rem;
+  border-radius: 0.4rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.stepwalk .sw-slot-head {
+  border: 0;
+  background: transparent;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+.stepwalk .sw-offset {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.stepwalk .sw-slot-state {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.stepwalk .sw-state {
+  display: none;
+}
+
+.stepwalk[data-sw-step="1"] .sw-state[data-sw-step="1"],
+.stepwalk[data-sw-step="2"] .sw-state[data-sw-step="2"],
+.stepwalk[data-sw-step="3"] .sw-state[data-sw-step="3"],
+.stepwalk[data-sw-step="4"] .sw-state[data-sw-step="4"],
+.stepwalk[data-sw-step="5"] .sw-state[data-sw-step="5"] {
+  display: inline;
+}
+
+.stepwalk .sw-chip-state .sw-state,
+.stepwalk .sw-slot-state .sw-state {
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.3rem;
+}
+
+.stepwalk .sw-tone-ok { color: var(--sw-ok); }
+.stepwalk .sw-tone-warn { color: var(--sw-warn); }
+.stepwalk .sw-tone-bad { color: var(--sw-bad); }
+.stepwalk .sw-tone-info { color: var(--sw-info); }
+.stepwalk .sw-tone-idle { color: var(--muted); }
+
+.stepwalk .sw-chip-state .sw-tone-ok,
+.stepwalk .sw-slot-state .sw-tone-ok { background: var(--sw-ok-bg); }
+.stepwalk .sw-chip-state .sw-tone-warn,
+.stepwalk .sw-slot-state .sw-tone-warn { background: var(--sw-warn-bg); }
+.stepwalk .sw-chip-state .sw-tone-bad,
+.stepwalk .sw-slot-state .sw-tone-bad { background: var(--sw-bad-bg); }
+.stepwalk .sw-chip-state .sw-tone-info,
+.stepwalk .sw-slot-state .sw-tone-info { background: var(--sw-info-bg); }
+
+.stepwalk .sw-result-text:empty {
+  display: none !important;
+}
+
+.stepwalk .sw-result-text {
+  margin: 0.55rem 0 0;
+  padding: 0.4rem 0.55rem;
+  border-left: 3px solid currentColor;
+  border-radius: 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  background: var(--bg);
+}
+
+.stepwalk .sw-result-text[data-sw-step] {
+  /* shown by the step rules above only when it has text */
+}
+
+.stepwalk .sw-caption {
+  margin: 0.6rem 0 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.45rem;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+/* Without JavaScript every step is listed, and the stage shows step 1. */
+.stepwalk .sw-fallback {
+  margin: 0.6rem 0 0;
+  padding-left: 1.3rem;
+  font-size: 0.88rem;
+}
+
+.stepwalk .sw-fallback li {
+  margin: 0.2rem 0;
+}
+
+.stepwalk.is-enhanced .sw-fallback {
+  display: none;
+}
+
+.stepwalk.is-enhanced .sw-caption {
+  display: block;
+}
+
+.stepwalk:not(.is-enhanced) .sw-caption {
+  display: none;
+}
+
+.stepwalk.is-enhanced .sw-state {
+  animation: sw-fade 0.35s ease;
+}
+
+@keyframes sw-fade {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepwalk.is-enhanced .sw-state {
+    animation: none;
+  }
+}
+
+@media (min-width: 40rem) {
+  .stepwalk {
+    padding: 1rem;
+  }
+}
+
+@media print {
+  .stepwalk .sw-controls {
+    display: none !important;
+  }
+  .stepwalk .sw-fallback {
+    display: block !important;
+  }
+}

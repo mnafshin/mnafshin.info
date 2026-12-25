@@ -81,11 +81,19 @@ A producer often keeps several batches in flight at once for throughput. Suppose
 
 Turn on Kafka's idempotent producer (`enable.idempotence=true`, now the default). It attaches a per-partition sequence number to every batch so the broker rejects duplicates and keeps retries in send order.
 
+```stepwalk
+producer
+```
+
 ### 2. Unordered thread pools inside the consumer
 
 Kafka delivers Partition 0 to your consumer in exact offset order: `OrderAccepted`, then `OrderFilled`. If the consumer immediately hands both records to a shared worker thread pool, order is gone—Thread B can finish `OrderFilled` while Thread A is still writing `OrderAccepted`.
 
 Keep processing single-threaded per partition. If you need extra concurrency inside one partition, shard records in memory by `orderId` so every event for `Order-42` still runs on one single-threaded worker queue.
+
+```stepwalk
+threads
+```
 
 ### 3. The consumer retry trap: stale state vs. head-of-line blocking
 
@@ -93,6 +101,10 @@ Now suppose `OrderAccepted` for `Order-42` fails inside the consumer because of 
 
 - **Skip and retry later (non-blocking):** you park `OrderAccepted` on a retry topic and advance the offset. Moments later, `OrderFilled` arrives and runs against an order that does not exist yet.
 - **Stop and wait (blocking):** you pause Partition 0 until `OrderAccepted` succeeds. `Order-42` stays in order, but `Order-99` and every other order sharing that partition freeze behind it—this is **head-of-line blocking**.
+
+```stepwalk
+retry
+```
 
 There is no free way out of this trade-off; you choose based on whether your domain can tolerate out-of-order retries or brief partition stalls. We design retry topics, dead-letter queues, and safe replay in [SD08](/system-design/sd08-retries-dlq-and-replay/).
 
