@@ -62,6 +62,23 @@ summary: 'Spring Boot creates the usual beans from what is on the classpath. Onc
 
 The site shows this as an “In short” box at the top of the article, uses it in `/llms.txt`, and falls back to it for the meta description if `description` is missing. `description` is still required. The build does not fail when `summary` is absent, but adding one is recommended for every new published article and weekly review.
 
+## Diagrams and step-by-step animations
+
+Shared rule for every section, added 2026-12-25 at Afshin's request.
+
+- Add a **diagram** (a ` ```mermaid ` fence) and/or a **step-by-step interactive animation** whenever a concept, flow, timeline, failure mode, or trade-off is easier to grasp visually. Prefer a vertical `flowchart TD` or a compact `sequenceDiagram` with short labels. No decorative filler.
+- Animations use a ` ```stepwalk ` fence whose body names a scenario id. Scenarios live in `src/lib/stepwalk.ts` (client behaviour in `src/scripts/stepwalk.ts`). Working example: SD06, "How retries and threads break order" (`src/content/system-design/sd06-delivery-guarantees-ordering-partitions.md`).
+
+  ````md
+  ```stepwalk
+  producer
+  ```
+  ````
+
+- **Separate Fix box.** When a diagram or animation shows a failure or problem together with its solution, put the **Fix** in its own visually separate box, not inside the failure node or only in the prose. In Mermaid, use a separate fix node linked with a dotted arrow (`-.->`). In a stepwalk, set the scenario's `fix` text; it renders in the separate box labelled **Fix**.
+- **"With fix" mode.** When re-running the scenario with the fix shows different behaviour, give the stepwalk a **"With fix"** path next to "Without fix" and a **Run with fix** button in the Fix box, so readers can compare broken and fixed behaviour step by step.
+- Keep diagrams, animations, and Fix boxes mobile-first (no horizontal overflow on phones), legible in light and dark themes, and respectful of reduced motion. Check phone and desktop widths in both themes before merging.
+
 ## IndexNow
 
 After a successful deploy of `main`, the workflow submits changed page URLs to [IndexNow](https://www.indexnow.org/) so search engines can pick them up quickly. The public key file is `public/<32-hex>.txt` (served at `https://mnafshin.info/<key>.txt`). A failed notify is logged and does not fail the deploy.
