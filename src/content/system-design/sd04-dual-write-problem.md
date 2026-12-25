@@ -48,16 +48,19 @@ Postgres already saved the order, so the client gets a success reply. Kafka neve
 Adding **in-memory retries** around `kafkaProducer.send(...)` helps when the network blinks, but it cannot survive a crash. If the pod dies while retrying, the event in memory dies with it. Saving the retry to disk first just creates another write to keep in sync.
 
 ```mermaid
-sequenceDiagram
-  participant Intake as Order Intake
-  participant DB as Postgres
-  participant Broker as Kafka
+flowchart TD
+  I["Order Intake"]
+  I -->|"1. INSERT order & COMMIT"| DB["Postgres: order saved"]
+  DB -->|"Process crashes or network drops!"| X["2. Publish OrderAccepted (never sent)"]
+  X --> K["Kafka: no OrderAccepted"]
+  K --> R["Result: order exists in DB,<br/>downstream teams never hear about it"]
+  R -.-> FX["Fix: transactional outbox + relay (SD05)"]
+  classDef fix fill:#dcfce7,stroke:#166534,stroke-width:2px,color:#14532d
+  class FX fix
+```
 
-  Intake->>DB: 1. INSERT order & COMMIT
-  DB-->>Intake: OK (order saved)
-  Note over Intake: Process crashes or network drops!
-  Intake--xBroker: 2. Publish OrderAccepted (never sent)
-  Note over DB,Broker: Result: order exists in DB, downstream teams never hear about it
+```stepwalk
+sd04-lost-events
 ```
 
 ## Publishing before commit: phantom events
@@ -79,11 +82,19 @@ Suppose Kafka accepts the event, and then `COMMIT` fails from a constraint error
 
 Calling Kafka inside a database transaction adds a second cost. The service holds database locks and connections open while waiting on the broker over the network. If Kafka slows down, the connection pool fills up and the intake API stalls.
 
+```stepwalk
+sd04-phantom-events
+```
+
 ## Out-of-order events without any crash
 
 Dual writes can also break when nothing crashes. Suppose two requests update the same account at almost the same time. Transaction `T1` commits first in Postgres, and `T2` commits second. Right after `T1` commits, its thread pauses for garbage collection. `T2` publishes `E2` to Kafka first, and `T1` publishes `E1` second.
 
 Postgres saved `T1` then `T2`, while downstream teams saw `E2` then `E1`. Two separate writes share no commit order.
+
+```stepwalk
+sd04-out-of-order
+```
 
 ## Why teams avoid two-phase commit (2PC)
 

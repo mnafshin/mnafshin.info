@@ -1,5 +1,10 @@
 import type { HastPluginEntry } from 'satteri';
 
+import type { Chip, Lane, Path, Scenario, Slot, Tone } from './stepwalk/types';
+import { sd04Scenarios } from './stepwalk/sd04';
+import { sd07Scenarios } from './stepwalk/sd07';
+import { sd12Scenarios } from './stepwalk/sd12';
+
 type HastNode = {
   type: string;
   tagName?: string;
@@ -8,50 +13,14 @@ type HastNode = {
   properties?: Record<string, unknown>;
 };
 
-type Tone = 'ok' | 'warn' | 'bad' | 'idle' | 'info';
-
-type Chip = {
-  label?: string;
-  sub?: string;
-  states: string[];
-  tones: Tone[];
-};
-
-type Slot = {
-  offset: string;
-  states: string[];
-  tones: Tone[];
-};
-
-type Lane = {
-  title: string;
-  note?: string;
-  chips?: Chip[];
-  slots?: Slot[];
-  layout?: 'row' | 'stack';
-};
-
-type Path = {
-  id: string;
-  label: string;
-  captions: string[];
-  lanes: Lane[];
-  results: { text: string; tone: Tone }[];
-};
-
-type Scenario = {
-  id: string;
-  title: string;
-  where: string;
-  paths: Path[];
-  /** Shown in its own separate Fix box under the walkthrough. */
-  fix: string;
-};
 
 const A = 'OrderAccepted';
 const F = 'OrderFilled';
 
 export const scenarios: Record<string, Scenario> = {
+  ...sd04Scenarios,
+  ...sd07Scenarios,
+  ...sd12Scenarios,
   producer: {
     id: 'producer',
     title: 'Producer retries overtaking newer batches',
