@@ -36,6 +36,10 @@ Content-Type: application/json
 
 Why not hash request fields on the server instead? A trader may place two real `BUY 100 AAPL` orders two minutes apart. A client-made key separates a retry from a second identical trade.
 
+```stepwalk
+sd07-idempotency-key
+```
+
 ## Making event consumers idempotent
 
 After Order Intake commits, the outbox relay publishes `OrderAccepted` with at-least-once delivery. Downstream **Booking** can see that event twice if a worker crashes after writing to its database but before saving its broker offset.
@@ -91,6 +95,10 @@ A common trap is checking Redis before Postgres—for example, calling `SETNX ev
 - **Write Postgres first, then Redis:** if Booking crashes after Postgres commits, Redis has no key. The retry runs the debit twice.
 
 Redis can serve as a fast hint to shed obvious repeats, but it is **never** the source of truth. Only a check inside the same transaction as the state change closes the crash gap.
+
+```stepwalk
+sd07-dedup-cache
+```
 
 When Booking must call an external settlement API that cannot join its database transaction, pass a stable idempotency key derived from `event_id` to that downstream API.
 

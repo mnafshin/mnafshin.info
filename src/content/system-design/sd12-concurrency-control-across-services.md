@@ -40,6 +40,10 @@ Inside the order service, that update runs as one guarded write (`WHERE id = 'or
 
 Optimistic checks fit most service APIs. No lock sits open across network hops, no lock server is needed, and the pattern scales well while conflicts on the same row stay rare.
 
+```stepwalk
+sd12-optimistic-etag
+```
+
 ## Distributed locks and leases: efficiency vs correctness
 
 Sometimes a version check on one database is not enough. For instance, two worker pods might wake up to run the same scheduled settlement job against a clearing broker. Here teams reach for a **distributed lock**: a shared **lease** kept in a store like Redis, etcd, or ZooKeeper so only one worker runs the job at a time.
@@ -71,6 +75,10 @@ To protect correctness across pauses, pair the lock with a **fencing token**: a 
 1. Worker A gets the lock with token `33`, then pauses.
 2. Its lease expires. Worker B gets the lock with token `34` and writes to the clearing store. The store saves `34` as the highest token seen.
 3. Worker A wakes up and sends its late write with token `33`. The store sees `33 < 34` and rejects it.
+
+```stepwalk
+sd12-fencing-tokens
+```
 
 Notice the rule: **the target store or service must check the token**. If an external broker cannot check a rising token (or an idempotency key from [SD07](/system-design/sd07-idempotency-end-to-end/)), no lock server in front of it can make correctness airtight by itself.
 
