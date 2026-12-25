@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { calloutsPlugin } from './src/lib/callouts';
 import { mermaidBlocksPlugin } from './src/lib/mermaid-blocks';
+import { stepwalkPlugin } from './src/lib/stepwalk';
 import { termTipsPlugin } from './src/lib/rehype-term-tips';
 import { accessibleGithubDark, accessibleGithubLight } from './src/lib/shiki-themes';
 import sitemap from '@astrojs/sitemap';
@@ -70,10 +71,13 @@ export default defineConfig({
     }),
   ],
   markdown: {
+    // Keep ```stepwalk fences addressable so stepwalkPlugin can replace them.
+    syntaxHighlight: { type: 'shiki', excludeLangs: ['math', 'stepwalk'] },
     processor: satteri({
       hastPlugins: [
         calloutsPlugin(),
         mermaidBlocksPlugin(),
+        stepwalkPlugin(),
         termTipsPlugin(CUSTOM_DOMAIN ? '/' : '/mnafshin.info/'),
       ],
     }),
