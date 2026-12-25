@@ -44,6 +44,8 @@ type Scenario = {
   title: string;
   where: string;
   paths: Path[];
+  /** Shown in its own separate Fix box under the walkthrough. */
+  fix: string;
 };
 
 const A = 'OrderAccepted';
@@ -54,15 +56,16 @@ export const scenarios: Record<string, Scenario> = {
     id: 'producer',
     title: 'Producer retries overtaking newer batches',
     where: 'Before the log',
+    fix: 'Turn on the idempotent producer (enable.idempotence=true, now the default). It adds a per-partition sequence number to every batch, so the broker keeps retries in send order and rejects duplicates.',
     paths: [
       {
-        id: 'main',
-        label: 'Producer retry',
+        id: 'broken',
+        label: 'Without fix',
         captions: [
           `The producer sends Batch 1, ${A} for Order-42. A brief network error delays it, so it is still in flight.`,
           `Batch 2, ${F} for Order-42, goes out while Batch 1 is still waiting, and it succeeds: it is appended at offset 0.`,
           `The producer retries Batch 1. The retry succeeds, but ${A} is appended at offset 1, after ${F}.`,
-          `Result: Partition 0 stores ${F} before ${A}. Order broke before the log. Fix: enable.idempotence=true adds per-partition sequence numbers, so the broker keeps retries in send order.`,
+          `Result: Partition 0 stores ${F} before ${A}. Order broke before the log. The fix is in the separate box below.`,
         ],
         lanes: [
           {
@@ -118,16 +121,76 @@ export const scenarios: Record<string, Scenario> = {
           { text: 'Order broke before the log: the retry of the older batch was appended last.', tone: 'bad' },
         ],
       },
+      {
+        id: 'fixed',
+        label: 'With fix (enable.idempotence=true)',
+        captions: [
+          `With the idempotent producer, Batch 1 (${A}) is tagged seq=0 and sent. A brief network error delays it.`,
+          `Batch 2 (${F}, seq=1) is sent while Batch 1 is still in flight. The broker expects seq=0, so it rejects seq=1 as out of order (OutOfOrderSequenceException) instead of appending it early.`,
+          `The producer retries Batch 1 (seq=0). The broker accepts it and appends ${A} at offset 0.`,
+          `The producer retries Batch 2 (seq=1). The broker accepts it and appends ${F} at offset 1. Partition 0 is [0: ${A}, 1: ${F}]: order preserved.`,
+        ],
+        lanes: [
+          {
+            title: 'Producer (Order Intake)',
+            note: 'idempotent: sequence numbers',
+            layout: 'row',
+            chips: [
+              {
+                label: 'Batch 1 · seq=0',
+                sub: `${A} · Order-42`,
+                states: ['sent, no ack yet', 'waiting for ack', 'retrying', 'done'],
+                tones: ['info', 'warn', 'warn', 'ok'],
+              },
+              {
+                label: 'Batch 2 · seq=1',
+                sub: `${F} · Order-42`,
+                states: ['not sent yet', 'sent, rejected', 'waits for Batch 1', 'retried, acked'],
+                tones: ['idle', 'bad', 'warn', 'ok'],
+              },
+            ],
+          },
+          {
+            title: 'Broker · sequence check',
+            chips: [
+              {
+                states: [
+                  'expects seq=0 for the next batch',
+                  'seq=1 arrived before seq=0: rejected',
+                  'seq=0 accepted',
+                  'seq=1 accepted',
+                ],
+                tones: ['idle', 'warn', 'ok', 'ok'],
+              },
+            ],
+          },
+          {
+            title: 'Broker · Partition 0 log',
+            note: 'append-only',
+            slots: [
+              { offset: '0', states: ['empty', 'empty', A, A], tones: ['idle', 'idle', 'ok', 'ok'] },
+              { offset: '1', states: ['empty', 'empty', 'empty', F], tones: ['idle', 'idle', 'idle', 'ok'] },
+            ],
+          },
+        ],
+        results: [
+          { text: '', tone: 'idle' },
+          { text: '', tone: 'idle' },
+          { text: '', tone: 'idle' },
+          { text: 'Order preserved: the broker refused to append Batch 2 before Batch 1.', tone: 'ok' },
+        ],
+      },
     ],
   },
   threads: {
     id: 'threads',
     title: 'Unordered thread pools inside the consumer',
     where: 'After the log',
+    fix: 'Keep processing single-threaded per partition. If you need more concurrency inside one partition, shard records by orderId so every event for Order-42 still runs on one single-threaded worker queue.',
     paths: [
       {
-        id: 'main',
-        label: 'Thread pool',
+        id: 'broken',
+        label: 'Without fix',
         captions: [
           `Partition 0 is in perfect order: offset 0 is ${A}, offset 1 is ${F}.`,
           `The consumer hands ${A} to Thread A, which hits a slow database write, and ${F} to Thread B, which is fast.`,
@@ -176,7 +239,60 @@ export const scenarios: Record<string, Scenario> = {
           { text: '', tone: 'idle' },
           { text: '', tone: 'idle' },
           { text: '', tone: 'idle' },
-          { text: 'Fix: one thread per partition, or shard by orderId onto single-threaded worker queues.', tone: 'ok' },
+          { text: 'Order broke after the log: the late ACCEPTED write replaced FILLED. The fix is in the separate box below.', tone: 'bad' },
+        ],
+      },
+      {
+        id: 'fixed',
+        label: 'With fix (shard by orderId)',
+        captions: [
+          `Partition 0 is in order: ${A} (#42), ${F} (#42), then an event for Order-99.`,
+          `The consumer shards by orderId: both Order-42 events go to Worker 1, a single-threaded lane. Order-99 goes to Worker 2 and runs in parallel.`,
+          `Worker 1 handles Order-42 one event at a time: ${A} finishes its slow write first and sets status = ACCEPTED.`,
+          `Only then does Worker 1 run ${F} and write status = FILLED. Order-42 ends as FILLED: order preserved.`,
+        ],
+        lanes: [
+          {
+            title: 'Broker · Partition 0 log',
+            note: 'read in offset order',
+            slots: [
+              { offset: '0', states: [`${A} · #42`, `${A} · #42`, `${A} · #42`, `${A} · #42`], tones: ['ok', 'ok', 'ok', 'ok'] },
+              { offset: '1', states: [`${F} · #42`, `${F} · #42`, `${F} · #42`, `${F} · #42`], tones: ['ok', 'ok', 'ok', 'ok'] },
+              { offset: '2', states: [`${A} · #99`, `${A} · #99`, `${A} · #99`, `${A} · #99`], tones: ['ok', 'ok', 'ok', 'ok'] },
+            ],
+          },
+          {
+            title: 'Consumer · one single-threaded lane per orderId',
+            layout: 'row',
+            chips: [
+              {
+                label: 'Worker 1 · Order-42',
+                states: ['idle', `${A}, then ${F} queued`, `${A}: slow write…`, `${A} done, now ${F}`],
+                tones: ['idle', 'info', 'warn', 'ok'],
+              },
+              {
+                label: 'Worker 2 · Order-99',
+                states: ['idle', 'runs in parallel', 'done', 'done'],
+                tones: ['idle', 'info', 'ok', 'ok'],
+              },
+            ],
+          },
+          {
+            title: 'Database · Order-42',
+            chips: [
+              {
+                label: 'status',
+                states: ['(none yet)', '(none yet)', 'ACCEPTED', 'FILLED'],
+                tones: ['idle', 'idle', 'ok', 'ok'],
+              },
+            ],
+          },
+        ],
+        results: [
+          { text: '', tone: 'idle' },
+          { text: '', tone: 'idle' },
+          { text: '', tone: 'idle' },
+          { text: 'Order preserved: events for one order never run at the same time.', tone: 'ok' },
         ],
       },
     ],
@@ -185,6 +301,7 @@ export const scenarios: Record<string, Scenario> = {
     id: 'retry',
     title: 'Consumer retry trap: stale state vs. head-of-line blocking',
     where: 'After the log',
+    fix: 'Keep the partition moving with a retry topic, and give each event a version. When a parked older event is replayed after a newer one, the consumer ignores it if its version is older than the stored version, so state never moves backwards. Retry topics, dead-letter queues, and safe replay are designed in SD08.',
     paths: [
       {
         id: 'pause',
@@ -302,6 +419,63 @@ export const scenarios: Record<string, Scenario> = {
           { text: '', tone: 'idle' },
           { text: '', tone: 'idle' },
           { text: 'Out of order: Order-99 is not blocked, but Order-42 is processed in the wrong order.', tone: 'bad' },
+        ],
+      },
+      {
+        id: 'fixed',
+        label: 'With fix (skip + version check)',
+        captions: [
+          `Same start, but each event carries its order version: ${A} (#42) is v1 at offset 0, ${F} (#42) is v2 at offset 1.`,
+          `The consumer reads ${A} (v1), and a short database timeout makes processing fail.`,
+          `The consumer parks ${A} (v1) on the retry topic and advances, so Order-99 is not blocked. ${F} (v2) runs and stores status = FILLED with version 2.`,
+          `Later the retry topic replays ${A} (v1). The version check sees v1 is older than the stored version 2 and ignores it. Status stays FILLED: no stale overwrite.`,
+        ],
+        lanes: [
+          {
+            title: 'Broker · Partition 0 log',
+            slots: [
+              {
+                offset: '0',
+                states: [`${A} · #42 · v1`, `${A} · #42 · v1 — failed`, `${A} · #42 · v1 — parked`, `${A} · #42 · v1 — parked`],
+                tones: ['ok', 'bad', 'warn', 'warn'],
+              },
+              {
+                offset: '1',
+                states: [`${F} · #42 · v2`, `${F} · #42 · v2`, `${F} · #42 · v2 — runs`, `${F} · #42 · v2 — done`],
+                tones: ['ok', 'ok', 'info', 'ok'],
+              },
+              {
+                offset: '2',
+                states: [`${A} · #99`, `${A} · #99`, `${A} · #99 — keeps moving`, `${A} · #99 — keeps moving`],
+                tones: ['ok', 'ok', 'ok', 'ok'],
+              },
+            ],
+          },
+          {
+            title: 'Retry topic',
+            chips: [
+              {
+                states: ['empty', 'empty', `${A} · #42 · v1 parked here`, `${A} · #42 · v1 replayed`],
+                tones: ['idle', 'idle', 'warn', 'info'],
+              },
+            ],
+          },
+          {
+            title: 'Database · Order-42',
+            chips: [
+              {
+                label: 'status · stored version',
+                states: ['(none yet)', '(none yet)', 'FILLED · version 2', 'FILLED · version 2 (v1 ignored as stale)'],
+                tones: ['idle', 'idle', 'ok', 'ok'],
+              },
+            ],
+          },
+        ],
+        results: [
+          { text: '', tone: 'idle' },
+          { text: '', tone: 'idle' },
+          { text: '', tone: 'idle' },
+          { text: 'Partition keeps moving, and the stale replay cannot move Order-42 backwards.', tone: 'ok' },
         ],
       },
     ],
@@ -424,7 +598,7 @@ function renderScenario(scenario: Scenario): HastNode {
     controls.push(
       el(
         'div',
-        { className: ['sw-paths'], role: 'group', 'aria-label': 'Choose a retry strategy' },
+        { className: ['sw-paths'], role: 'group', 'aria-label': 'Choose a mode' },
         scenario.paths.map((path, index) =>
           el(
             'button',
@@ -488,6 +662,20 @@ function renderScenario(scenario: Scenario): HastNode {
       ]),
       el('div', { className: ['sw-controls'], hidden: true }, controls),
       ...scenario.paths.map((path) => renderPath(path, multi)),
+      el('div', { className: ['sw-fix'] }, [
+        el('span', { className: ['sw-fix-badge'] }, [text('Fix')]),
+        el('p', { className: ['sw-fix-text'] }, [text(scenario.fix)]),
+        el(
+          'button',
+          {
+            type: 'button',
+            className: ['sw-btn', 'sw-fix-run'],
+            'data-sw-path-btn': 'fixed',
+            'data-sw-run-fix': '',
+          },
+          [text('▶ Run with fix')],
+        ),
+      ]),
     ],
   );
 }

@@ -8,7 +8,8 @@ function setup(root: HTMLElement) {
   const playBtn = root.querySelector<HTMLButtonElement>('[data-sw-action="play"]');
   const count = root.querySelector<HTMLElement>('.sw-count');
   const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-sw-dot]')];
-  const pathBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-sw-path-btn]')];
+  const pathBtns = [...root.querySelectorAll<HTMLButtonElement>('.sw-paths [data-sw-path-btn]')];
+  const runFixBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-sw-run-fix]')];
 
   let pathIndex = 0;
   let step = 1;
@@ -25,6 +26,9 @@ function setup(root: HTMLElement) {
     });
     pathBtns.forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.swPathBtn === active.dataset.swPath ? 'true' : 'false');
+    });
+    runFixBtns.forEach((btn) => {
+      btn.hidden = active.dataset.swPath === 'fixed';
     });
     const total = stepsIn(pathIndex);
     dots.forEach((dot) => {
@@ -79,6 +83,14 @@ function setup(root: HTMLElement) {
         pathIndex = index;
         step = 1;
         render();
+        // "Run with fix" in the Fix box starts that mode playing from step 1.
+        if (pathBtn.hasAttribute('data-sw-run-fix')) {
+          if (reduceMotion.matches) stop();
+          else play();
+          paths[pathIndex]?.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        } else {
+          stop();
+        }
       }
       return;
     }
