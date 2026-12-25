@@ -44,7 +44,7 @@ flowchart TD
 
 ## Picking a partition key and avoiding hot keys
 
-To keep related events in the same lane, the producer sets a **partition key** (or `MessageGroupId`). The broker hashes that key to pick a partition, so matching events always land in the same log.
+To keep related events in the same lane, the producer sets a **partition key** (or `MessageGroupId`). The broker hashes that key to pick a partition, so matching events always land in the same **log**, the append-only list of records in that partition explained in [SD03](/system-design/sd03-queues-vs-logs/).
 
 ```java
 // Producer config: enable.idempotence=true, acks=all
