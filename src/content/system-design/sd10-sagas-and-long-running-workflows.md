@@ -73,6 +73,10 @@ Three guards keep concurrent work safe:
 - **Idempotent compensations:** undo commands can arrive twice under at-least-once delivery ([SD07](/system-design/sd07-idempotency-end-to-end/)). Key every `releaseFunds` call by `orderId` so a repeat call flips `RESERVED -> RELEASED` once and never credits cash twice.
 - **Out-of-order cancellation:** a timeout or user cancel can send `releaseFunds` before a slow `reserveFunds` arrives. Save a `CANCELLED` tombstone for that `orderId`. When the late `reserveFunds` shows up, it sees the tombstone and stops instead of leaving an orphan hold.
 
+```stepwalk
+sd10-saga-tombstone
+```
+
 That wraps up **Part A (Communication and events)**: we now have the full toolkit for service calls, reliable events, delivery guarantees, retries, schemas, and multi-step sagas. Next, **Part B (Data integration and reliability)** opens with **SD11: Change data capture (CDC), bulk migration, and backfill**, where we sync data across systems at scale.
 
 ## Recap

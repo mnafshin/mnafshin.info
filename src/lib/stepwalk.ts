@@ -4,6 +4,11 @@ import type { Chip, Lane, Path, Scenario, Slot, Tone } from './stepwalk/types';
 import { sd04Scenarios } from './stepwalk/sd04';
 import { sd07Scenarios } from './stepwalk/sd07';
 import { sd12Scenarios } from './stepwalk/sd12';
+import { sd05Scenarios } from './stepwalk/sd05';
+import { sd08Scenarios } from './stepwalk/sd08';
+import { sd10Scenarios } from './stepwalk/sd10';
+import { sd11Scenarios } from './stepwalk/sd11';
+import { sd13Scenarios } from './stepwalk/sd13';
 
 type HastNode = {
   type: string;
@@ -21,6 +26,11 @@ export const scenarios: Record<string, Scenario> = {
   ...sd04Scenarios,
   ...sd07Scenarios,
   ...sd12Scenarios,
+  ...sd05Scenarios,
+  ...sd08Scenarios,
+  ...sd10Scenarios,
+  ...sd11Scenarios,
+  ...sd13Scenarios,
   producer: {
     id: 'producer',
     title: 'Producer retries overtaking newer batches',
