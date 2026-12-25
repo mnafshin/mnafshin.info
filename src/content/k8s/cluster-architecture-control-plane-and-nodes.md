@@ -24,18 +24,19 @@ kubectl apply -f order-service-deployment.yaml
 Kubernetes saves that description and hands the work to background loops called **controllers**. Each controller watches the actual state of the cluster, compares it to the desired state, and takes small steps to close any gap. That watch-compare-act cycle is called **reconciliation**. Once you picture the cluster as reconciliation loops sharing one central store, every component has a clear job.
 
 ```mermaid
-flowchart LR
+flowchart TD
   dev["kubectl apply"] --> api["kube-apiserver"]
   subgraph cp["Control plane (decides)"]
     api <--> etcd[("etcd")]
-    ctrl["kube-controller-manager"] <--> api
-    sched["kube-scheduler"] <--> api
+    api <--> ctrl["kube-controller-manager"]
+    api <--> sched["kube-scheduler"]
   end
+  api <--> kubelet["kubelet"]
+  api <--> proxy["kube-proxy"]
   subgraph node["Worker node (runs)"]
-    kubelet["kubelet"] <--> api
     kubelet --> cri["Container runtime<br/>(containerd / CRI-O)"]
     cri --> pod["order-service Pod"]
-    proxy["kube-proxy"] <--> api
+    proxy -.->|"routes traffic"| pod
   end
   style cp stroke-dasharray: 6 4
   style node stroke-dasharray: 6 4
@@ -88,6 +89,12 @@ Worker nodes are the Linux machines that run your workloads. Each node runs thre
 Pods are short-lived and get new IPs whenever they are replaced. `kube-proxy` runs on each node and maintains local network rules so traffic sent to the `order-service` Service reaches a healthy Pod. Some clusters replace `kube-proxy` with eBPF-based networking, which we will revisit later in the platform track.
 
 ## What this means for you as a backend developer
+
+Before looking at the day-to-day takeaways, step through how those components cooperate when you run `kubectl apply` for `order-service`:
+
+```stepwalk
+k8s-apply
+```
 
 You rarely configure these components directly, yet knowing who owns what removes daily guesswork:
 

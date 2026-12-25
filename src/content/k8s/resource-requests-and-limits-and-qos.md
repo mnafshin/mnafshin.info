@@ -79,6 +79,16 @@ The JVM also needs memory outside the heap for metaspace (loaded classes), threa
 
 
 
+```mermaid
+flowchart TD
+  LIM["Container limits"]
+  LIM --> CPU["CPU limit (compressible)<br/>CFS throttling -> higher latency"]
+  LIM --> MEM["Memory limit (incompressible)<br/>Heap + metaspace + stacks + native<br/>exceeds limit -> OOMKilled (exit 137)"]
+  MEM -.-> FIX["Fix: set -XX:MaxRAMPercentage=75.0<br/>leaving off-heap headroom below memory limit"]
+  classDef fix fill:#dcfce7,stroke:#166534,stroke-width:2px,color:#14532d
+  class FIX fix
+```
+
 ## QoS classes: who is evicted first
 
 Kubernetes assigns each Pod a **QoS class** automatically. There is no `qosClass` field; the class is inferred from the containers' CPU and memory requests and limits:
@@ -93,6 +103,13 @@ The QoS class matters when the **node** runs low on memory, which is different f
 
 ```bash
 kubectl get pod order-service-6c8f9b7d4-x2k9p -o jsonpath='{.status.qosClass}'
+```
+
+```mermaid
+flowchart TD
+  PRESS["Node memory pressure"] --> BE["1. BestEffort evicted first<br/>(no requests or limits)"]
+  BE --> BU["2. Burstable evicted next<br/>(requests < limits or partial)"]
+  BU --> GU["3. Guaranteed evicted last<br/>(requests = limits for CPU & memory)"]
 ```
 
 ## Recap

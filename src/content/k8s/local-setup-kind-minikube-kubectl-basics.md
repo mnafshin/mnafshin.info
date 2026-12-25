@@ -44,6 +44,15 @@ kubectl config use-context kind-kubeplained
 
 One glance at `current-context` prevents you from accidentally applying a local experiment to a shared cluster.
 
+```mermaid
+flowchart TD
+  KC["~/.kube/config"] --> CTX["Active context<br/>(kind-kubeplained)"]
+  CTX --> CL["Cluster<br/>API server URL + CA"]
+  CTX --> US["User<br/>client cert / token"]
+  CTX --> NS["Namespace<br/>(default)"]
+  CL --> API["Target cluster<br/>kube-apiserver"]
+```
+
 ## Creating a cluster and loading `order-service`
 
 Let us bring up a fresh local cluster with `kind` for our running `order-service` Spring Boot example from [Containers, Images and Why We Need Orchestration](/k8s/containers-images-and-orchestration/):
@@ -62,6 +71,15 @@ kind load docker-image order-service:1.0.0 --name kubeplained
 ```
 
 (On `minikube`, the equivalent command is `minikube image load order-service:1.0.0`.) Using a specific version tag instead of `:latest` also stops Kubernetes from trying to pull from a remote registry by default.
+
+```mermaid
+flowchart TD
+  DEV["Laptop Docker daemon<br/>order-service:1.0.0"]
+  DEV -->|"not visible inside node"| KIND["kind node runtime<br/>tries remote pull -> ImagePullBackOff"]
+  KIND -.-> FIX["Fix: kind load docker-image<br/>order-service:1.0.0 --name kubeplained<br/>(or minikube image load)"]
+  classDef fix fill:#dcfce7,stroke:#166534,stroke-width:2px,color:#14532d
+  class FIX fix
+```
 
 ## Five everyday `kubectl` commands
 

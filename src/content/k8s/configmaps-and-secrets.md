@@ -104,6 +104,14 @@ Notice how cleanly this pairs with Spring Boot. Pointing `spring.config.import` 
 
 Unlike environment variables, Kubernetes automatically refreshes mounted ConfigMap and Secret files after a short kubelet sync delay—with two catches. First, **if you mount a single key using `subPath`, Kubernetes will never update that file** until the Pod restarts. Second, even when the file on disk updates, most backend apps read configuration once at startup and still need either a reload mechanism or a clean restart to apply the change.
 
+```mermaid
+flowchart TD
+  CM["ConfigMap / Secret<br/>updated in cluster"]
+  CM --> ENV["env / envFrom<br/>read at startup only<br/>(stale until Pod restarts)"]
+  CM --> VOL["Mounted volume files<br/>kubelet refreshes on disk<br/>(unless subPath is used)"]
+  VOL --> APP["App still needs reload<br/>or restart to apply"]
+```
+
 ## Updating configuration cleanly without drift
 
 Editing a live ConfigMap in place looks convenient, but it creates silent drift: existing Pods using environment variables keep yesterday's values, while newly scheduled Pods pick up today's.
@@ -112,6 +120,12 @@ In real clusters, backend teams avoid drift with two habits:
 
 - **Mark objects `immutable: true`:** Once a ConfigMap or Secret is marked immutable, Kubernetes rejects in-place edits and stops watching it for changes, which protects you from accidental outages and lowers API server load.
 - **Roll the Deployment on every config change:** Instead of editing `order-service-config`, create a new versioned object (such as `order-service-config-v2`) and point the [Deployment](/k8s/deployments-replicasets-rolling-updates-and-rollback/) at it. Because the Pod template changes, Kubernetes performs a controlled rolling update—and if the new config breaks startup, you can roll back cleanly. (Tools like Kustomize's `configMapGenerator` and Helm automate this name-hashing pattern; we will cover them later in the series.) If you do edit a mutable ConfigMap in development, run `kubectl rollout restart deployment/order-service` so every Pod restarts with the same settings.
+
+Walk through how an in-place ConfigMap edit causes silent drift between replicas, then run **With fix** to see an immutable versioned rollout:
+
+```stepwalk
+k8s-config-drift
+```
 
 ## Recap
 

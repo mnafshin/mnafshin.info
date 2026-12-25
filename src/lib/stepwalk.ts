@@ -9,6 +9,7 @@ import { sd08Scenarios } from './stepwalk/sd08';
 import { sd10Scenarios } from './stepwalk/sd10';
 import { sd11Scenarios } from './stepwalk/sd11';
 import { sd13Scenarios } from './stepwalk/sd13';
+import { k8sScenarios } from './stepwalk/k8s';
 
 type HastNode = {
   type: string;
@@ -31,6 +32,7 @@ export const scenarios: Record<string, Scenario> = {
   ...sd10Scenarios,
   ...sd11Scenarios,
   ...sd13Scenarios,
+  ...k8sScenarios,
   producer: {
     id: 'producer',
     title: 'Producer retries overtaking newer batches',
@@ -641,20 +643,28 @@ function renderScenario(scenario: Scenario): HastNode {
       ]),
       el('div', { className: ['sw-controls'], hidden: true }, controls),
       ...scenario.paths.map((path) => renderPath(path, multi)),
-      el('div', { className: ['sw-fix'] }, [
-        el('span', { className: ['sw-fix-badge'] }, [text('Fix')]),
-        el('p', { className: ['sw-fix-text'] }, [text(scenario.fix)]),
-        el(
-          'button',
-          {
-            type: 'button',
-            className: ['sw-btn', 'sw-fix-run'],
-            'data-sw-path-btn': 'fixed',
-            'data-sw-run-fix': '',
-          },
-          [text('▶ Run with fix')],
-        ),
-      ]),
+      ...(scenario.fix
+        ? [
+            el('div', { className: ['sw-fix'] }, [
+              el('span', { className: ['sw-fix-badge'] }, [text('Fix')]),
+              el('p', { className: ['sw-fix-text'] }, [text(scenario.fix)]),
+              ...(scenario.paths.some((p) => p.id === 'fixed')
+                ? [
+                    el(
+                      'button',
+                      {
+                        type: 'button',
+                        className: ['sw-btn', 'sw-fix-run'],
+                        'data-sw-path-btn': 'fixed',
+                        'data-sw-run-fix': '',
+                      },
+                      [text('▶ Run with fix')],
+                    ),
+                  ]
+                : []),
+            ]),
+          ]
+        : []),
     ],
   );
 }

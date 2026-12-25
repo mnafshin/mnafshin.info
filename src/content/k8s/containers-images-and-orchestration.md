@@ -61,6 +61,17 @@ A tag is only a label, and on most registries labels can move: someone can push 
 
 This makes the image an immutable artifact. You build it once, and the same bytes go to test and production. What differs between environments, such as the database URL or the Spring profile, is passed in when the container starts, for example as environment variables. Rolling back means starting the previous image again.
 
+The diagram below traces `order-service` from a Dockerfile through cached image layers and a registry digest to containers running across nodes:
+
+```mermaid
+flowchart TD
+  DF["Dockerfile<br/>FROM temurin:25-jre + COPY app.jar"]
+  DF --> LAYERS["Image layers (read-only)<br/>Base OS + JRE (cached)<br/>+ order-service.jar (rebuilt)"]
+  LAYERS --> REG["Container registry<br/>order-service:1.4.0<br/>@sha256:immutable-digest"]
+  REG --> N1["Node 1<br/>order-service container"]
+  REG --> N2["Node 2<br/>order-service container"]
+```
+
 Choosing a trustworthy base image, scanning and signing belong to container security, which the SecurityPlained section will cover.
 
 ## Many containers need an orchestrator
