@@ -75,6 +75,10 @@ The outbox fixes lost events and phantom events, but it does **not** give you ex
 
 An outbox plus relay therefore gives you **at-least-once delivery**. Every committed order reaches Kafka, and rolled-back orders never appear, yet downstream services will still see rare repeats. Putting the outbox `event_id` in the message headers lets consumers spot and ignore duplicates. We cover delivery guarantees and partition order in **SD06**, and idempotent consumers in **SD07**.
 
+```stepwalk
+sd05-relay-at-least-once
+```
+
 ## Standardizing the outbox across 40 teams
 
 If forty product teams each invent their own outbox table and relay script, operations break down fast. A platform team avoids that mess by turning the outbox into a paved road:

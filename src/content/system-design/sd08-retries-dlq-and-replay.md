@@ -40,6 +40,10 @@ With **non-blocking retries**, the consumer moves the failed event off the main 
 
 Non-blocking retries protect throughput, but they weaken order. While `OrderAccepted` waits in `orders.retry.1m`, a new `OrderCancelled` for the same order can land on the main topic and run first. Pick blocking retries when strict per-key order beats speed. Pick non-blocking retries when real-time SLA matters more and Booking can guard against out-of-order states (for example, with a version check).
 
+```stepwalk
+sd08-retry-topic-race
+```
+
 ```mermaid
 flowchart TD
   Main["orders.events<br/>(main topic)"] --> C["Booking Consumer"]

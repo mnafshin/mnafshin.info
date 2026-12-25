@@ -44,6 +44,10 @@ Modern pipelines solve this with **incremental (watermarked) snapshots**, made p
 
 If a live update changes a row inside the current chunk window, the watermark tells the connector to keep the newer live event and drop the stale snapshot row. You can pause, resume, or re-run chunks without locking out live trades.
 
+```stepwalk
+sd11-cdc-watermark
+```
+
 On the sink side, make every loader **idempotent** ([SD07](/system-design/sd07-idempotency-end-to-end/)). Upsert by primary key and check a source commit position (such as the WAL LSN or row version) so a resumed backfill never writes duplicates or overwrites a newer row with older history. Deep online DDL and table-locking mechanics stay on the Database channel; here we focus on the cross-service integration contract.
 
 ```mermaid

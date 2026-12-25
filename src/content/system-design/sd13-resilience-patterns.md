@@ -26,6 +26,10 @@ Three rules keep synchronous retries safe (async consumer retries and dead-lette
 - **Cap tries and add backoff with jitter:** allow only one or two retries at one layer—usually near the edge. Add random jitter to the wait time so stalled callers do not wake up at the same instant.
 - **Set a retry budget:** keep retries under a small share of traffic—Google SRE uses a 10% cap per client. Once that budget runs out, stop retrying and fail fast.
 
+```stepwalk
+sd13-retry-storm
+```
+
 ## Circuit breakers: fail fast when a peer is down
 
 When Risk fails half its calls, retrying every order wastes threads and keeps Risk from healing. A **circuit breaker** watches recent call results and cuts off traffic to a sick peer on its own.
@@ -35,6 +39,10 @@ It moves through three states:
 - **Closed:** traffic flows as usual while the breaker tracks error rates and slow calls in a sliding window.
 - **Open:** once errors pass a threshold (such as 50% over 20 calls), the breaker trips. New calls fail fast in under a millisecond without touching Risk, returning a clear error or a safe fallback.
 - **Half-Open:** after a cool-down pause, the breaker sends a few test calls. If they pass, it closes; if they fail, it opens again.
+
+```stepwalk
+sd13-circuit-breaker
+```
 
 ## Bulkheads: keep failure inside one pool
 
