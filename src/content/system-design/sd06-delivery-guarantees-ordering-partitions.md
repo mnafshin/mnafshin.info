@@ -69,10 +69,16 @@ A partition key only guarantees order **inside the broker's log**. Order can sti
 
 ```mermaid
 flowchart TD
-  P["1. Before the log: Producer retry<br/>Batch 1 (Accepted) fails and retries after Batch 2 (Filled)<br/>Fix: enable.idempotence=true"]
-  P --> LOG["Broker Partition 0 (ordered)<br/>1. Order-42 Accepted  ->  2. Order-42 Filled"]
-  LOG --> T["2. After the log: Unordered thread pool<br/>Thread B finishes Filled before Thread A finishes Accepted<br/>Fix: 1 thread per partition or shard by orderId"]
+  P["1. Before the log: Producer retry<br/>Batch 1 (Accepted) fails and retries after Batch 2 (Filled)"]
+  P --> LOG
+  P -.-> PF["Fix: enable.idempotence=true<br/>(retries stay in send order)"]
+  LOG["Broker Partition 0 (ordered)<br/>1. Order-42 Accepted  ->  2. Order-42 Filled"]
+  LOG --> T["2. After the log: Unordered thread pool<br/>Thread B finishes Filled before Thread A finishes Accepted"]
   LOG --> R["3. After the log: Consumer retry trap (Accepted fails)<br/>Skip to retry topic -> Filled runs on stale state<br/>Pause partition -> blocks Order-99 (head-of-line)"]
+  T -.-> TF["Fix: 1 thread per partition<br/>or shard by orderId"]
+  R -.-> RF["Fix: retry topic plus a<br/>version check on replay<br/>(see SD08)"]
+  classDef fix fill:#dcfce7,stroke:#166534,stroke-width:2px,color:#14532d
+  class PF,TF,RF fix
 ```
 
 ### 1. Producer retries overtaking newer batches

@@ -3813,3 +3813,84 @@ html.dark .stepwalk {
     display: block !important;
   }
 }
+
+/* Separate Fix box under each step-by-step walkthrough. */
+.stepwalk .sw-fix {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 2px solid #166534;
+  border-radius: 0.55rem;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+html.dark .stepwalk .sw-fix {
+  border-color: #4ade80;
+  background: #14532d;
+  color: #dcfce7;
+}
+
+.stepwalk .sw-fix-badge {
+  flex: 0 0 auto;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  background: #166534;
+  color: #f0fdf4;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+html.dark .stepwalk .sw-fix-badge {
+  background: #4ade80;
+  color: #052e16;
+}
+
+.stepwalk .sw-fix-text {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.stepwalk .sw-fix {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stepwalk .sw-fix-text {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.stepwalk .sw-fix-run {
+  flex: 0 0 auto;
+  margin-left: auto;
+  border-color: #166534;
+  background: #166534;
+  color: #f0fdf4;
+}
+
+html.dark .stepwalk .sw-fix-run {
+  border-color: #4ade80;
+  background: #4ade80;
+  color: #052e16;
+}
+
+.stepwalk:not(.is-enhanced) .sw-fix-run,
+.stepwalk .sw-fix-run[hidden] {
+  display: none;
+}
+
+.stepwalk .sw-paths .sw-path-btn[data-sw-path-btn="fixed"] {
+  border-color: #166534;
+}
+
+html.dark .stepwalk .sw-paths .sw-path-btn[data-sw-path-btn="fixed"] {
+  border-color: #4ade80;
+}
