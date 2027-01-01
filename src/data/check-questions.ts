@@ -3277,6 +3277,646 @@ export const CHECK_QUESTIONS: Record<string, CheckQuestion[]> = {
         'The article says so: every step ran on a Linux box, the debug step used the attach test from Part 7, and macOS and Windows were not tested.',
     },
   ],
+  'db/13-soft-delete': [
+    {
+      prompt: 'What does a soft delete do to a product row?',
+      choices: [
+        'Removes the row and cascades to order items',
+        'Sets deleted_at and keeps the row so history and references remain',
+        'Moves the row to another database',
+      ],
+      answer: 1,
+      explain: 'Soft delete marks the row. The row and its key stay, so past order lines can still point at it.',
+    },
+    {
+      prompt: 'Why add a partial unique index on sku WHERE deleted_at IS NULL?',
+      choices: [
+        'So deleted rows can never be read',
+        'So a live SKU stays unique while a soft-deleted SKU can be reused',
+        'So PostgreSQL skips the primary key',
+      ],
+      answer: 1,
+      explain: 'A table-wide unique rule still sees the hidden row. The partial index covers only live rows.',
+    },
+    {
+      prompt: 'Is setting deleted_at the same as erasing personal data?',
+      choices: [
+        'Yes, hidden rows are gone from backups',
+        'No, the row remains until a retention job hard-deletes it',
+        'Yes, if the query filter is in a view',
+      ],
+      answer: 1,
+      explain: 'Soft delete hides the row. Erasure needs a real delete after retention rules allow it.',
+    },
+  ],
+  'db/14-multi-tenant-data': [
+    {
+      prompt: 'Why is SELECT ... FROM orders WHERE order_id = 42 unsafe in a shared tenant table?',
+      choices: [
+        'order_id is never unique',
+        'The id can belong to another tenant, so the lookup must also include tenant_id',
+        'PostgreSQL ignores primary keys on shared tables',
+      ],
+      answer: 1,
+      explain: 'Ids are unique, but uniqueness does not prove the caller owns the row.',
+    },
+    {
+      prompt: 'Where should the application take tenant_id from?',
+      choices: [
+        'From a field in the request body',
+        'From the signed-in session or token',
+        'From the order id prefix',
+      ],
+      answer: 1,
+      explain: 'A client-supplied tenant field can be changed. The session is the authority.',
+    },
+    {
+      prompt: 'Tenant 7 asks for an order that belongs to tenant 9. What should the API return?',
+      choices: [
+        '403, so the caller knows the order exists',
+        '200 with an empty body',
+        '404, so the response does not confirm the other tenant\'s row',
+      ],
+      answer: 2,
+      explain: '404 covers both a missing order and an order this tenant does not own.',
+    },
+  ],
+  'db/15-postgresql-row-level-security': [
+    {
+      prompt: 'What does a row-level security policy add?',
+      choices: [
+        'A second database',
+        'A condition PostgreSQL applies so a role sees only allowed rows',
+        'An automatic tenant_id column',
+      ],
+      answer: 1,
+      explain: 'RLS filters rows. The application still has to set which tenant the transaction is for.',
+    },
+    {
+      prompt: 'Why use SET LOCAL for app.tenant_id?',
+      choices: [
+        'It lasts for the whole pooled connection',
+        'It lasts only for the current transaction, so the next request cannot inherit it',
+        'It disables row-level security',
+      ],
+      answer: 1,
+      explain: 'Pooled connections are reused. A session setting can leak to the next borrower.',
+    },
+    {
+      prompt: 'The web app connects as the role that owns the orders table. What happens to RLS by default?',
+      choices: [
+        'The owner bypasses the policy',
+        'The owner is always forced through the policy',
+        'PostgreSQL refuses the connection',
+      ],
+      answer: 0,
+      explain: 'Table owners bypass RLS unless FORCE ROW LEVEL SECURITY is set. The app should use a non-owner role.',
+    },
+  ],
+  'db/16-tenant-backfill': [
+    {
+      prompt: 'What is the safe first schema step when adding tenant_id to a live orders table?',
+      choices: [
+        'Add tenant_id as NOT NULL immediately',
+        'Add tenant_id as a nullable column, then backfill',
+        'Drop the table and recreate it',
+      ],
+      answer: 1,
+      explain: 'A nullable column lets old and new writers overlap while rows are filled.',
+    },
+    {
+      prompt: 'Why backfill in small batches?',
+      choices: [
+        'PostgreSQL cannot update more than 1000 rows',
+        'One huge update can hold locks and keep a long transaction open',
+        'Flyway rejects updates without LIMIT',
+      ],
+      answer: 1,
+      explain: 'Small committed batches keep locks short so normal traffic can continue.',
+    },
+    {
+      prompt: 'When is it safe to set tenant_id NOT NULL?',
+      choices: [
+        'Before the backfill starts',
+        'After a count shows no NULL rows remain and writers already send tenant_id',
+        'Only after sharding the table',
+      ],
+      answer: 1,
+      explain: 'The constraint should match data that is already complete.',
+    },
+  ],
+  'db/17-outbox-table-mechanics': [
+    {
+      prompt: 'When is the outbox row inserted?',
+      choices: [
+        'After the broker acknowledges the event',
+        'In the same transaction as the business change',
+        'By the consumer, after it processes the event',
+      ],
+      answer: 1,
+      explain: 'The order and the outbox row commit or roll back together.',
+    },
+    {
+      prompt: 'Why index outbox rows WHERE published_at IS NULL?',
+      choices: [
+        'Published rows are the ones the relay must scan',
+        'The relay repeatedly looks for unpublished rows, which become the minority',
+        'PostgreSQL requires a partial index on every uuid',
+      ],
+      answer: 1,
+      explain: 'A partial index stays small as published history grows.',
+    },
+    {
+      prompt: 'The broker accepted the event and the relay crashed before setting published_at. What should consumers expect?',
+      choices: [
+        'The event can be published again, so consumers must tolerate duplicates',
+        'PostgreSQL rolls back the broker write',
+        'The outbox row is deleted automatically',
+      ],
+      answer: 0,
+      explain: 'Publish and the published_at update are not one atomic action.',
+    },
+  ],
+  'db/18-integration-testing-real-database': [
+    {
+      prompt: 'Why run the shop database tests on PostgreSQL rather than only on an in-memory substitute?',
+      choices: [
+        'PostgreSQL tests do not need migrations',
+        'Constraints, locking, partial indexes, and error codes differ from a stand-in engine',
+        'H2 cannot store text',
+      ],
+      answer: 1,
+      explain: 'The test should exercise the engine production uses.',
+    },
+    {
+      prompt: 'What should a tenant-isolation test assert?',
+      choices: [
+        'Only that the HTTP call returned 200',
+        'That tenant 7 cannot read tenant 9\'s order, including the API 404',
+        'That Redis contains the order',
+      ],
+      answer: 1,
+      explain: 'A success status can hide a query that forgot tenant_id.',
+    },
+    {
+      prompt: 'When is a rolled-back test transaction a poor fit?',
+      choices: [
+        'When the test checks a foreign-key error',
+        'When the test depends on another connection seeing a committed row',
+        'When the test inserts one customer',
+      ],
+      answer: 1,
+      explain: 'Uncommitted rows are invisible to other connections.',
+    },
+  ],
+  'db/19-logical-replication-cdc': [
+    {
+      prompt: 'What does logical replication send to a subscriber?',
+      choices: [
+        'Raw disk pages only',
+        'Decoded row changes such as inserts, updates, and deletes',
+        'Only a nightly dump',
+      ],
+      answer: 1,
+      explain: 'Logical decoding turns WAL into row changes.',
+    },
+    {
+      prompt: 'Why is an abandoned replication slot dangerous?',
+      choices: [
+        'It deletes the primary key',
+        'The primary retains WAL the slot still needs, and disk can fill',
+        'It disables all indexes',
+      ],
+      answer: 1,
+      explain: 'A slot is a bookmark. If nobody consumes it, WAL is kept.',
+    },
+    {
+      prompt: 'A table has no primary key and no other replica identity. What fails?',
+      choices: [
+        'Inserts cannot be stored',
+        'Logical updates and deletes cannot identify the row',
+        'SELECT statements stop working',
+      ],
+      answer: 1,
+      explain: 'Replica identity, usually the primary key, identifies the changed row.',
+    },
+  ],
+  'db/20-redis-cache-and-consistency': [
+    {
+      prompt: 'In cache-aside, when should the application delete the cached key after a price change?',
+      choices: [
+        'Before the database transaction starts',
+        'After the database commit',
+        'Only when Redis restarts',
+      ],
+      answer: 1,
+      explain: 'Deleting before commit lets another request refill the cache from the old committed row.',
+    },
+    {
+      prompt: 'What stays the source of truth for an order?',
+      choices: [
+        'Redis, because it is faster',
+        'PostgreSQL',
+        'The TTL value',
+      ],
+      answer: 1,
+      explain: 'The cache is a recent copy. The database remains authoritative.',
+    },
+    {
+      prompt: 'Why is a Redis lock not the same as SELECT ... FOR UPDATE?',
+      choices: [
+        'Redis cannot store keys',
+        'A Redis lock is a lease that can expire while the worker is still running',
+        'PostgreSQL locks always expire after 10 seconds',
+      ],
+      answer: 1,
+      explain: 'Database locks follow the transaction. A Redis lock is time-bounded coordination.',
+    },
+  ],
+  'db/21-replication-replicas-partitioning-sharding': [
+    {
+      prompt: 'A customer updates an address and immediately reads it from an asynchronous replica. What can happen?',
+      choices: [
+        'The replica always has the new address',
+        'The read can still see the old address until the replica replays the commit',
+        'The primary rolls back the update',
+      ],
+      answer: 1,
+      explain: 'Asynchronous replication can lag. Read-your-writes traffic should use the primary.',
+    },
+    {
+      prompt: 'Why must a partitioned orders table include placed_at in the primary key if it is partitioned by placed_at?',
+      choices: [
+        'PostgreSQL requires the partition key in primary and unique keys',
+        'Timestamps cannot be stored otherwise',
+        'Replicas refuse tables without that key',
+      ],
+      answer: 0,
+      explain: 'Unique constraints on a partitioned table must include the partition key.',
+    },
+    {
+      prompt: 'What does sharding add that partitioning does not?',
+      choices: [
+        'A second copy of every row on one server',
+        'A split of rows across database servers by a shard key',
+        'Automatic backups',
+      ],
+      answer: 1,
+      explain: 'Partitioning stays on one server. Sharding places rows on different servers.',
+    },
+  ],
+  'db/22-nosql-families': [
+    {
+      prompt: 'Which store fits a lookup that already knows the key, such as a session id?',
+      choices: [
+        'A graph store',
+        'A key-value store',
+        'A wide-column store designed for a different query',
+      ],
+      answer: 1,
+      explain: 'Key-value stores return a value for a known key.',
+    },
+    {
+      prompt: 'When should the shop keep PostgreSQL as the system of record?',
+      choices: [
+        'Only when there are no foreign keys',
+        'When orders, customers, and products share facts that constraints must protect',
+        'Only after sharding',
+      ],
+      answer: 1,
+      explain: 'Relational data with shared facts and rules fits PostgreSQL.',
+    },
+    {
+      prompt: 'Why is a wide-column store a poor default for ad hoc reporting?',
+      choices: [
+        'It cannot store numbers',
+        'Tables are designed around known queries, and an unplanned query may be impractical',
+        'It always requires Redis',
+      ],
+      answer: 1,
+      explain: 'The access pattern has to be designed in advance.',
+    },
+  ],
+  'k8s/autoscaling-hpa-and-cluster-autoscaler': [
+    {
+      prompt: 'What does CPU utilization in an HPA compare against?',
+      choices: [
+        'The CPU limit only',
+        'The CPU request',
+        'The node\'s total CPU, ignoring requests',
+      ],
+      answer: 1,
+      explain: 'Resource utilization for the HPA is measured against the request.',
+    },
+    {
+      prompt: 'The HPA raises replicas to 12, and the new Pods stay Pending because nodes are full. What should add capacity?',
+      choices: [
+        'The HPA, by deleting old Pods',
+        'The Cluster Autoscaler, because Pods cannot be scheduled',
+        'A liveness probe',
+      ],
+      answer: 1,
+      explain: 'The Cluster Autoscaler reacts to unschedulable Pods, not to CPU percentage inside running Pods.',
+    },
+    {
+      prompt: 'Why is memory a weak HPA signal for a JVM service?',
+      choices: [
+        'Kubernetes cannot measure memory',
+        'The heap often stays grown after traffic falls, so utilization does not follow load',
+        'Memory requests are ignored by the scheduler',
+      ],
+      answer: 1,
+      explain: 'JVM memory does not drop just because request traffic drops.',
+    },
+  ],
+  'k8s/storage-pv-pvc-and-statefulsets': [
+    {
+      prompt: 'What does a PersistentVolumeClaim do?',
+      choices: [
+        'It names a specific disk on one node',
+        'It requests storage, which then binds to a PersistentVolume',
+        'It restarts the Pod',
+      ],
+      answer: 1,
+      explain: 'The claim is the request. The volume is the storage that binds to it.',
+    },
+    {
+      prompt: 'Why use a StatefulSet for the shop database rather than a Deployment?',
+      choices: [
+        'StatefulSets cannot mount volumes',
+        'Each database Pod needs a stable name and its own claim',
+        'Deployments cannot run PostgreSQL images',
+      ],
+      answer: 1,
+      explain: 'A Deployment treats Pods as interchangeable. A database member needs stable identity and storage.',
+    },
+    {
+      prompt: 'What does ReadWriteOnce usually mean?',
+      choices: [
+        'Every node can write the volume at once',
+        'The volume can be mounted read-write by a single node',
+        'The volume is read-only',
+      ],
+      answer: 1,
+      explain: 'ReadWriteOnce is the usual mode for one database Pod.',
+    },
+  ],
+  'k8s/jobs-and-cronjobs': [
+    {
+      prompt: 'Which restartPolicy is valid for a Job Pod?',
+      choices: [
+        'Always',
+        'OnFailure',
+        'UnlessStopped',
+      ],
+      answer: 1,
+      explain: 'Jobs use OnFailure or Never. Always is for long-running services.',
+    },
+    {
+      prompt: 'What does concurrencyPolicy: Forbid do on a CronJob?',
+      choices: [
+        'It deletes failed Jobs immediately',
+        'It skips a new run if the previous Job is still running',
+        'It runs the Job on every node',
+      ],
+      answer: 1,
+      explain: 'Forbid avoids overlapping runs of a job that updates orders.',
+    },
+    {
+      prompt: 'A Job retries after a failure. What must the expire-unpaid task do?',
+      choices: [
+        'Assume it runs only once',
+        'Be safe to run again, changing only orders that are still unpaid',
+        'Disable the backoff limit',
+      ],
+      answer: 1,
+      explain: 'Retries repeat the work. The task must tolerate that.',
+    },
+  ],
+  'security/cross-site-scripting-and-output-encoding': [
+    {
+      prompt: 'When does XSS happen in TeamNotes?',
+      choices: [
+        'When a note is stored as the user typed it',
+        'When untrusted note text is written into a page as HTML or script',
+        'When a teammate signs in',
+      ],
+      answer: 1,
+      explain: 'The bug is treating untrusted text as code in the browser.',
+    },
+    {
+      prompt: 'What should a plain-text note use when it is shown in HTML?',
+      choices: [
+        'innerHTML, so line breaks look nicer',
+        'HTML encoding or textContent, so the browser shows characters',
+        'A script block built from the note',
+      ],
+      answer: 1,
+      explain: 'Text APIs and template encoding keep the note as text.',
+    },
+    {
+      prompt: 'Does a Content Security Policy replace output encoding?',
+      choices: [
+        'Yes, if the policy is report-only',
+        'No, CSP is a second layer',
+        'Yes, for signed-in users',
+      ],
+      answer: 1,
+      explain: 'Encoding is the primary fix. CSP limits what a remaining bug can do.',
+    },
+  ],
+  'security/csp-security-headers-and-sri': [
+    {
+      prompt: 'What does script-src \'self\' do?',
+      choices: [
+        'It allows any inline script',
+        'It allows script files from TeamNotes and does not allow inline script',
+        'It disables HTTPS',
+      ],
+      answer: 1,
+      explain: 'self allows same-origin script files. Inline script needs a nonce or hash, not a silent default.',
+    },
+    {
+      prompt: 'Why start a new CSP with Content-Security-Policy-Report-Only?',
+      choices: [
+        'Report-only encrypts the page',
+        'The browser reports violations without blocking yet, so the team can fix them',
+        'It replaces output encoding',
+      ],
+      answer: 1,
+      explain: 'Report-only is a rehearsal before enforcement.',
+    },
+    {
+      prompt: 'What does Subresource Integrity check?',
+      choices: [
+        'That the user is signed in',
+        'That a loaded script or stylesheet matches the expected hash',
+        'That the database query used tenant_id',
+      ],
+      answer: 1,
+      explain: 'If the file contents change, the hash fails and the browser refuses the file.',
+    },
+  ],
+  'terms/neural-network': [
+    {
+      prompt: 'What does a neural network adjust while it learns?',
+      choices: [
+        'The training examples themselves',
+        'Its weights',
+        'The user\'s question',
+      ],
+      answer: 1,
+      explain: 'Training nudges weights. The examples are the input to that process.',
+    },
+    {
+      prompt: 'What is inference?',
+      choices: [
+        'Changing the weights from a new chat',
+        'Running the trained network on a new input without changing the weights',
+        'Deleting old layers',
+      ],
+      answer: 1,
+      explain: 'Inference uses the frozen weights to produce an output.',
+    },
+    {
+      prompt: 'Why does a network need an activation step?',
+      choices: [
+        'To store facts in a table',
+        'Without it, stacked layers collapse into one linear formula',
+        'To connect to the internet',
+      ],
+      answer: 1,
+      explain: 'The non-linear step is what lets layers learn more complicated patterns.',
+    },
+  ],
+  'terms/training-vs-inference': [
+    {
+      prompt: 'What changes during training?',
+      choices: [
+        'Only the chat window',
+        'The model\'s weights',
+        'The user\'s password',
+      ],
+      answer: 1,
+      explain: 'Training adjusts weights from examples.',
+    },
+    {
+      prompt: 'Does a chat reply, by itself, retrain the model?',
+      choices: [
+        'Yes, every answer updates the weights',
+        'No, answering is inference; the weights stay fixed during that call',
+        'Only if the answer is long',
+      ],
+      answer: 1,
+      explain: 'A product might save chats for later training, but the reply itself is inference.',
+    },
+    {
+      prompt: 'You want the model to read a new company policy right now, without retraining. What do you change?',
+      choices: [
+        'The saved weights',
+        'The input around inference, such as the prompt or retrieved documents',
+        'The activation function by hand',
+      ],
+      answer: 1,
+      explain: 'Inference-time inputs can change what the model reads. The base weights change only with more training.',
+    },
+  ],
+  'spring/actuator-health-metrics-and-tracing': [
+    {
+      prompt: 'Which Actuator endpoint is exposed over HTTP by default?',
+      choices: [
+        'env',
+        'health',
+        'beans',
+      ],
+      answer: 1,
+      explain: 'Only health is exposed on the web by default.',
+    },
+    {
+      prompt: 'A required database is down. Which probe should stop traffic to the instance?',
+      choices: [
+        'Liveness, so Kubernetes restarts the process in a loop',
+        'Readiness, so the instance stops receiving traffic while it cannot serve',
+        'Neither, probes ignore dependencies',
+      ],
+      answer: 1,
+      explain: 'A dependency outage belongs in readiness. Liveness is for a stuck process that a restart can fix.',
+    },
+    {
+      prompt: 'What does Micrometer do?',
+      choices: [
+        'It replaces Spring Security',
+        'It records metrics through a common facade so a registry can export them',
+        'It builds the container image',
+      ],
+      answer: 1,
+      explain: 'Micrometer is the metrics facade used by Actuator.',
+    },
+  ],
+  'system-design/sd14-read-models-and-cqrs': [
+    {
+      prompt: 'What does CQRS separate?',
+      choices: [
+        'Two copies of the same write',
+        'The model that changes data from the model that reads it',
+        'REST from gRPC',
+      ],
+      answer: 1,
+      explain: 'The write model protects rules. The read model is shaped for queries.',
+    },
+    {
+      prompt: 'Why should Order Intake avoid writing Postgres and the search index in the same request?',
+      choices: [
+        'Search indexes cannot store versions',
+        'That is a dual write: one side can succeed and the other fail',
+        'Kafka refuses search documents',
+      ],
+      answer: 1,
+      explain: 'Feed the read model from the outbox and event stream instead.',
+    },
+    {
+      prompt: 'A projector sees an older order event after a newer one. What stops the document from moving backwards?',
+      choices: [
+        'Deleting the search index',
+        'A version check, such as Elasticsearch external versioning',
+        'Turning off the relay',
+      ],
+      answer: 1,
+      explain: 'The write succeeds only when the event version is newer than the stored version.',
+    },
+  ],
+  'system-design/sd15-four-ids-and-distributed-tracing': [
+    {
+      prompt: 'Which ID answers "whose data is this?"',
+      choices: [
+        'Request id',
+        'Tenant id',
+        'Span id',
+      ],
+      answer: 1,
+      explain: 'The tenant id is the data boundary. It comes from the session.',
+    },
+    {
+      prompt: 'Which ID follows one distributed operation across Order Intake and Risk?',
+      choices: [
+        'Correlation id only',
+        'Trace id',
+        'Tenant id',
+      ],
+      answer: 1,
+      explain: 'The trace id is carried in trace context. Each service still creates its own request id.',
+    },
+    {
+      prompt: 'Why also keep a correlation id?',
+      choices: [
+        'It replaces authentication',
+        'Async steps such as the outbox relay may be separate traces and still belong to one business flow',
+        'It encrypts the trace header',
+      ],
+      answer: 1,
+      explain: 'A business conversation can span more than one trace.',
+    },
+  ],
 };
 
 export function questionsFor(section: string, id: string): CheckQuestion[] | undefined {
