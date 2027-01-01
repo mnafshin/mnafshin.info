@@ -335,6 +335,24 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'A Spring Security session setting that prevents creating or using HTTP sessions, requiring every API request to authenticate itself with credentials such as a Bearer JWT.',
     },
+    {
+      term: 'Micrometer',
+      articleId: 'actuator-health-metrics-and-tracing',
+      definition:
+        'The metrics facade Spring Boot Actuator uses. Application meters are recorded once and exported by a registry such as Prometheus.',
+    },
+    {
+      term: 'Health endpoint',
+      articleId: 'actuator-health-metrics-and-tracing',
+      definition:
+        'The Actuator endpoint at /actuator/health. It is the only Actuator endpoint exposed over HTTP by default.',
+    },
+    {
+      term: 'OpenTelemetry starter',
+      articleId: 'actuator-health-metrics-and-tracing',
+      definition:
+        'spring-boot-starter-opentelemetry, which lets a Boot application export traces to a collector.',
+    },
   ],
   security: [
     { term: 'Asset', articleId: 'what-secure-software-means', definition: 'Something worth protecting in the software, such as a team\'s notes or a user\'s login.' },
@@ -391,6 +409,36 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
     { term: 'CORS (Cross-Origin Resource Sharing)', articleId: 'same-origin-policy-cors-and-csrf', definition: 'A set of HTTP response headers, such as Access-Control-Allow-Origin, by which a server lets chosen other origins read its responses; a controlled relaxation of the same-origin policy, not an access-control or CSRF defense.' },
     { term: 'CSRF (Cross-Site Request Forgery)', articleId: 'same-origin-policy-cors-and-csrf', definition: 'A forged request from another site that makes a signed-in user\'s browser send a state-changing request, with the user\'s cookies attached, that the user did not intend.' },
     { term: 'CSRF token', articleId: 'same-origin-policy-cors-and-csrf', definition: 'A random, unguessable value tied to the user\'s session that the server puts in its own forms or expects in a custom header and checks on state-changing requests, so another site cannot forge them.' },
+    {
+      term: 'Cross-site scripting',
+      articleId: 'cross-site-scripting-and-output-encoding',
+      definition:
+        'A flaw where untrusted text is written into a page so the browser treats it as HTML or script.',
+    },
+    {
+      term: 'HTML encoding',
+      articleId: 'cross-site-scripting-and-output-encoding',
+      definition:
+        'Rewriting special characters so the browser shows them as text instead of treating them as markup.',
+    },
+    {
+      term: 'Content Security Policy',
+      articleId: 'csp-security-headers-and-sri',
+      definition:
+        'A response header that tells the browser which sources of script, style, and other content a page may use.',
+    },
+    {
+      term: 'Subresource Integrity',
+      articleId: 'csp-security-headers-and-sri',
+      definition:
+        'A hash on a script or stylesheet tag so the browser refuses the file if its contents do not match.',
+    },
+    {
+      term: 'HSTS',
+      articleId: 'csp-security-headers-and-sri',
+      definition:
+        'The Strict-Transport-Security header, which tells the browser to use HTTPS for this host for a set time.',
+    },
   ],
   db: [
     {
@@ -657,6 +705,84 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       definition:
         'Returning only an allowlisted set of columns instead of SELECT *, which shrinks list responses and can allow an index-only scan.',
     },
+    {
+      term: 'Soft delete',
+      articleId: '13-soft-delete',
+      definition:
+        'Marking a row with deleted_at so the app hides it, while the row and its references stay until a later hard delete.',
+    },
+    {
+      term: 'Partial unique index',
+      articleId: '13-soft-delete',
+      definition:
+        'A unique index that covers only rows matching a WHERE clause, such as live products whose deleted_at is null.',
+    },
+    {
+      term: 'Tenant id',
+      articleId: '14-multi-tenant-data',
+      definition:
+        'The identifier of the customer organization that owns a row. Every tenant-scoped query includes it, and it comes from the session.',
+    },
+    {
+      term: 'Row-level security',
+      articleId: '15-postgresql-row-level-security',
+      definition:
+        'A PostgreSQL feature that applies a policy so a role can read or write only the rows the policy allows.',
+    },
+    {
+      term: 'SET LOCAL',
+      articleId: '15-postgresql-row-level-security',
+      definition:
+        'A setting that lasts only until the current transaction ends, used so a pooled connection does not keep the previous tenant.',
+    },
+    {
+      term: 'Tenant backfill',
+      articleId: '16-tenant-backfill',
+      definition:
+        'Filling a new tenant_id column on existing rows in small batches before the column is made NOT NULL.',
+    },
+    {
+      term: 'Outbox table',
+      articleId: '17-outbox-table-mechanics',
+      definition:
+        'A table that stores events in the same transaction as the business change, until a relay publishes them.',
+    },
+    {
+      term: 'Replication slot',
+      articleId: '19-logical-replication-cdc',
+      definition:
+        'A PostgreSQL bookmark that remembers how far a logical consumer has read, and that retains WAL until the consumer confirms it.',
+    },
+    {
+      term: 'Cache-aside',
+      articleId: '20-redis-cache-and-consistency',
+      definition:
+        'The application reads the cache first, loads the database on a miss, and deletes the cached key after a committed write.',
+    },
+    {
+      term: 'Read replica',
+      articleId: '21-replication-replicas-partitioning-sharding',
+      definition:
+        'A standby database that replays changes from the primary and can serve reads that tolerate a short delay.',
+    },
+    {
+      term: 'Partition pruning',
+      articleId: '21-replication-replicas-partitioning-sharding',
+      definition:
+        'Skipping table partitions that cannot match the query filter, such as a date range.',
+    },
+    {
+      term: 'Shard key',
+      articleId: '21-replication-replicas-partitioning-sharding',
+      definition:
+        'The column that decides which database server stores a row, such as tenant_id.',
+    },
+    {
+      term: 'Document store',
+      articleId: '22-nosql-families',
+      definition:
+        'A database that keeps a record as a document, often JSON-like, so data read together can live in one place.',
+    },
   ],
   k8s: [
     {
@@ -874,6 +1000,42 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       articleId: 'resource-requests-and-limits-and-qos',
       definition:
         'The Quality of Service class Kubernetes infers for each Pod from its CPU and memory requests and limits—Guaranteed, Burstable, or BestEffort—used as a guide for eviction order when a node runs low on memory.',
+    },
+    {
+      term: 'HPA',
+      articleId: 'autoscaling-hpa-and-cluster-autoscaler',
+      definition:
+        'The Horizontal Pod Autoscaler. It changes a workload\'s replica count from a metric such as CPU utilization against the request.',
+    },
+    {
+      term: 'Cluster Autoscaler',
+      articleId: 'autoscaling-hpa-and-cluster-autoscaler',
+      definition:
+        'A cluster component that adds nodes when Pods cannot be scheduled and can remove nodes whose Pods can move elsewhere.',
+    },
+    {
+      term: 'PersistentVolumeClaim',
+      articleId: 'storage-pv-pvc-and-statefulsets',
+      definition:
+        'A request for storage. Kubernetes binds it to a PersistentVolume, often created by a StorageClass.',
+    },
+    {
+      term: 'StatefulSet',
+      articleId: 'storage-pv-pvc-and-statefulsets',
+      definition:
+        'A controller for Pods that need stable names and, usually, their own persistent storage.',
+    },
+    {
+      term: 'Kubernetes Job',
+      articleId: 'jobs-and-cronjobs',
+      definition:
+        'A controller that runs Pods until a task completes successfully, then stops.',
+    },
+    {
+      term: 'CronJob',
+      articleId: 'jobs-and-cronjobs',
+      definition:
+        'A controller that creates Jobs on a schedule, with a concurrency policy for overlapping runs.',
     },
   ],
   'system-design': [
@@ -1098,6 +1260,42 @@ export const CURATED_GLOSSARIES: Partial<Record<SectionId, CuratedTerm[]>> = {
       articleId: 'sd13-resilience-patterns',
       definition:
         'A cap on the share of outbound requests that may be retries (for example, 10% of total traffic per client) to prevent retry storms against a struggling dependency.',
+    },
+    {
+      term: 'CQRS',
+      articleId: 'sd14-read-models-and-cqrs',
+      definition:
+        'Command Query Responsibility Segregation: one model changes data, and a different model serves reads.',
+    },
+    {
+      term: 'Read model',
+      articleId: 'sd14-read-models-and-cqrs',
+      definition:
+        'A copy of data shaped for queries, such as a search index, that can be rebuilt from the write side.',
+    },
+    {
+      term: 'Projection lag',
+      articleId: 'sd14-read-models-and-cqrs',
+      definition:
+        'The delay from a committed write until the read model shows that change.',
+    },
+    {
+      term: 'Trace id',
+      articleId: 'sd15-four-ids-and-distributed-tracing',
+      definition:
+        'The identifier of one distributed operation, carried across services in trace context.',
+    },
+    {
+      term: 'Correlation id',
+      articleId: 'sd15-four-ids-and-distributed-tracing',
+      definition:
+        'An identifier for one business conversation, copied onto later work that may span several traces.',
+    },
+    {
+      term: 'Request id',
+      articleId: 'sd15-four-ids-and-distributed-tracing',
+      definition:
+        'An identifier for one HTTP or RPC hop, created again by each service that receives the call.',
     },
   ],
   devtools: [

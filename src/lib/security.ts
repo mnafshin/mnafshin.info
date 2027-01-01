@@ -14,7 +14,7 @@ export const SECURITY_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'S1.1', group: 'Chapter 1 · Foundations', title: 'What "secure software" means', articleId: 'what-secure-software-means' },
   { id: 'S1.2', group: 'Chapter 1 · Foundations', title: 'Secure by design and the development lifecycle', articleId: 'secure-by-design-lifecycle' },
   { id: 'S1.3', group: 'Chapter 1 · Foundations', title: 'Threat modeling in 30 minutes', articleId: 'threat-modeling-in-30-minutes' },
-  { id: 'S1.4', group: 'Chapter 1 · Foundations', title: 'Trust boundaries: validate on the way in, encode on the way out' },
+  { id: 'S1.4', group: 'Chapter 1 · Foundations', title: 'Trust boundaries: validate on the way in, encode on the way out', articleId: 'trust-boundaries' },
   { id: 'S2.1', group: 'Chapter 2 · Server-side classes of bugs', title: 'SQL injection and parameterized queries', articleId: 'sql-injection-and-parameterized-queries' },
   { id: 'S2.2', group: 'Chapter 2 · Server-side classes of bugs', title: 'Command and other injection', articleId: 'command-and-other-injection' },
   { id: 'S2.3', group: 'Chapter 2 · Server-side classes of bugs', title: 'Authentication: passwords, hashing, MFA and passkeys', articleId: 'authentication-passwords-hashing-mfa-passkeys' },
@@ -25,8 +25,8 @@ export const SECURITY_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'S3.1', group: 'Chapter 3 · OAuth and OpenID Connect', title: 'What OAuth 2 and OpenID Connect are', articleId: 'oauth2-and-openid-connect' },
   { id: 'S3.2', group: 'Chapter 3 · OAuth and OpenID Connect', title: 'OAuth security pitfalls', articleId: 'oauth-security-pitfalls' },
   { id: 'S4.1', group: 'Chapter 4 · The browser security model', title: 'Same-origin policy, CORS and CSRF', articleId: 'same-origin-policy-cors-and-csrf' },
-  { id: 'S4.2', group: 'Chapter 4 · The browser security model', title: 'Cross-site scripting and output encoding' },
-  { id: 'S4.3', group: 'Chapter 4 · The browser security model', title: 'CSP, security headers and SRI' },
+  { id: 'S4.2', group: 'Chapter 4 · The browser security model', title: 'Cross-site scripting and output encoding', articleId: 'cross-site-scripting-and-output-encoding' },
+  { id: 'S4.3', group: 'Chapter 4 · The browser security model', title: 'CSP, security headers and SRI', articleId: 'csp-security-headers-and-sri' },
   { id: 'S5.1', group: 'Chapter 5 · Secrets, errors and observability', title: 'SSRF: when your server fetches URLs' },
   { id: 'S5.2', group: 'Chapter 5 · Secrets, errors and observability', title: 'Secrets and cryptography basics' },
   { id: 'S5.3', group: 'Chapter 5 · Secrets, errors and observability', title: 'Errors and secure defaults' },
@@ -56,6 +56,8 @@ export const SECURITY_CONCEPT_ORDER = [
   'oauth2-and-openid-connect',
   'oauth-security-pitfalls',
   'same-origin-policy-cors-and-csrf',
+  'cross-site-scripting-and-output-encoding',
+  'csp-security-headers-and-sri',
 ] as const;
 
 /** Published SecurityPlained concept articles, in learning order. */

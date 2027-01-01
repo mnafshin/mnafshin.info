@@ -39,6 +39,7 @@ export const CONCEPT_ORDER = [
   'spring-security-filter-chain-users-and-password-encoding',
   'spring-security-authorization-roles-authorities-and-method-security',
   'spring-security-jwt-resource-server-and-oauth2-login',
+  'actuator-health-metrics-and-tracing',
 ] as const;
 
 /** Published concept articles, in learning order. */
@@ -55,7 +56,7 @@ export async function getConceptArticles(): Promise<SpringArticle[]> {
  * into the published articles, so a 1:1 list would not fit cleanly.
  */
 export const SPRING_UPCOMING_CURRICULUM: readonly CurriculumTopic[] = [
-  { id: 'T14.1', group: '14. Actuator and observability', title: 'Production-ready: Actuator endpoints, health, Micrometer metrics, tracing with the OpenTelemetry starter' },
+  { id: 'T14.1', group: '14. Actuator and observability', title: 'Production-ready: Actuator endpoints, health, Micrometer metrics, tracing with the OpenTelemetry starter', articleId: 'actuator-health-metrics-and-tracing' },
   { id: 'T15.1', group: '15. Resilience and concurrency', title: 'Built-in resilience in Framework 7 (@Retryable, RetryTemplate, @ConcurrencyLimit) plus virtual threads in practice' },
   { id: 'T16.1', group: '16. Messaging', title: 'Spring for Apache Kafka 4: producers, @KafkaListener, errors and retries' },
   { id: 'T16.2', group: '16. Messaging', title: 'JMS with the new JmsClient, and when to choose a queue vs a log' },

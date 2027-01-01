@@ -22,9 +22,9 @@ export const K8S_CURRICULUM: readonly CurriculumTopic[] = [
   { id: 'K09', group: 'Basics', title: 'Probes: liveness vs readiness vs startup, graceful shutdown (e.g. readiness down when the DB is down, up when Kafka is degraded)', articleId: 'probes-and-graceful-shutdown' },
   { id: 'K10', group: 'Basics', title: 'Debugging apps in the cluster (logs, exec, port-forward, events)', articleId: 'debugging-apps-in-the-cluster' },
   { id: 'K11', group: 'Basics', title: 'Resource requests and limits, QoS', articleId: 'resource-requests-and-limits-and-qos' },
-  { id: 'K12', group: 'Basics', title: 'Autoscaling (HPA) and cluster autoscaling' },
-  { id: 'K13', group: 'Basics', title: 'Storage: PV/PVC and StatefulSets' },
-  { id: 'K14', group: 'Basics', title: 'Jobs and CronJobs' },
+  { id: 'K12', group: 'Basics', title: 'Autoscaling (HPA) and cluster autoscaling', articleId: 'autoscaling-hpa-and-cluster-autoscaler' },
+  { id: 'K13', group: 'Basics', title: 'Storage: PV/PVC and StatefulSets', articleId: 'storage-pv-pvc-and-statefulsets' },
+  { id: 'K14', group: 'Basics', title: 'Jobs and CronJobs', articleId: 'jobs-and-cronjobs' },
   { id: 'K15', group: 'Basics', title: 'Namespaces and RBAC basics' },
   { id: 'K16', group: 'Basics', title: 'Helm and Kustomize' },
   { id: 'K17', group: 'Basics', title: 'Local dev loop: Skaffold or Tilt' },
@@ -54,6 +54,9 @@ export const K8S_CONCEPT_ORDER = [
   'probes-and-graceful-shutdown', // K09
   'debugging-apps-in-the-cluster', // K10
   'resource-requests-and-limits-and-qos', // K11
+  'autoscaling-hpa-and-cluster-autoscaler', // K12
+  'storage-pv-pvc-and-statefulsets', // K13
+  'jobs-and-cronjobs', // K14
 ] as const;
 
 /** Published KubePlained concept articles, in learning order. */
